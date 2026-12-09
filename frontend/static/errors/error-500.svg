@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+
+  <!-- Subtle Background Geometric Accent -->
+  <path d="M168 356 L196 156 L516 112 L552 332 Z" fill="#F1F5F9"/>
+
+  <!-- Subtle Wall Bricks -->
+  <g stroke="#CBD5E1" stroke-width="1.3">
+    <rect x="92" y="138" width="46" height="16" fill="#FFFFFF"/>
+    <rect x="138" y="138" width="46" height="16" fill="#F1F5F9"/>
+    <rect x="112" y="154" width="46" height="16" fill="#FFFFFF"/>
+    <rect x="598" y="96" width="46" height="16" fill="#FFFFFF"/>
+    <rect x="644" y="96" width="46" height="16" fill="#F1F5F9"/>
+    <rect x="622" y="112" width="46" height="16" fill="#FFFFFF"/>
+    <rect x="612" y="294" width="42" height="14" fill="#F1F5F9"/>
+  </g>
+
+  <!-- Ground Line -->
+  <line x1="76" y1="392" x2="724" y2="392" stroke="#263238" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Decorative Foliage (Left) -->
+  <g>
+    <path d="M132 392 C126 364 106 346 98 326 C118 334 134 354 136 392 Z" fill="#F59E0B"/>
+    <path d="M140 392 C142 356 154 334 166 320 C166 344 156 368 144 392 Z" fill="#FBBF24"/>
+    <path d="M134 392 C124 374 114 366 102 362 C110 376 122 386 132 392 Z" fill="#FB923C"/>
+    <path d="M136 392 C136 366 138 348 142 330" stroke="#263238" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Decorative Foliage (Right) -->
+  <g>
+    <path d="M664 392 C666 370 676 356 688 346 C686 364 676 378 668 392 Z" fill="#F59E0B"/>
+    <path d="M660 392 C652 374 642 364 632 358 C638 372 648 384 658 392 Z" fill="#FBBF24"/>
+    <path d="M662 392 L662 360" stroke="#263238" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Server Rack (Left-Center) -->
+  <g>
+    <!-- Rack Body -->
+    <rect x="184" y="136" width="152" height="256" rx="10" fill="#E2E8F0" stroke="#263238" stroke-width="2"/>
+    <rect x="196" y="150" width="128" height="52" rx="6" fill="#263238"/>
+    <rect x="196" y="214" width="128" height="52" rx="6" fill="#334155"/>
+    <rect x="196" y="278" width="128" height="52" rx="6" fill="#263238"/>
+
+    <!-- Server Slots & Blinking Status LEDs -->
+    <line x1="210" y1="168" x2="262" y2="168" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210" y1="184" x2="246" y2="184" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="294" cy="176" r="5" fill="#F59E0B"/>
+    <circle cx="310" cy="176" r="5" fill="#EF4444"/>
+
+    <line x1="210" y1="232" x2="262" y2="232" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210" y1="248" x2="246" y2="248" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="294" cy="240" r="5" fill="#F59E0B"/>
+    <circle cx="310" cy="240" r="5" fill="#94A3B8"/>
+
+    <line x1="210" y1="296" x2="262" y2="296" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="210" y1="312" x2="246" y2="312" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="294" cy="304" r="5" fill="#EF4444"/>
+    <circle cx="310" cy="304" r="5" fill="#F59E0B"/>
+
+    <!-- Base Grill -->
+    <line x1="208" y1="350" x2="312" y2="350" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="208" y1="362" x2="312" y2="362" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="208" y1="374" x2="312" y2="374" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Warning Sparks & Puff above Server -->
+    <path d="M242 120 C238 106 250 96 262 100 C268 88 286 90 288 104 C298 106 298 122 286 124 L248 124 C242 124 240 122 242 120 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+    <path d="M210 116 L218 102 L222 112 L232 98" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Gear Accent (Between Server & Poster) -->
+  <g transform="translate(362, 114)">
+    <circle cx="0" cy="0" r="24" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+    <path d="M-3 -14 H3 L4 -9 A10 10 0 0 1 9 -6 L13 -8 L16 -3 L12 0 A10 10 0 0 1 12 4 L16 7 L13 12 L9 10 A10 10 0 0 1 4 13 L3 18 H-3 L-4 13 A10 10 0 0 1 -9 10 L-13 12 L-16 7 L-12 4 A10 10 0 0 1 -12 0 L-16 -3 L-13 -8 L-9 -6 A10 10 0 0 1 -4 -9 Z" fill="#F59E0B"/>
+    <circle cx="0" cy="2" r="5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Maintenance Wrench leaning near Server -->
+  <g transform="translate(358, 336) rotate(-26)">
+    <rect x="-6" y="-44" width="12" height="86" rx="5" fill="#CBD5E1" stroke="#263238" stroke-width="2"/>
+    <path d="M-16 -52 C-16 -64 16 -64 16 -52 C16 -43 10 -38 6 -36 L-6 -36 C-10 -38 -16 -43 -16 -52 Z" fill="#CBD5E1" stroke="#263238" stroke-width="2"/>
+    <rect x="-5" y="-64" width="10" height="16" rx="2" fill="#FFFFFF"/>
+    <circle cx="0" cy="34" r="3" fill="#263238"/>
+  </g>
+
+  <!-- Taped Wall Poster (Right-Center) -->
+  <g transform="rotate(2.2 528 228)">
+    <!-- Poster Sheet -->
+    <rect x="424" y="88" width="212" height="262" rx="4" fill="#FFFFFF" stroke="#263238" stroke-width="1.8"/>
+
+    <!-- Masking Tape Strips -->
+    <rect x="404" y="88" width="44" height="14" transform="rotate(-42 426 95)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <rect x="612" y="88" width="44" height="14" transform="rotate(42 634 95)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <rect x="404" y="334" width="44" height="14" transform="rotate(42 426 341)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <rect x="612" y="334" width="44" height="14" transform="rotate(-42 634 341)" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+
+    <!-- Amber Warning Triangle Badge -->
+    <circle cx="530" cy="164" r="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+    <path d="M530 134 L558 184 H502 Z" fill="#F59E0B" stroke="#263238" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="530" y1="152" x2="530" y2="167" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="530" cy="175" r="2.6" fill="#FFFFFF"/>
+
+    <!-- Bold 500 Typography -->
+    <text x="530" y="274" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#263238" letter-spacing="-1">500</text>
+    <text x="530" y="304" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#475569">Internal Server Error</text>
+  </g>
+</svg>
