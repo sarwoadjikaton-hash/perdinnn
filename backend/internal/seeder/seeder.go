@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
 
 	"github.com/google/uuid"
 	"github.com/kemnaker/perjadin-backend/internal/domain/user"
@@ -18,12 +19,89 @@ import (
 )
 
 type rawUser struct {
+	No           int
 	Name         string
+	Jabatan      string
 	NIP          string
-	TingkatBiaya string
 	Pangkat      string
 	Golongan     string
-	Jabatan      string
+	Role         string
+	TingkatBiaya string
+	Username     string
+}
+
+type pendampingSpec struct {
+	Nama    string
+	Jabatan string
+	NIP     string
+}
+
+type pimpinanSpec struct {
+	ID                string
+	Nama              string
+	Jabatan           string
+	Username          string
+	JabatanPendamping string
+	Pendampings       []pendampingSpec
+}
+
+func slugUsername(raw string) string {
+	s := strings.ToLower(raw)
+	replacements := []string{
+		"prof.", "dr.", "drs.", "ir.", "s.e.", "m.m.", "s.pt.", "m.t.", "s.t.",
+		"s.si.", "m.kes.", "mpp", "m.si", "se.", "ak.", "ca.", "cgcae.", "iiap.",
+		"mba.", "s.h.", "m.h.", "s.i.p.", "m.a.p.",
+	}
+	for _, tok := range replacements {
+		s = strings.ReplaceAll(s, tok, " ")
+	}
+	var b strings.Builder
+	for _, r := range s {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			b.WriteRune(r)
+		}
+	}
+	out := b.String()
+	if len(out) > 40 {
+		out = out[:40]
+	}
+	return out
+}
+
+func formatGolongan(raw string) string {
+	g := strings.TrimSpace(raw)
+	switch strings.ToUpper(g) {
+	case "IVE":
+		return "IV/e"
+	case "IVD":
+		return "IV/d"
+	case "IVC":
+		return "IV/c"
+	case "IVB":
+		return "IV/b"
+	case "IVA":
+		return "IV/a"
+	case "IIID":
+		return "III/d"
+	case "IIIC":
+		return "III/c"
+	case "IIIB":
+		return "III/b"
+	case "IIIA":
+		return "III/a"
+	case "IID":
+		return "II/d"
+	case "IIC":
+		return "II/c"
+	case "IIB":
+		return "II/b"
+	case "IIA":
+		return "II/a"
+	case "", "-":
+		return "-"
+	default:
+		return g
+	}
 }
 
 func getOriginalUsers() ([]models.User, []rawUser) {
@@ -34,7 +112,8 @@ func getOriginalUsers() ([]models.User, []rawUser) {
 	}
 	hashedPwdStr := string(hashedPassword)
 
-	adminUsers := []models.User{
+	// 4 Akun Sistem + 10 Akun Pendamping Pimpinan Resmi
+	systemAndOperatorUsers := []models.User{
 		{
 			Name:         "Super Admin",
 			Email:        "superadmin",
@@ -59,71 +138,106 @@ func getOriginalUsers() ([]models.User, []rawUser) {
 			DemoPassword: password,
 			NomorHP:      "081200000003",
 		},
+		{
+			Name:         "katon sarwoadji",
+			Email:        "katon",
+			Password:     hashedPwdStr,
+			Role:         "staf",
+			DemoPassword: password,
+			NomorHP:      "081200000004",
+		},
+		{Name: "Pendamping Sekjen", Email: "pendampingsekjen", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-001", Jabatan: "Pelaksana Biro Umum", TingkatBiaya: "C"},
+		{Name: "Pendamping Sahli 1 (Aris Wahyudi)", Email: "pendampingsahli1", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-002", Jabatan: "Pelaksana Biro Umum", TingkatBiaya: "C"},
+		{Name: "Pendamping Sahli 2 (Estiarty Haryani)", Email: "pendampingsahli2", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-003", Jabatan: "Pelaksana Biro Umum", TingkatBiaya: "C"},
+		{Name: "Pendamping Sahli 3 (Agung Nur Rohmad)", Email: "pendampingsahli3", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-004", Jabatan: "Pelaksana Biro Umum", TingkatBiaya: "C"},
+		{Name: "Pendamping Sahli 4 (Agus Triyono)", Email: "pendampingsahli4", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-005", Jabatan: "Pelaksana Biro Umum", TingkatBiaya: "C"},
+		{Name: "Pendamping Stafsus 1 (Herry Nugraha)", Email: "pendampingstafsus1", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-006", Jabatan: "Sespri Stafsus", TingkatBiaya: "C"},
+		{Name: "Pendamping Stafsus 2 (Sukro Wahab)", Email: "pendampingstafsus2", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-007", Jabatan: "Sespri Stafsus", TingkatBiaya: "C"},
+		{Name: "Pendamping Stafsus 3 (Firmanuddin)", Email: "pendampingstafsus3", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-008", Jabatan: "Sespri Stafsus", TingkatBiaya: "C"},
+		{Name: "Pendamping Stafsus 4 (Muhammad Arfian)", Email: "pendampingstafsus4", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-009", Jabatan: "Sespri Stafsus", TingkatBiaya: "C"},
+		{Name: "Pendamping Stafsus 5 (Indra)", Email: "pendampingstafsus5", Password: hashedPwdStr, Role: "protokol", DemoPassword: password, TelegramID: "TUS-010", Jabatan: "Sespri Stafsus", TingkatBiaya: "C"},
 	}
 
-	protokolData := []rawUser{
-		{"Jiyanto", "-", "-", "-", "-", "Petugas Pamwal Menteri Ketenagakerjaan"},
-		{"Fathan Asyraf", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Auditya Hermawan", "19880920 201403 1 001", "C", "Penata Tk.I", "III/d", "Kabag TU Pimpinan dan Protokol"},
-		{"Amsari B Dulmuti", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Sigit Santoso", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Ramadhan Putra Herdian", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Beni Sanjaya", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Suratno", "-", "-", "-", "-", "Tenaga Administrasi"},
-		{"M. Muhtadin", "-", "-", "-", "-", "Tenaga Administrasi"},
-		{"Muhammad Isa", "19871017 201902 1 003", "C", "Penata Muda Tk.I", "III/c", "Analis Perencanaan Evaluasi dan Pelaporan"},
-		{"Perananta Purba", "19910306 201902 1 003", "C", "Penata Muda Tk. I", "III/b", "Analis Protokoler"},
-		{"Mochamad Gufron", "19940526 201902 1 003", "C", "Penata Muda Tk. I", "III/b", "Kepala Subbagian Protokol"},
-		{"Rezky Aries Munandar", "19960407 201812 1 001", "D", "Penata Muda", "III/a", "Penata Protokoler"},
-		{"Imelda Anggraeni Sibarani", "19941004 201902 2 008", "C", "Penata Muda Tk. I", "III/b", "Analis Protokoler"},
-		{"Efi Kurniawati", "19920106 201503 2 004", "C", "Penata", "III/c", "Analis Protokoler"},
-		{"Bobby Rizky", "19940929 201902 1 005", "C", "Penata Muda Tk. I", "III/b", "Analis Protokoler"},
-		{"Nurcahyo Purnomo", "19890404 201503 1 007", "D", "Penata Muda", "III/a", "Petugas Protokoler"},
-		{"Bagas Winektu", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Yudi Santoso", "80090538", "-", "AIPTU", "-", "Petugas Pamwal Menteri Ketenagakerjaan"},
-		{"M. Choirul Hidayat", "-", "-", "-", "-", "Petugas Pamwal Menteri Ketenagakerjaan"},
-		{"Widada", "75120659", "-", "AIPDA", "-", "Petugas Pamwal Menteri Ketenagakerjaan"},
-		{"Nanang", "77060070", "-", "AIPDA", "-", "Petugas Pamwal Menteri Ketenagakerjaan"},
-		{"Beny Sanjaya", "-", "-", "-", "-", "Tenaga Administrasi"},
-		{"Muhammad Dienul Islami", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Wahyu Nino Prasangka", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Firman Andriansyah", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Muhammad Afendrianto", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Dudi Erwanto", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Afriyanti", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Muhammad Farras Fadhilsyah", "-", "D", "-", "-", "Pramu Pimpinan"},
-		{"Siti Munzayanah", "19930812 202012 2 021", "C", "Penata Muda", "III/a", "Penelaah Teknis Kebijakan"},
-		{"Syamazka Zakirni", "19950512 202521 2 042", "D", "IX", "-", "Penata Layanan Operasional"},
-		{"Zainal Hafit", "19930609 202521 1 068", "D", "IX", "-", "Pengadministrasi Perkantoran"},
-		{"Taufik Hidayat Sitompul", "198603272009121003", "C", "Penata Muda Tk. I", "III/b", "Analis Persuratan"},
-		{"Mark Hermawan", "-", "D", "-", "-", "Tenaga Administrasi"},
-		{"Widianto", "-", "D", "-", "-", "Tenaga Administrasi"},
-		{"Imam Wahyu Sucipto", "-", "-", "-", "-", "ADC Menteri Ketenagakerjaan"},
-		{"Muhammad Nuril Anwar", "-", "D", "-", "-", "Tenaga Administrasi"},
-		{"Adria Jabartaru Putra", "19890920 201503 1 003", "-", "-", "-", "Auditor muda inspektorat 1"},
-		{"Heru Anggara Tri Susila", "-", "-", "-", "-", "Tenaga Administrasi"},
-		{"Nurin Nashfati", "20010115 202505 2 002", "C", "Penata Muda", "III/a", "Penata Keprotokolan"},
-		{"Citra Anastasya", "20010728 202505 2 007", "C", "Penata Muda", "III/a", "Penata Keprotokolan"},
-		{"Riki Nurkamal Arsandi", "-", "D", "-", "-", "Staf Biro Umum"},
-		{"Mohamad Abdul Baasith", "-", "D", "-", "-", "Petugas Administrasi"},
-		{"Regina Dwita Sari", "20020627 202505 2 004", "C", "Penata Muda", "III/a", "Penata Protokoler"},
-		{"Hendi Rionaldo", "19870518 202521 1 010", "-", "IX", "-", "Penata Layanan Operasional"},
-		{"Chandra Hakim", "-", "D", "-", "-", "Pengadministrasi"},
-		{"Doni Renaldi", "-", "-", "-", "-", "Staf Tata Usaha"},
-		{"Dhika Nur Khaliffa", "-", "-", "-", "-", "Pramu Pimpinan"},
+	// 68 Data Pegawai Resmi (Data Pegawai TUS)
+	pegawaiData := []rawUser{
+		{1, "Dr. Cris Kuntadi, S.E., M.M.", "Sekretaris Jenderal", "19690624 199003 1 004", "Pembina Utama", "IVe", "pimpinan", "A", ""},
+		{2, "Drs. Aris Wahyudi", "Staf Ahli Menteri Bidang Ekonomi Ketenagakerjaan", "19660910 199103 1 001", "Pembina Utama", "IVe", "pimpinan", "B", ""},
+		{3, "Estiarty Haryani, S.Pt., M.T.", "Staf Ahli Menteri Bidang Hubungan Antar Lembaga", "19691022 199403 2 001", "Pembina Utama", "IVe", "pimpinan", "B", ""},
+		{4, "Agung Nur Rohmad, S.T., M.M.", "Staf Ahli Menteri Bidang Hubungan Internasional", "19760725 200501 1 001", "Pembina Utama Muda", "IVc", "pimpinan", "B", ""},
+		{5, "Dr. Agus Triyono, S.Si., M.Kes.", "Staf Ahli Menteri Bidang Sosial, Politik, dan Kebijakan Publik", "19681102 199203 1 003", "Pembina Utama Muda", "IVc", "pimpinan", "B", ""},
+		{6, "Dr. Ir. Herry Nugraha, S.Si., M.M., MPP", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", ""},
+		{7, "Prof. Dr. Sukro Wahab, M.Si", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", ""},
+		{8, "Firmanuddin, SE., Ak., CA., CGCAE., IIAP.", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", ""},
+		{9, "Muhammad Arfian, MBA.", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", "muhammadarfian"},
+		{10, "Indra, S.H., M.H.", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", "indra"},
+		{11, "Muhammad Fauzani Taufiq, S.I.P., M.A.P.", "Kasubag TU Sekjen dan Staf Ahli Menteri", "19951010 201803 1 001", "Penata", "IIIc", "protokol", "C", ""},
+		{12, "Noki Yuniananingsih", "Arsiparis Mahir", "19820603 200912 2 003", "Penata Muda Tk. I", "IIIb", "protokol", "C", ""},
+		{13, "Juwita Adi Haryanti", "Penelaah Teknis Kebijakan", "19830715 200901 2 008", "Penata Tk. I", "IIId", "protokol", "C", ""},
+		{14, "Bertyna", "Arsiparis Ahli Muda", "19861017 201403 2 002", "Penata Tk. I", "IIId", "protokol", "C", ""},
+		{15, "Dhiky Pudya Gilangjati", "Arsiparis Ahli Pertama", "19940411 201902 1 005", "Penata Muda Tk. I", "IIIb", "protokol", "C", ""},
+		{16, "Yunita Wini Damayanti", "Arsiparis Ahli Pertama", "19940630 202012 2 029", "Penata Muda Tk. I", "IIIb", "protokol", "C", ""},
+		{17, "Raffi Wahyu Kusuma", "Penata Layanan Operasional", "19950622 201801 1 001", "Penata Muda Tk. I", "IIIb", "protokol", "C", ""},
+		{18, "Agung Wahyudi Arso", "Penata Keprotokolan", "19750821 199803 1 003", "Penata", "IIIc", "protokol", "C", ""},
+		{19, "Azusa Rahman Wijaya", "Penata Keprotokolan", "19940225 202505 1 003", "Penata Muda", "IIIa", "protokol", "C", ""},
+		{20, "Nur Elsahbania", "Analis Pengelolaan Keuangan APBN Ahli Pertama", "19980328 202505 2 005", "Penata Muda", "IIIa", "protokol", "C", ""},
+		{21, "Muhammad Naufal Zul Hazmi", "Teknisi Sarana dan Prasarana", "20000801 202502 1 002", "Penata Muda", "IIIa", "protokol", "C", ""},
+		{22, "Anjani Listyaningsih", "Penata Layanan Operasional", "19880619 202521 2 013", "-", "IX", "protokol", "C", ""},
+		{23, "Ida Ayu Ketut Setianingsih", "Penata Layanan Operasional", "19970225 202521 2 011", "-", "IX", "protokol", "C", ""},
+		{24, "Dekanda Prada Canda Segap", "Penata Layanan Operasional", "19970908 202521 1 011", "-", "-", "protokol", "C", ""},
+		{25, "Ivan Rizqi Asyhari", "Pengadministrasi Perkantoran", "19920119 202521 1 015", "-", "V", "protokol", "C", ""},
+		{26, "Rifqotur Rohmah", "Pelaksana Biro Umum", "-", "-", "-", "protokol", "C", ""},
+		{27, "Rabbani D.M. Saragih", "Pelaksana Biro Umum", "-", "-", "-", "protokol", "C", ""},
+		{28, "Haidar Ma'ruf Azis", "Pelaksana Biro Umum", "-", "-", "-", "protokol", "C", ""},
+		{29, "Adhi Ardiansyah", "Pelaksana Biro Umum", "-", "-", "-", "protokol", "C", ""},
+		{30, "Nizar", "Sespri Stafsus Pak Sukro", "-", "-", "-", "protokol", "C", "nizar"},
+		{31, "Karlina Nur Azizah", "Sespri Stafsus Pak Sukro", "-", "-", "-", "protokol", "C", ""},
+		{32, "Cecep Rahman Hakim", "Sespri Stafsus Pak Sukro", "-", "-", "-", "protokol", "C", ""},
+		{33, "Ibrahim Muhammad Dhiyaulhaq", "Sespri Stafsus Pak Arfian", "-", "-", "-", "protokol", "C", ""},
+		{34, "Rizki Alif Ramadhan", "Sespri Stafsus Pak Indra", "-", "-", "-", "protokol", "C", ""},
+		{35, "Muhammad Farras Fadhillah", "Sespri Stafsus Pak Herry", "-", "-", "-", "protokol", "C", ""},
+		{36, "Fadhil Mustaqim", "Sespri Stafsus Pak Firman", "-", "-", "-", "protokol", "C", ""},
+		{37, "Ridho Fisabilillah", "Sespri Stafsus Pak Firman", "-", "-", "-", "protokol", "C", "ridhofisabilillah"},
+		{38, "Ahmad Zulkifli", "OB Sekjen", "-", "-", "-", "protokol", "C", ""},
+		{39, "M. Saefulloh", "OB Sekjen", "-", "-", "-", "protokol", "C", ""},
+		{40, "Shinta Aprilia", "OB Sahli", "-", "-", "-", "protokol", "C", ""},
+		{41, "Cepi Hermawan", "OB Sahli", "-", "-", "-", "protokol", "C", ""},
+		{42, "Rahmat Hidayat", "Driver Sekjen", "-", "-", "-", "protokol", "C", ""},
+		{43, "Denny Kurniawan", "Driver Sahli Pak Aris", "-", "-", "-", "protokol", "C", ""},
+		{44, "Sukaryadi", "Driver Stafsus Pak Firman", "-", "-", "-", "protokol", "C", "sukaryadi"},
+		{45, "El Badri", "Driver Stafsus Pak Sukro", "-", "-", "-", "protokol", "C", ""},
+		{46, "Dewo Yigisworo", "Driver Stafsus Pak Arfin", "-", "-", "-", "protokol", "C", ""},
+		{47, "Sahmon", "Driver Stafsus Pak Indra", "-", "-", "-", "protokol", "C", "sahmon"},
+		{48, "Zidan", "Cleaning Service Stafsus", "-", "-", "-", "protokol", "C", ""},
+		{49, "Rama", "Cleaning Service Stafsus", "-", "-", "-", "protokol", "C", ""},
+		{50, "Arif Aludin", "Security", "-", "-", "-", "protokol", "C", ""},
+		{51, "Ari Bowo", "Security", "-", "-", "-", "protokol", "C", ""},
+		{52, "Angga Surya Kusuma", "Cleaning Service", "-", "-", "-", "protokol", "C", ""},
+		{53, "Gilang Mahardika Muhammad", "Penelaah Teknis Kebijakan", "19940817 201801 1 006", "Penata Muda Tk. I", "IIIb", "protokol", "C", ""},
+		{54, "Achmad Suryana", "Pramu Pimpinan", "-", "-", "-", "protokol", "C", ""},
+		{55, "Sahrul Gunawan Wibisana", "Pramu Pimpinan", "-", "-", "-", "protokol", "C", ""},
+		{56, "Teguh Kurniawan", "Pramu Pimpinan", "-", "-", "-", "protokol", "C", ""},
+		{57, "Faris Aldilla", "Pramu Pimpinan", "-", "-", "-", "protokol", "C", ""},
+		{58, "Tuti Haryanti", "Kepala Biro Umum", "19750908 200604 2 003", "Pembina", "IVa", "protokol", "B", ""},
+		{59, "Lutfhi Firdaus", "Kepala Bagian Rumah Tangga", "19790430 201101 1 012", "Penata", "IIIc", "protokol", "C", ""},
+		{60, "Irvan Ganeva", "Kepala Bagian Layanan Pengadaan Barang/Jasa", "19860430 201101 1 011", "Penata", "IIIc", "protokol", "C", ""},
+		{61, "Dayoena Ivon Muriono", "Pranata Sumber Daya Manusia", "19820307 202421 2 013", "-", "IX", "protokol", "C", ""},
+		{62, "Rusmin, S.H.", "Penata Layanan Operasional", "19900402 202521 1 015", "-", "IX", "protokol", "C", "rusmin"},
+		{63, "Aris Setiawan", "Pengadministrasi Perkantoran", "-", "-", "-", "protokol", "C", ""},
+		{64, "Akhmad Fatwa Abdullah", "Kasubbag TU Stankom", "-", "-", "-", "protokol", "C", ""},
+		{65, "Ratna Kurniasari", "Penata Layanan Operasional", "-", "-", "-", "protokol", "C", ""},
+		{66, "Meirvan Andi Prima", "Pramu Pimpinan", "-", "-", "-", "protokol", "C", ""},
+		{67, "Muhammad Arfian Sofyan", "Staf Khusus Menteri", "-", "-", "-", "pimpinan", "B", "muhammadarfiansofyan"},
+		{68, "Ratih Rullyanti", "Analis Kebijakan", "19791130 200312 2 003", "Pembina", "IVa", "protokol", "C", ""},
 	}
-	return adminUsers, protokolData
+	return systemAndOperatorUsers, pegawaiData
 }
 
 func Seed(db *sql.DB, rdb *redis.Client) {
 	log.Println("Starting Database Seeding...")
 
-	// Get cleanup permission from environment
-	// In production, this should be empty or "false"
 	allowCleanup := os.Getenv("ALLOW_CLEANUP") == "true"
 
 	if allowCleanup {
-		// 0. Clean up all transaction data (everything except users, provinces, and sbm_rates)
 		log.Println("DEVELOPMENT MODE: Cleaning up transaction data...")
 		tables := []string{"travel_reports", "travel_costs", "travel_locations", "travel_records"}
 		for _, table := range tables {
@@ -133,7 +247,6 @@ func Seed(db *sql.DB, rdb *redis.Client) {
 			}
 		}
 
-		// 0.1 Clean up old users with @kemnaker.go.id
 		log.Println("DEVELOPMENT MODE: Cleaning up old users with @kemnaker.go.id...")
 		_, err := db.Exec("DELETE FROM users WHERE email LIKE '%@kemnaker.go.id'")
 		if err != nil {
@@ -143,8 +256,7 @@ func Seed(db *sql.DB, rdb *redis.Client) {
 		log.Println("PRODUCTION/SAFE MODE: Skipping data cleanup. Only upserting records.")
 	}
 
-	adminUsers, protokolData := getOriginalUsers()
-	
+	adminUsers, pegawaiData := getOriginalUsers()
 	userRepo := user.NewRepository(db)
 
 	var wg sync.WaitGroup
@@ -158,26 +270,28 @@ func Seed(db *sql.DB, rdb *redis.Client) {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		seedUsers(userRepo, adminUsers, protokolData)
+		seedUsers(userRepo, adminUsers, pegawaiData)
+		seedPimpinanAndPendamping(db)
 	}()
 
 	wg.Wait()
 
-	// 3. Clear Redis Cache after seeding
 	if rdb != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 
-		// Clear demo users key
-		if err := rdb.Del(ctx, "demo_users").Err(); err != nil {
-			log.Printf("Failed to clear demo_users cache: %v", err)
+		for _, key := range []string{"demo_users"} {
+			if err := rdb.Del(ctx, key).Err(); err != nil {
+				log.Printf("Failed to clear %s cache: %v", key, err)
+			}
 		}
 
-		// Clear users:* keys
-		iter := rdb.Scan(ctx, 0, "users:*", 0).Iterator()
-		for iter.Next(ctx) {
-			if err := rdb.Del(ctx, iter.Val()).Err(); err != nil {
-				log.Printf("Failed to clear cache key %s: %v", iter.Val(), err)
+		for _, pattern := range []string{"users:*", "pimpinan:*"} {
+			iter := rdb.Scan(ctx, 0, pattern, 0).Iterator()
+			for iter.Next(ctx) {
+				if err := rdb.Del(ctx, iter.Val()).Err(); err != nil {
+					log.Printf("Failed to clear cache key %s: %v", iter.Val(), err)
+				}
 			}
 		}
 
@@ -253,7 +367,6 @@ func seedProvincesAndRates(db *sql.DB) {
 				continue
 			}
 		} else {
-			// Update code if necessary
 			_, err = db.Exec("UPDATE provinces SET code = $1 WHERE id = $2", p.Code, provinceID)
 			if err != nil {
 				log.Printf("Failed to update province code %s: %v", p.Name, err)
@@ -276,7 +389,6 @@ func seedProvincesAndRates(db *sql.DB) {
 				}
 			}
 		} else {
-			// Update SBM rate if necessary
 			_, err = db.Exec(`
 				UPDATE sbm_rates SET 
 					fullboard_rate=$1, fullhalf_rate=$2, outside_city_rate=$3, inside_city_rate=$4, diklat_rate=$5, hotel_echelon1=$6, hotel_echelon2=$7, hotel_echelon3=$8, hotel_echelon4=$9, hotel_staff=$10, taxi_rate=$11
@@ -290,8 +402,8 @@ func seedProvincesAndRates(db *sql.DB) {
 	}
 }
 
-func seedUsers(userRepo user.Repository, adminUsers []models.User, protokolData []rawUser) {
-	log.Println("Seeding Users...")
+func seedUsers(userRepo user.Repository, adminUsers []models.User, pegawaiData []rawUser) {
+	log.Println("Seeding Official TUS Users...")
 	password := "12345678"
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
@@ -299,29 +411,44 @@ func seedUsers(userRepo user.Repository, adminUsers []models.User, protokolData 
 	}
 	hashedPwdStr := string(hashedPassword)
 
+	usedUsernames := map[string]bool{}
 	for _, u := range adminUsers {
+		usedUsernames[u.Email] = true
 		upsertUser(userRepo, u)
 	}
 
-	for i, raw := range protokolData {
-		namePart := strings.ToLower(strings.ReplaceAll(raw.Name, " ", ""))
-		namePart = strings.ReplaceAll(namePart, ".", "")
-		email := namePart
+	for _, raw := range pegawaiData {
+		uname := raw.Username
+		if uname == "" {
+			uname = slugUsername(raw.Name)
+		}
+		base := uname
+		suffix := 2
+		for usedUsernames[uname] {
+			uname = fmt.Sprintf("%s%d", base, suffix)
+			suffix++
+		}
+		usedUsernames[uname] = true
 
-		user := models.User{
+		role := raw.Role
+		if role == "" {
+			role = "protokol"
+		}
+
+		u := models.User{
 			Name:         raw.Name,
-			Email:        email,
+			Email:        uname,
 			Password:     hashedPwdStr,
-			Role:         "protokol",
+			Role:         role,
 			DemoPassword: password,
+			TelegramID:   fmt.Sprintf("TUS-%03d", 10+raw.No),
 			Jabatan:      raw.Jabatan,
 			Pangkat:      raw.Pangkat,
-			Golongan:     raw.Golongan,
+			Golongan:     formatGolongan(raw.Golongan),
 			TingkatBiaya: raw.TingkatBiaya,
 			NIP:          raw.NIP,
-			NomorHP:      fmt.Sprintf("081234567%03d", i+1),
 		}
-		upsertUser(userRepo, user)
+		upsertUser(userRepo, u)
 	}
 }
 
@@ -335,9 +462,124 @@ func upsertUser(userRepo user.Repository, u models.User) {
 		}
 	} else {
 		u.ID = existing.ID
-		u.Password = existing.Password // Keep existing password
+		u.Password = existing.Password
+		if existing.NomorHP != "" && u.NomorHP == "" {
+			u.NomorHP = existing.NomorHP
+		}
+		if existing.TelegramID != "" {
+			u.TelegramID = existing.TelegramID
+		}
 		if err := userRepo.UpdateUser(&u); err != nil {
 			log.Printf("Failed to update user %s: %v", u.Email, err)
+		}
+	}
+}
+
+func seedPimpinanAndPendamping(db *sql.DB) {
+	var existingCount int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM pimpinan`).Scan(&existingCount); err != nil || existingCount > 0 {
+		return
+	}
+
+	pimpinanSpecs := []pimpinanSpec{
+		{
+			ID: "11111111-1111-1111-1111-111111111101", Nama: "Dr. Cris Kuntadi, S.E., M.M.", Jabatan: "Sekretaris Jenderal",
+			Username: "pendampingsekjen", JabatanPendamping: "Pelaksana Biro Umum",
+			Pendampings: []pendampingSpec{
+				{"Muhammad Naufal Zul Hazmi", "Teknisi Sarana dan Prasarana", "20000801 202502 1 002"},
+				{"Haidar Ma'ruf Azis", "Pelaksana Biro Umum", "-"},
+				{"Rahmat Hidayat", "Driver Sekjen", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111110", Nama: "Drs. Aris Wahyudi", Jabatan: "Staf Ahli Menteri Bidang Ekonomi Ketenagakerjaan",
+			Username: "pendampingsahli1", JabatanPendamping: "Pelaksana Biro Umum",
+			Pendampings: []pendampingSpec{
+				{"Denny Kurniawan", "Driver Sahli Pak Aris", "-"},
+				{"Rabbani D.M. Saragih", "Pelaksana Biro Umum", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111108", Nama: "Estiarty Haryani, S.Pt., M.T.", Jabatan: "Staf Ahli Menteri Bidang Hubungan Antar Lembaga",
+			Username: "pendampingsahli2", JabatanPendamping: "Penata Layanan Operasional",
+			Pendampings: []pendampingSpec{
+				{"Ida Ayu Ketut Setianingsih", "Penata Layanan Operasional", "19970225 202521 2 011"},
+				{"Anjani Listyaningsih", "Penata Layanan Operasional", "19880619 202521 2 013"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111107", Nama: "Agung Nur Rohmad, S.T., M.M.", Jabatan: "Staf Ahli Menteri Bidang Hubungan Internasional",
+			Username: "pendampingsahli3", JabatanPendamping: "Pelaksana Biro Umum",
+			Pendampings: []pendampingSpec{
+				{"Rifqotur Rohmah", "Pelaksana Biro Umum", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111109", Nama: "Dr. Agus Triyono, S.Si., M.Kes.", Jabatan: "Staf Ahli Menteri Bidang Sosial, Politik, dan Kebijakan Publik",
+			Username: "pendampingsahli4", JabatanPendamping: "Pelaksana Biro Umum",
+			Pendampings: []pendampingSpec{
+				{"Adhi Ardiansyah", "Pelaksana Biro Umum", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111105", Nama: "Dr. Ir. Herry Nugraha, S.Si., M.M., MPP", Jabatan: "Staf Khusus Menteri",
+			Username: "pendampingstafsus1", JabatanPendamping: "Sespri Stafsus Pak Herry",
+			Pendampings: []pendampingSpec{
+				{"Muhammad Farras Fadhillah", "Sespri Stafsus Pak Herry", "-"},
+				{"Achmad Suryana", "Pramu Pimpinan", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111106", Nama: "Prof. Dr. Sukro Wahab, M.Si", Jabatan: "Staf Khusus Menteri",
+			Username: "pendampingstafsus2", JabatanPendamping: "Sespri Stafsus Pak Sukro",
+			Pendampings: []pendampingSpec{
+				{"Nizar", "Sespri Stafsus Pak Sukro", "-"},
+				{"Karlina Nur Azizah", "Sespri Stafsus Pak Sukro", "-"},
+				{"Cecep Rahman Hakim", "Sespri Stafsus Pak Sukro", "-"},
+				{"El Badri", "Driver Stafsus Pak Sukro", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111102", Nama: "Firmanuddin, SE., Ak., CA., CGCAE., IIAP.", Jabatan: "Staf Khusus Menteri",
+			Username: "pendampingstafsus3", JabatanPendamping: "Sespri Stafsus Pak Firman",
+			Pendampings: []pendampingSpec{
+				{"Fadhil Mustaqim", "Sespri Stafsus Pak Firman", "-"},
+				{"Ridho Fisabilillah", "Sespri Stafsus Pak Firman", "-"},
+				{"Sukaryadi", "Driver Stafsus Pak Firman", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111104", Nama: "Muhammad Arfian, MBA.", Jabatan: "Staf Khusus Menteri",
+			Username: "pendampingstafsus4", JabatanPendamping: "Sespri Stafsus Pak Arfian",
+			Pendampings: []pendampingSpec{
+				{"Ibrahim Muhammad Dhiyaulhaq", "Sespri Stafsus Pak Arfian", "-"},
+				{"Dewo Yigisworo", "Driver Stafsus Pak Arfin", "-"},
+			},
+		},
+		{
+			ID: "11111111-1111-1111-1111-111111111103", Nama: "Indra, S.H., M.H.", Jabatan: "Staf Khusus Menteri",
+			Username: "pendampingstafsus5", JabatanPendamping: "Sespri Stafsus Pak Indra",
+			Pendampings: []pendampingSpec{
+				{"Rizki Alif Ramadhan", "Sespri Stafsus Pak Indra", "-"},
+				{"Sahmon", "Driver Stafsus Pak Indra", "-"},
+			},
+		},
+	}
+
+	for _, ps := range pimpinanSpecs {
+		if _, err := db.Exec(`
+			INSERT INTO pimpinan (id, nama, jabatan, username, jabatan_pendamping, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
+			ON CONFLICT (id) DO NOTHING
+		`, ps.ID, ps.Nama, ps.Jabatan, ps.Username, ps.JabatanPendamping); err != nil {
+			log.Printf("Warning insert pimpinan %s: %v", ps.Nama, err)
+			continue
+		}
+		for _, pd := range ps.Pendampings {
+			_, _ = db.Exec(`
+				INSERT INTO pimpinan_pendamping (id, pimpinan_id, nama, jabatan, nip, created_at, updated_at)
+				VALUES (gen_random_uuid(), $1, $2, $3, $4, NOW(), NOW())
+			`, ps.ID, pd.Nama, pd.Jabatan, pd.NIP)
 		}
 	}
 }

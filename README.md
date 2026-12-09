@@ -8,12 +8,12 @@ The project follows a Monorepo structure separating the frontend and backend, or
 
 | Component | Technology | Description |
 | :--- | :--- | :--- |
-| **Frontend** | [SvelteKit](https://kit.svelte.dev/) | SSR/CSR hybrid web application using Node.js adapter. |
-| **Backend** | [Go (Golang)](https://go.dev/) | RESTful API using [Echo](https://echo.labstack.com/) framework. |
-| **Database** | [PostgreSQL](https://www.postgresql.org/) | Primary relational database with keyset pagination indexing. |
-| **Cache** | [Redis](https://redis.io/) | Session storage and caching layer. |
-| **PDF Engine** | [Gotenberg](https://gotenberg.dev/) | Microservice for converting documents to PDF. |
-| **Infra & Deployment** | [Podman](https://podman.io/) / Systemd | Container runtime, orchestrated using user-level systemd services. |
+| **Frontend** | [Svelte 5](https://svelte.dev/) + [SvelteKit 2](https://kit.svelte.dev/) | SSR/CSR hybrid web application (`@sveltejs/adapter-node`) styled with [Tailwind CSS v4](https://tailwindcss.com/), [Vite 7](https://vite.dev/), and [TypeScript](https://www.typescriptlang.org/). |
+| **Backend** | [Go 1.27](https://go.dev/) | RESTful API powered by [Echo v4](https://echo.labstack.com/), JWT (`golang-jwt/v5`), Zap logger, Excelize, and Telegram Bot webhook integration. |
+| **Database** | [PostgreSQL 16](https://www.postgresql.org/) | Primary relational database with keyset pagination indexing and SQL migrations (`golang-migrate/v4`). |
+| **Cache** | [Redis 7](https://redis.io/) | Session validation, API response caching, and token state store (`go-redis/v9`). |
+| **PDF & Document Engine** | [Gotenberg 8](https://gotenberg.dev/) + `gofpdf` | HTML/DOCX-to-PDF rendering pipeline and DOCX template generation for SPD, Rincian Biaya, dan Surat Tugas. |
+| **Infra & Deployment** | [Podman](https://podman.io/) / Systemd Quadlet | Rootless container runtime (`node:24-alpine`, `golang:1.27-alpine`) with automated GHCR + Doppler secret injection. |
 | **CI/CD Security** | [Trivy](https://aquasecurity.github.io/trivy/) | Automated vulnerability scanning for Go modules and npm packages. |
 
 ---
@@ -23,8 +23,8 @@ The project follows a Monorepo structure separating the frontend and backend, or
 To contribute to this project, you must have the following tools installed on your local machine:
 
 1.  **[Git](https://git-scm.com/)** - Version control.
-2.  **[Go](https://go.dev/dl/)** - Version 1.24+.
-3.  **[Node.js](https://nodejs.org/)** - LTS Version (v20+).
+2.  **[Go](https://go.dev/dl/)** - Version 1.27+ (local toolchain `1.27`).
+3.  **[Node.js](https://nodejs.org/)** - Version 24+ (LTS / compatible with npm 10+).
 4.  **[Podman Desktop](https://podman-desktop.io/)** (or Docker Desktop) - Container runtime.
 
 ---

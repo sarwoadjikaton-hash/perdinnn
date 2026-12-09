@@ -148,7 +148,7 @@ func run() error {
 		return fmt.Errorf("tidak ada user staf/protokol aktif di database")
 	}
 
-	// Prioritaskan pendamping.criskuntadi sebagai user utama agar akun demo Staf langsung melihat data lengkap
+	// Prioritaskan pendampingsekjen sebagai user utama agar akun demo Staf langsung melihat data lengkap
 	staffUsers = prioritizePrimaryDemoStaff(staffUsers)
 	pickStaff := func(idx int) dalkot.UserOption {
 		return staffUsers[idx%len(staffUsers)]
@@ -215,7 +215,7 @@ func prioritizePrimaryDemoStaff(users []dalkot.UserOption) []dalkot.UserOption {
 	var others []dalkot.UserOption
 	for _, u := range users {
 		emailLower := strings.ToLower(u.Email)
-		if strings.Contains(emailLower, "pendamping.criskuntadi") {
+		if emailLower == "pendampingsekjen" || strings.Contains(emailLower, "pendamping.criskuntadi") {
 			primary = append(primary, u)
 		} else {
 			others = append(others, u)

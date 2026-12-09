@@ -1,5 +1,5 @@
 # Stage 1: Build the Go binary
-FROM public.ecr.aws/docker/library/golang:1.25-alpine AS builder
+FROM public.ecr.aws/docker/library/golang:1.27-alpine AS builder
 
 # Install SSL ca certificates and UPX
 RUN apk --no-cache add ca-certificates tzdata upx

@@ -1,7 +1,7 @@
 services:
   frontend:
     build: !reset null
-    image: public.ecr.aws/docker/library/node:22-alpine
+    image: public.ecr.aws/docker/library/node:24-alpine
     working_dir: /app
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
 
