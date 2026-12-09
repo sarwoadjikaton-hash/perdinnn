@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"errors"
 	"net/url"
+	"strings"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -23,6 +25,32 @@ type Repository interface {
 	GetProcurementTypes(
 		ctx context.Context,
 	) ([]ProcurementType, error)
+
+	GetAccountCodes(
+		ctx context.Context,
+	) ([]AccountCode, error)
+
+	CreateProcurementType(
+		ctx context.Context,
+		name string,
+		accountCodeID *uuid.UUID,
+		code string,
+		mak string,
+	) (*ProcurementType, error)
+
+	UpdateProcurementType(
+		ctx context.Context,
+		id uuid.UUID,
+		name string,
+		accountCodeID *uuid.UUID,
+		code string,
+		mak string,
+	) (*ProcurementType, error)
+
+	DeleteProcurementType(
+		ctx context.Context,
+		id uuid.UUID,
+	) error
 
 	GetFundingSources(
 		ctx context.Context,
@@ -330,6 +358,7 @@ func (r *repository) GetProcurementTypes(
 		SELECT
 			pt.id,
 			pt.name,
+			pt.account_code_id,
 			ac.code,
 			ac.mak
 		FROM procurement_types pt
@@ -353,6 +382,7 @@ func (r *repository) GetProcurementTypes(
 		if err := rows.Scan(
 			&item.ID,
 			&item.Name,
+			&item.AccountCodeID,
 			&item.AccountCode,
 			&item.MAK,
 		); err != nil {
@@ -363,6 +393,209 @@ func (r *repository) GetProcurementTypes(
 	}
 
 	return results, rows.Err()
+}
+
+func (r *repository) GetAccountCodes(
+	ctx context.Context,
+) ([]AccountCode, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT id, code, mak, COALESCE(description, '')
+		FROM account_codes
+		ORDER BY code
+	`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	results := make([]AccountCode, 0)
+	for rows.Next() {
+		var item AccountCode
+		if err := rows.Scan(&item.ID, &item.Code, &item.MAK, &item.Description); err != nil {
+			return nil, err
+		}
+		results = append(results, item)
+	}
+	return results, rows.Err()
+}
+
+func (r *repository) resolveOrUpsertAccountCode(
+	ctx context.Context,
+	tx *sql.Tx,
+	accountCodeID *uuid.UUID,
+	code string,
+	mak string,
+) (uuid.UUID, string, string, error) {
+	if accountCodeID != nil && *accountCodeID != uuid.Nil {
+		var resolvedCode, resolvedMAK string
+		err := tx.QueryRowContext(ctx, `
+			SELECT code, mak FROM account_codes WHERE id = $1
+		`, *accountCodeID).Scan(&resolvedCode, &resolvedMAK)
+		if errors.Is(err, sql.ErrNoRows) {
+			return uuid.Nil, "", "", &ValidationError{Message: "Kode akun yang dipilih tidak ditemukan"}
+		}
+		if err != nil {
+			return uuid.Nil, "", "", err
+		}
+		return *accountCodeID, resolvedCode, resolvedMAK, nil
+	}
+
+	cleanCode := strings.TrimSpace(code)
+	cleanMAK := strings.TrimSpace(mak)
+	if cleanCode == "" {
+		return uuid.Nil, "", "", &ValidationError{Message: "Kode akun wajib dipilih atau diisi"}
+	}
+	if cleanMAK == "" {
+		cleanMAK = cleanCode
+	}
+
+	var id uuid.UUID
+	var resolvedCode, resolvedMAK string
+	err := tx.QueryRowContext(ctx, `
+		INSERT INTO account_codes (code, mak)
+		VALUES ($1, $2)
+		ON CONFLICT (code) DO UPDATE SET mak = EXCLUDED.mak
+		RETURNING id, code, mak
+	`, cleanCode, cleanMAK).Scan(&id, &resolvedCode, &resolvedMAK)
+	if err != nil {
+		return uuid.Nil, "", "", err
+	}
+	return id, resolvedCode, resolvedMAK, nil
+}
+
+func (r *repository) CreateProcurementType(
+	ctx context.Context,
+	name string,
+	accountCodeID *uuid.UUID,
+	code string,
+	mak string,
+) (*ProcurementType, error) {
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+
+	acID, acCode, acMAK, err := r.resolveOrUpsertAccountCode(ctx, tx, accountCodeID, code, mak)
+	if err != nil {
+		return nil, err
+	}
+
+	var ptID uuid.UUID
+	var ptName string
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO procurement_types (account_code_id, name, is_active)
+		VALUES ($1, $2, TRUE)
+		ON CONFLICT (name) DO UPDATE
+		SET account_code_id = EXCLUDED.account_code_id,
+			is_active = TRUE
+		RETURNING id, name
+	`, acID, name).Scan(&ptID, &ptName)
+	if err != nil {
+		return nil, err
+	}
+
+	// Pastikan baris pagu (budgets) tahun berjalan tersedia dengan nilai awal 0 (tidak menimpa jika sudah ada)
+	_, _ = tx.ExecContext(ctx, `
+		INSERT INTO budgets (year, procurement_type_id, amount)
+		VALUES ($1, $2, 0)
+		ON CONFLICT (year, procurement_type_id) DO NOTHING
+	`, time.Now().Year(), ptID)
+
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+
+	return &ProcurementType{
+		ID:            ptID,
+		Name:          ptName,
+		AccountCodeID: acID,
+		AccountCode:   acCode,
+		MAK:           acMAK,
+	}, nil
+}
+
+func (r *repository) UpdateProcurementType(
+	ctx context.Context,
+	id uuid.UUID,
+	name string,
+	accountCodeID *uuid.UUID,
+	code string,
+	mak string,
+) (*ProcurementType, error) {
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+
+	acID, acCode, acMAK, err := r.resolveOrUpsertAccountCode(ctx, tx, accountCodeID, code, mak)
+	if err != nil {
+		return nil, err
+	}
+
+	var ptID uuid.UUID
+	var ptName string
+	err = tx.QueryRowContext(ctx, `
+		UPDATE procurement_types
+		SET name = $2, account_code_id = $3, is_active = TRUE
+		WHERE id = $1
+		RETURNING id, name
+	`, id, name, acID).Scan(&ptID, &ptName)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+
+	return &ProcurementType{
+		ID:            ptID,
+		Name:          ptName,
+		AccountCodeID: acID,
+		AccountCode:   acCode,
+		MAK:           acMAK,
+	}, nil
+}
+
+func (r *repository) DeleteProcurementType(
+	ctx context.Context,
+	id uuid.UUID,
+) error {
+	var txCount int
+	if err := r.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM gup_transactions WHERE procurement_type_id = $1`, id).Scan(&txCount); err != nil {
+		return err
+	}
+
+	var budgetNonZero int
+	if err := r.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM budgets WHERE procurement_type_id = $1 AND amount > 0`, id).Scan(&budgetNonZero); err != nil {
+		return err
+	}
+
+	if txCount > 0 || budgetNonZero > 0 {
+		res, err := r.db.ExecContext(ctx, `UPDATE procurement_types SET is_active = FALSE WHERE id = $1`, id)
+		if err != nil {
+			return err
+		}
+		if aff, _ := res.RowsAffected(); aff == 0 {
+			return ErrNotFound
+		}
+		return nil
+	}
+
+	_, _ = r.db.ExecContext(ctx, `DELETE FROM budgets WHERE procurement_type_id = $1 AND amount = 0`, id)
+	res, err := r.db.ExecContext(ctx, `DELETE FROM procurement_types WHERE id = $1`, id)
+	if err != nil {
+		return err
+	}
+	if aff, _ := res.RowsAffected(); aff == 0 {
+		return ErrNotFound
+	}
+	return nil
 }
 
 func ensureFundingSourcesYear(ctx context.Context, db *sql.DB, year int) error {

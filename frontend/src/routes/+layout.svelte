@@ -4,16 +4,15 @@
 	import { loadingStore } from '$lib/shared/stores/loading';
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
-	import { fly, fade } from 'svelte/transition';
 	import { onMount } from 'svelte';
-	import { goto, beforeNavigate, afterNavigate } from '$app/navigation';
+	import { goto } from '$app/navigation';
 
 	import GlobalLoader from '$lib/shared/ui/loader/GlobalLoader.svelte';
 	import Toaster from '$lib/shared/ui/toast/Toaster.svelte';
 
 	// Layout Components
 	import Sidebar from '$lib/shared/ui/layout/Sidebar.svelte';
-	import MobileHeader from '$lib/shared/ui/layout/MobileHeader.svelte';
+	import MobileBottomNav from '$lib/shared/ui/layout/MobileBottomNav.svelte';
 	import SessionExpiredModal from '$lib/features/auth/ui/SessionExpiredModal.svelte';
 	import { sessionExpiredReason } from '$lib/features/auth/store';
 
@@ -34,25 +33,7 @@
 	let navTimer;
 	let storeLoading = false;
 	let storeTimer;
-	let mobileSidebarOpen = false;
 	let desktopSidebarOpen = false;
-
-	function toggleMobileSidebar() {
-		mobileSidebarOpen = !mobileSidebarOpen;
-	}
-
-	function closeMobileSidebar() {
-		mobileSidebarOpen = false;
-	}
-
-	// Navigation handling - We removed navLoading completely to prevent phantom loaders.
-	// SvelteKit's client-side routing is fast enough that a full-screen blocker is jarring.
-	// Instead, we just close the sidebar on navigation.
-	beforeNavigate(({ to, from }) => {
-		if (to?.url.pathname !== from?.url.pathname) {
-			mobileSidebarOpen = false;
-		}
-	});
 
 	// Handle loadingStore securely without reactivity loops
 	function handleStoreLoading(isLoadingState) {
@@ -83,7 +64,7 @@
 			: '');
 	$: contentContainerClass =
 		($userStore.loggedIn && !isBlankPage
-			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 '
+			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-8 '
 			: '') + 'min-h-full';
 </script>
 
@@ -144,35 +125,26 @@
 	</div>
 {:else}
 	<div
-		class="min-h-screen w-full flex font-sans antialiased text-[#1c1917] bg-[#f8f7f4]"
+		class="min-h-screen w-full max-w-full overflow-x-clip flex font-sans antialiased text-[#1c1917] bg-[#f8f7f4]"
 	>
 		{#if $userStore.loggedIn && !isBlankPage}
-			{#if mobileSidebarOpen}
-				<div
-					class="fixed inset-0 z-40 bg-slate-900/80 md:hidden"
-					on:click={closeMobileSidebar}
-					role="button"
-					tabindex="0"
-					on:keydown={(e) => e.key === 'Escape' && closeMobileSidebar()}
-				></div>
-			{/if}
-			<Sidebar mobileOpen={mobileSidebarOpen} bind:isSidebarOpen={desktopSidebarOpen} on:close={closeMobileSidebar} />
+			<Sidebar bind:isSidebarOpen={desktopSidebarOpen} />
 		{/if}
 
 		<div class={layoutShellClass}>
-			{#if $userStore.loggedIn && !isBlankPage}
-				<MobileHeader on:toggleSidebar={toggleMobileSidebar} />
-			{/if}
-
 			<!-- Main Content Area (Native Browser Hardware-Accelerated Scroll) -->
-			<main class="flex-1 w-full relative">
+			<main class="flex-1 w-full min-w-0 max-w-full relative">
 				<div class={contentContainerClass}>
-					<div class="min-h-full">
+					<div class="min-h-full min-w-0 max-w-full">
 						<slot />
 					</div>
 				</div>
 			</main>
 		</div>
+
+		{#if $userStore.loggedIn && !isBlankPage}
+			<MobileBottomNav />
+		{/if}
 	</div>
 
 	<!-- Render the Session Expired Modal if a reason exists -->

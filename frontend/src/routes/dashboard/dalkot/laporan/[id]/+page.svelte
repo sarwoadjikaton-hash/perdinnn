@@ -11,6 +11,7 @@
         MapPin,
         Printer,
         ReceiptText,
+        Settings2,
         Upload,
         X
     } from 'lucide-svelte';
@@ -34,7 +35,9 @@
         formatDalkotParticipantCount
     } from '$lib/shared/stores/master-data';
     import { toast } from '$lib/shared/stores/toast';
+    import { settingsStore } from '$lib/shared/stores/settings';
     import {
+        DEFAULT_DALKOT_SIGNATORIES,
         preloadDalkotSettings,
         printDaftarPenerimaan,
         printDpr,
@@ -102,6 +105,37 @@
     // Preview Modal State
     let isPreviewOpen = false;
     let previewFile: DalkotFileRef | null = null;
+
+    // Pengaturan Akun Daftar Penerimaan di Tab Rincian Biaya (khusus Super Admin & Tim Keuangan)
+    let dalkotAkunInput = '';
+    let dalkotAkunInitialized = false;
+    let savingDalkotAkun = false;
+    $: canManageDalkotAkun = ['super_admin', 'tim_keuangan'].includes(
+        ($userStore?.role || '').toLowerCase()
+    );
+    $: if (!dalkotAkunInitialized && $settingsStore.isLoaded) {
+        dalkotAkunInput = ($settingsStore.dalkot_akun || '').trim() || DEFAULT_DALKOT_SIGNATORIES.akun;
+        dalkotAkunInitialized = true;
+    }
+
+    async function saveDalkotAkunSetting() {
+        if (!canManageDalkotAkun || savingDalkotAkun) return;
+        const cleanAkun = dalkotAkunInput.trim();
+        if (!cleanAkun) {
+            toast.error('Nama / kode akun Daftar Penerimaan wajib diisi.');
+            return;
+        }
+        savingDalkotAkun = true;
+        try {
+            await api.updateSettings({ dalkot_akun: cleanAkun });
+            settingsStore.update((prev) => ({ ...prev, dalkot_akun: cleanAkun, isLoaded: true }));
+            toast.success('Nama / kode akun Daftar Penerimaan berhasil disimpan.');
+        } catch (err: any) {
+            toast.error(err?.message || 'Gagal menyimpan akun Daftar Penerimaan.');
+        } finally {
+            savingDalkotAkun = false;
+        }
+    }
 
     type AggregatedOfficer = {
         id: string;
@@ -1830,7 +1864,12 @@
                     type="button"
                     on:click={() => {
                         const live = getLiveDetailForPrint();
-                        if (live) printDaftarPenerimaan(live);
+                        if (live) {
+                            const akunOverride = canManageDalkotAkun && dalkotAkunInput.trim()
+                                ? { akun: dalkotAkunInput.trim() }
+                                : undefined;
+                            printDaftarPenerimaan(live, akunOverride);
+                        }
                     }}
                     class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#14378c] transition-colors cursor-pointer"
                 >
@@ -2581,6 +2620,50 @@
             <!-- Tab Rincian Biaya Dalam Kota (Disamakan Formatnya dengan Dinas Luar Kota) -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
                 <div class="p-4 sm:p-6 md:p-8 space-y-4">
+                    {#if canManageDalkotAkun}
+                        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <Settings2 size={15} class="text-[#14378c]" />
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-800">
+                                        Nama / Kode Akun Daftar Penerimaan Dalam Kota
+                                    </h4>
+                                </div>
+                                <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-[#14378c]">
+                                    Khusus Admin / Tim Keuangan
+                                </span>
+                            </div>
+                            <form
+                                class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+                                on:submit|preventDefault={saveDalkotAkunSetting}
+                            >
+                                <div class="relative flex-1">
+                                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                                        AKUN :
+                                    </span>
+                                    <input
+                                        id="dalkotAkunRincianInput"
+                                        type="text"
+                                        bind:value={dalkotAkunInput}
+                                        disabled={savingDalkotAkun}
+                                        placeholder="Contoh: 026.2158.EBA.994.002.I.524113"
+                                        class="w-full h-9 rounded-lg border border-slate-300 bg-white pl-16 pr-3 text-xs sm:text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none disabled:opacity-60"
+                                    />
+                                </div>
+                                <Button
+                                    type="submit"
+                                    disabled={savingDalkotAkun}
+                                    class="h-9 bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 shrink-0"
+                                >
+                                    {savingDalkotAkun ? 'Menyimpan...' : 'Simpan Akun'}
+                                </Button>
+                            </form>
+                            <p class="text-[11px] text-slate-500">
+                                Langsung ditampilkan pada bagian <strong>AKUN : ...</strong> saat mencetak Daftar Penerimaan Dalam Kota.
+                            </p>
+                        </div>
+                    {/if}
+
                     {#if hasStakeholderWithoutPimpinan && canEdit}
                         <div class="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="text-xs text-slate-700 space-y-0.5">

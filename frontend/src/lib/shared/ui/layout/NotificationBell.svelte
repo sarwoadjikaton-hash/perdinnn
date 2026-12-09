@@ -91,11 +91,11 @@
             open = !open;
             if (open) fetchNotifications();
         }}
-        class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 shadow-[0_1px_4px_rgba(15,23,42,0.03)] hover:bg-slate-50 hover:text-blue-600 hover:border-slate-300 transition-colors cursor-pointer"
+        class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6e3dc] bg-white text-[#57534e] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#f2f0eb]/60 hover:text-[#14378c] hover:border-[#d6d3cb] transition-colors cursor-pointer"
         title="Notifikasi & Peringatan"
         aria-label="Notifikasi"
     >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
         {#if unreadCount > 0}
@@ -106,7 +106,7 @@
     </button>
 
     {#if open}
-        <div class="absolute right-0 top-full mt-2 z-50 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden">
+        <div class="absolute right-0 top-full mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] sm:w-96 rounded-xl border border-[#e6e3dc] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.08)] overflow-hidden">
             <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50">
                 <div class="text-xs font-bold  text-slate-700">
                     Notifikasi ({unreadCount} baru)

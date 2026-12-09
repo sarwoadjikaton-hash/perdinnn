@@ -151,9 +151,25 @@
 <svelte:window on:click={handleProfileOutsideClick} />
 
 {#if $userStore.loggedIn && !isForbidden}
-    <!-- Transparent Top Utility Strip (Dedicated space, never overlaps content cards) -->
-    <div class="mb-6 flex items-center justify-between gap-3 border-b border-[#e6e3dc] pb-3.5 print:hidden">
-        <div class="hidden sm:flex items-center gap-2 text-xs text-[#78716c]">
+    <!-- Unified Top Utility Bar (Sticky app bar on mobile, clean strip on desktop) -->
+    <div class="sticky top-0 z-30 -mx-4 sm:-mx-6 mb-4 md:mb-6 flex items-center justify-between gap-3 border-b border-[#e6e3dc] bg-[#f8f7f4]/95 backdrop-blur-sm px-4 sm:px-6 py-2.5 md:static md:mx-0 md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0 md:pb-3.5 print:hidden">
+        <!-- Mobile Brand & Section Title -->
+        <div class="flex md:hidden items-center gap-2.5 min-w-0">
+            <a href="/dashboard" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e6e3dc] bg-white p-1">
+                <img src="/kemnaker-ri-logo-only.webp" alt="Logo Kemnaker RI" class="h-full w-full object-contain" />
+            </a>
+            <div class="min-w-0">
+                <p class="truncate text-[14px] font-semibold text-[#1c1917] leading-tight">
+                    {isForbidden ? 'Akses Ditolak' : currentSectionLabel}
+                </p>
+                <p class="truncate text-[11px] text-[#78716c] leading-tight mt-0.5">
+                    SIPERDIN
+                </p>
+            </div>
+        </div>
+
+        <!-- Desktop Breadcrumb -->
+        <div class="hidden md:flex items-center gap-2 text-xs text-[#78716c]">
             <span class="font-medium text-[#1c1917]">SIPERDIN</span>
             <span class="text-[#d6d3cb]">/</span>
             <span class="text-[#57534e]">{isForbidden ? 'Akses Ditolak' : currentSectionLabel}</span>
@@ -280,7 +296,7 @@
 
 {#if isPasswordNotifVisible}
     <div
-        class="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm rounded-xl border border-[#e6e3dc] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
+        class="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#e6e3dc] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
         role="status"
         aria-live="polite"
     >

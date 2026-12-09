@@ -47,10 +47,25 @@ type Transaction struct {
 }
 
 type ProcurementType struct {
+	ID            uuid.UUID `json:"id"`
+	Name          string    `json:"name"`
+	AccountCodeID uuid.UUID `json:"accountCodeId"`
+	AccountCode   string    `json:"accountCode"`
+	MAK           string    `json:"mak"`
+}
+
+type AccountCode struct {
 	ID          uuid.UUID `json:"id"`
-	Name        string    `json:"name"`
-	AccountCode string    `json:"accountCode"`
+	Code        string    `json:"code"`
 	MAK         string    `json:"mak"`
+	Description string    `json:"description"`
+}
+
+type SaveProcurementTypeInput struct {
+	Name          string `json:"name"`
+	AccountCodeID string `json:"accountCodeId"`
+	AccountCode   string `json:"accountCode"`
+	MAK           string `json:"mak"`
 }
 
 type FundingSource struct {
@@ -63,6 +78,7 @@ type FundingSource struct {
 
 type MasterData struct {
 	ProcurementTypes []ProcurementType `json:"procurementTypes"`
+	AccountCodes     []AccountCode     `json:"accountCodes"`
 	FundingSources   []FundingSource   `json:"fundingSources"`
 }
 

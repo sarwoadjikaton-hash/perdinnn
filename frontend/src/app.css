@@ -133,7 +133,9 @@
     background-color: #f8f7f4;
     color: #1c1917;
     width: 100%;
+    max-width: 100%;
     min-height: 100vh;
+    overflow-x: clip;
     overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
   }
@@ -256,6 +258,106 @@
   }
 
   /* CSS Shadows removed permanently for SOTA 60FPS Performance */
+}
+
+/* MOBILE FIXED TABLE: Sticky first column + contained horizontal scroll (page never shifts sideways) */
+@media screen and (max-width: 767px) {
+  .overflow-x-auto:has(> table > thead),
+  .overflow-auto:has(> table > thead) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+  }
+
+  .overflow-x-auto:has(> table > thead)::-webkit-scrollbar,
+  .overflow-auto:has(> table > thead)::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .overflow-x-auto:has(> table > thead)::-webkit-scrollbar-track,
+  .overflow-auto:has(> table > thead)::-webkit-scrollbar-track {
+    background: #f8f7f4;
+  }
+
+  .overflow-x-auto:has(> table > thead)::-webkit-scrollbar-thumb,
+  .overflow-auto:has(> table > thead)::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 113, 108, 0.35);
+    border-radius: 9999px;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr > th,
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr > th {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e6e3dc;
+    background-color: #f8f7f4;
+    color: #57534e;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr > td:not([colspan]),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr > td:not([colspan]) {
+    padding: 12px 14px;
+    vertical-align: top;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:not(:last-child) > td,
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:not(:last-child) > td {
+    border-bottom: 1px solid #f2f0eb;
+  }
+
+  /* Pinned first column header */
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr:first-child > th:first-child:not([colspan]),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr:first-child > th:first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 25;
+    max-width: 140px;
+    background-color: #f8f7f4;
+    border-right: 1px solid #e6e3dc;
+    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.14);
+    background-clip: padding-box;
+  }
+
+  /* Pinned first column body & footer cells */
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr > td:first-child:not([colspan]),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr > td:first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 12;
+    max-width: 140px;
+    background-color: #ffffff;
+    border-right: 1px solid #e6e3dc;
+    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.12);
+    background-clip: padding-box;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:hover > td:first-child:not([colspan]),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:hover > td:first-child:not([colspan]) {
+    background-color: #f8f7f4;
+  }
+
+  .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tfoot > tr > td:first-child:not([colspan]),
+  .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tfoot > tr > td:first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 15;
+    max-width: 140px;
+    background-color: #f8f7f4;
+    border-right: 1px solid #e6e3dc;
+    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.14);
+    background-clip: padding-box;
+  }
 }
 
 /* PAGED.JS GLOBAL FRAGMENTATION FIX */

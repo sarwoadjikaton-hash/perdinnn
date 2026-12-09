@@ -35,7 +35,7 @@
 
     <!-- Table Container -->
     <div class="flex-1 overflow-x-auto">
-        <table class="w-full text-sm text-left border-collapse">
+        <table class="w-full min-w-[640px] text-sm text-left border-collapse">
             <thead class="bg-slate-50/70 text-slate-400 font-semibold uppercase text-[10.5px] tracking-wider border-b border-slate-100">
                 <tr>
                     {#if isProtokol}

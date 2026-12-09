@@ -78,11 +78,11 @@
             </p>
         </div>
 
-        <div class="inline-flex rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5 self-start sm:self-auto shrink-0">
+        <div class="grid w-full sm:w-auto sm:inline-flex {hasDalkot ? 'grid-cols-3' : 'grid-cols-2'} rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5 gap-0.5 shrink-0">
             <button
                 type="button"
                 on:click={() => (activeTab = 'tren')}
-                class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer {activeTab === 'tren'
+                class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'tren'
                     ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
                     : 'text-[#57534e] hover:text-[#1c1917]'}"
             >
@@ -91,7 +91,7 @@
             <button
                 type="button"
                 on:click={() => (activeTab = 'rincian')}
-                class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer {activeTab === 'rincian'
+                class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'rincian'
                     ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
                     : 'text-[#57534e] hover:text-[#1c1917]'}"
             >
@@ -101,7 +101,7 @@
                 <button
                     type="button"
                     on:click={() => (activeTab = 'dalkot')}
-                    class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer {activeTab === 'dalkot'
+                    class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'dalkot'
                         ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
                         : 'text-[#57534e] hover:text-[#1c1917]'}"
                 >
@@ -112,7 +112,7 @@
     </div>
 
     <!-- Body -->
-    <div class="p-5 flex-1 flex flex-col justify-between">
+    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
         {#if activeTab === 'tren'}
             {#if !monthlyTrend || monthlyTrend.length === 0}
                 <div class="py-14 text-center text-xs text-slate-400">Belum ada data tren bulanan</div>

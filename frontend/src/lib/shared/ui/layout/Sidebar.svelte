@@ -309,7 +309,7 @@
 </script>
 
 <aside
-    class="sidebar-root fixed inset-y-0 left-0 z-[60] flex h-[100dvh] max-w-[85vw] transform flex-col border-r border-[#e6e3dc] bg-[#fdfcfa] shadow-[0_8px_24px_rgba(28,25,23,0.06)] transition-[width,transform] duration-200 ease-out md:shadow-none print:hidden {mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'} {isSidebarOpen || mobileOpen ? 'w-[264px]' : 'w-[76px]'}"
+    class="sidebar-root fixed inset-y-0 left-0 z-[60] hidden md:flex h-[100dvh] max-w-[85vw] transform flex-col border-r border-[#e6e3dc] bg-[#fdfcfa] transition-[width,transform] duration-200 ease-out print:hidden {isSidebarOpen ? 'w-[264px]' : 'w-[76px]'}"
     style="will-change: width, transform;"
     on:mouseenter={() => {
         if (!mobileOpen) isSidebarOpen = true;

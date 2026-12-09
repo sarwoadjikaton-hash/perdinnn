@@ -452,10 +452,10 @@
             <div class="p-10 text-center text-sm text-slate-500">Belum ada sumber dana pada tahun {year}</div>
         {:else}
             <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
+                <table class="min-w-[640px] w-full text-sm">
                     <thead class="bg-slate-50/70 text-left text-xs font-medium text-slate-500 border-b border-slate-100">
                         <tr>
-                            <th class="px-5 py-3">Kode</th>
+                            <th class="px-5 py-3 whitespace-nowrap">Kode</th>
                             <th class="px-5 py-3">Nama Sumber Dana</th>
                             <th class="px-5 py-3 text-right">Pagu</th>
                             <th class="px-5 py-3">Status</th>
@@ -505,10 +505,10 @@
             <div class="p-10 text-center text-sm text-slate-500">Belum ada alokasi dana.</div>
         {:else}
             <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
+                <table class="min-w-[760px] w-full text-sm">
                     <thead class="bg-slate-50 text-left text-xs font-bold  text-slate-500">
                         <tr>
-                            <th class="px-5 py-4">Tanggal</th>
+                            <th class="px-5 py-4 whitespace-nowrap">Tanggal</th>
                             <th class="px-5 py-4">Jenis</th>
                             <th class="px-5 py-4">Sumber Dana</th>
                             <th class="px-5 py-4 text-right">Nominal</th>

@@ -162,9 +162,15 @@
     }
 
     function getStatusChipClass(status) {
-        if (status === 'Berlangsung') return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
-        if (status === 'Akan Datang') return 'bg-blue-100 text-blue-800 border border-blue-200';
-        return 'bg-slate-100 text-slate-700 border border-slate-200';
+        if (status === 'Berlangsung') return 'bg-emerald-50 text-emerald-800 border border-emerald-200/80';
+        if (status === 'Akan Datang') return 'bg-[#eef2fa] text-[#14378c] border border-[#dce4f5]';
+        return 'bg-[#f2f0eb] text-[#57534e] border border-[#e6e3dc]';
+    }
+
+    function getStatusDotClass(status) {
+        if (status === 'Berlangsung') return 'bg-emerald-600';
+        if (status === 'Akan Datang') return 'bg-[#14378c]';
+        return 'bg-[#a8a29e]';
     }
 </script>
 
@@ -172,29 +178,29 @@
     <title>Agenda Pimpinan - SIPERDIN Kemnaker RI</title>
 </svelte:head>
 
-<div class="w-full space-y-6 pb-20">
+<div class="w-full space-y-5 pb-12">
     <!-- Top Header Banner -->
-    <div class="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="rounded-xl border border-[#e6e3dc] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-xs font-medium text-slate-500">Jadwal &amp; Penugasan Protokol</p>
-                <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+                <p class="text-xs font-medium text-[#78716c]">Jadwal &amp; Penugasan Protokol</p>
+                <h1 class="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[#1c1917]">
                     Agenda Pimpinan
                 </h1>
-                <p class="mt-1 text-sm text-slate-500">
+                <p class="mt-1 text-xs sm:text-sm text-[#57534e]">
                     Jadwal perjalanan dinas pimpinan beserta pendamping protokol
                 </p>
             </div>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
                 <button
                     type="button"
                     on:click={loadAgendaData}
                     disabled={loading}
-                    class="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer"
+                    class="inline-flex h-9 items-center gap-2 rounded-lg border border-[#e6e3dc] bg-white px-3.5 text-xs font-medium text-[#1c1917] hover:bg-[#f2f0eb] disabled:opacity-50 transition-colors cursor-pointer"
                 >
-                    <svg class="h-4 w-4 {loading ? 'animate-spin text-[#14378c]' : 'text-slate-500'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    <svg class="h-4 w-4 {loading ? 'animate-spin text-[#14378c]' : 'text-[#78716c]'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                     Segarkan
                 </button>
@@ -202,56 +208,56 @@
         </div>
 
         <!-- Stats Overview Cards -->
-        <div class="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-            <div class="rounded-lg border border-slate-200/80 bg-slate-50/70 p-4">
-                <div class="text-xs font-medium text-slate-500">Total Pimpinan</div>
-                <div class="mt-1.5 flex items-baseline gap-2">
-                    <span class="font-mono text-2xl font-semibold text-slate-900 tabular-nums">{stakeholders.length || 9}</span>
-                    <span class="text-xs text-slate-400">Stakeholder</span>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
+                <div class="text-xs text-[#57534e]">Total Pimpinan</div>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                    <span class="font-mono text-xl sm:text-2xl font-medium text-[#1c1917] tabular-nums">{stakeholders.length || 9}</span>
+                    <span class="text-[11px] text-[#78716c]">pejabat</span>
                 </div>
             </div>
 
-            <div class="rounded-lg border border-slate-200/80 bg-slate-50/70 p-4">
-                <div class="text-xs font-medium text-slate-500">Berlangsung</div>
-                <div class="mt-1.5 flex items-baseline gap-2">
-                    <span class="font-mono text-2xl font-semibold text-emerald-700 tabular-nums">{activeAgendas}</span>
-                    <span class="text-xs text-slate-400">Hari ini</span>
+            <div class="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
+                <div class="text-xs text-[#57534e]">Berlangsung</div>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                    <span class="font-mono text-xl sm:text-2xl font-medium text-emerald-700 tabular-nums">{activeAgendas}</span>
+                    <span class="text-[11px] text-[#78716c]">hari ini</span>
                 </div>
             </div>
 
-            <div class="rounded-lg border border-slate-200/80 bg-slate-50/70 p-4">
-                <div class="text-xs font-medium text-slate-500">Akan Datang</div>
-                <div class="mt-1.5 flex items-baseline gap-2">
-                    <span class="font-mono text-2xl font-semibold text-[#14378c] tabular-nums">{upcomingAgendas}</span>
-                    <span class="text-xs text-slate-400">Terjadwal</span>
+            <div class="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
+                <div class="text-xs text-[#57534e]">Akan Datang</div>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                    <span class="font-mono text-xl sm:text-2xl font-medium text-[#14378c] tabular-nums">{upcomingAgendas}</span>
+                    <span class="text-[11px] text-[#78716c]">terjadwal</span>
                 </div>
             </div>
 
-            <div class="rounded-lg border border-slate-200/80 bg-slate-50/70 p-4">
-                <div class="text-xs font-medium text-slate-500">Selesai</div>
-                <div class="mt-1.5 flex items-baseline gap-2">
-                    <span class="font-mono text-2xl font-semibold text-slate-700 tabular-nums">{completedAgendas}</span>
-                    <span class="text-xs text-slate-400">Riwayat</span>
+            <div class="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] p-3.5">
+                <div class="text-xs text-[#57534e]">Selesai</div>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                    <span class="font-mono text-xl sm:text-2xl font-medium text-[#57534e] tabular-nums">{completedAgendas}</span>
+                    <span class="text-[11px] text-[#78716c]">riwayat</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Unified Compact Filter Bar (Dropdown Pimpinan + Search + Status Filter) -->
-    <div class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_12px_rgba(15,23,42,0.035)] space-y-4">
-        <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-3">
+    <!-- Unified Compact Filter Bar -->
+    <div class="rounded-xl border border-[#e6e3dc] bg-white p-4 shadow-[0_1px_2px_rgba(28,25,23,0.04)] space-y-3">
+        <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2.5">
             <!-- Dropdown Pilih Pimpinan -->
-            <div class="w-full xl:w-80 shrink-0">
+            <div class="w-full xl:w-72 shrink-0">
                 <label for="pimpinan-dropdown" class="sr-only">Pilih Pimpinan</label>
                 <select
                     id="pimpinan-dropdown"
                     bind:value={selectedStakeholder}
-                    class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-semibold text-slate-800 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 transition"
+                    class="w-full h-10 rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] px-3 text-xs font-medium text-[#1c1917] focus:bg-white focus:border-[#14378c] focus:outline-none focus:ring-2 focus:ring-[#14378c]/10 transition-colors"
                 >
-                    <option value="all">Semua Pimpinan ({agendas.length} Agenda)</option>
+                    <option value="all">Semua Pimpinan ({agendas.length} agenda)</option>
                     {#each stakeholders as sh}
                         <option value={sh.nama}>
-                            {sh.nama} — {sh.jabatan} ({sh.totalAgendas} Agenda)
+                            {sh.nama} — {sh.jabatan} ({sh.totalAgendas})
                         </option>
                     {/each}
                 </select>
@@ -262,41 +268,41 @@
                 <input
                     type="text"
                     bind:value={searchQuery}
-                    placeholder="Cari lokasi, kota, agenda, No. SPD, atau nama petugas..."
-                    class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 text-xs font-medium text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10 transition"
+                    placeholder="Cari lokasi, agenda, SPD, atau petugas"
+                    class="w-full h-10 rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] pl-9 pr-3 text-xs text-[#1c1917] placeholder:text-[#78716c] focus:bg-white focus:border-[#14378c] focus:outline-none focus:ring-2 focus:ring-[#14378c]/10 transition-colors"
                 />
-                <svg class="absolute left-3.5 top-3 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <svg class="absolute left-3 top-3 h-4 w-4 text-[#78716c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
             </div>
 
-            <!-- Status Filter Pills -->
-            <div class="inline-flex flex-wrap items-center rounded-xl border border-slate-200 bg-slate-50/70 p-1 gap-1 shrink-0">
+            <!-- Status Filter Tabs (2x2 on mobile, inline on sm+) -->
+            <div class="grid grid-cols-2 sm:inline-flex items-center rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5 gap-0.5 shrink-0">
                 <button
                     type="button"
                     on:click={() => (statusFilter = 'all')}
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer {statusFilter === 'all' ? 'bg-slate-900 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                    class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap {statusFilter === 'all' ? 'bg-white text-[#1c1917] shadow-[0_1px_2px_rgba(28,25,23,0.06)]' : 'text-[#57534e] hover:text-[#1c1917]'}"
                 >
                     Semua ({agendas.length})
                 </button>
                 <button
                     type="button"
                     on:click={() => (statusFilter = 'Berlangsung')}
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer {statusFilter === 'Berlangsung' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                    class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap {statusFilter === 'Berlangsung' ? 'bg-white text-emerald-700 shadow-[0_1px_2px_rgba(28,25,23,0.06)]' : 'text-[#57534e] hover:text-[#1c1917]'}"
                 >
                     Berlangsung ({activeAgendas})
                 </button>
                 <button
                     type="button"
                     on:click={() => (statusFilter = 'Akan Datang')}
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer {statusFilter === 'Akan Datang' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                    class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap {statusFilter === 'Akan Datang' ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.06)]' : 'text-[#57534e] hover:text-[#1c1917]'}"
                 >
                     Akan Datang ({upcomingAgendas})
                 </button>
                 <button
                     type="button"
                     on:click={() => (statusFilter = 'Selesai')}
-                    class="rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer {statusFilter === 'Selesai' ? 'bg-slate-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}"
+                    class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap {statusFilter === 'Selesai' ? 'bg-white text-[#1c1917] shadow-[0_1px_2px_rgba(28,25,23,0.06)]' : 'text-[#57534e] hover:text-[#1c1917]'}"
                 >
                     Selesai ({completedAgendas})
                 </button>
@@ -305,20 +311,20 @@
 
         <!-- Selected Pimpinan Compact Info Strip -->
         {#if selectedStakeholderObj}
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3">
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-bold text-xs {getPimpinanColor(selectedStakeholderObj.nama)}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[#dce4f5] bg-[#eef2fa]/60 px-3.5 py-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-medium text-xs {getPimpinanColor(selectedStakeholderObj.nama)}">
                         {getPimpinanInitial(selectedStakeholderObj.nama)}
                     </span>
-                    <div>
-                        <div class="text-xs font-bold text-slate-900">{selectedStakeholderObj.nama}</div>
-                        <div class="text-[11px] font-medium text-slate-600">{selectedStakeholderObj.jabatan}</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-[#1c1917] truncate">{selectedStakeholderObj.nama}</div>
+                        <div class="text-[11px] text-[#57534e] truncate">{selectedStakeholderObj.jabatan}</div>
                     </div>
                     {#if selectedStakeholderObj.pendamping && selectedStakeholderObj.pendamping.length > 0}
-                        <div class="flex flex-wrap items-center gap-1.5 sm:border-l sm:border-blue-200/80 sm:pl-3">
-                            <span class="text-[10px] font-bold  text-slate-500">Pendamping:</span>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:border-l sm:border-[#dce4f5] sm:pl-3">
+                            <span class="text-[11px] text-[#78716c]">Pendamping:</span>
                             {#each selectedStakeholderObj.pendamping as p}
-                                <span class="rounded-md bg-white border border-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-800">
+                                <span class="rounded bg-white border border-[#e6e3dc] px-2 py-0.5 text-[11px] font-medium text-[#1c1917]">
                                     {p}
                                 </span>
                             {/each}
@@ -328,102 +334,95 @@
                 <button
                     type="button"
                     on:click={() => (selectedStakeholder = 'all')}
-                    class="self-start sm:self-center text-xs font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    class="self-start sm:self-center text-xs font-medium text-[#14378c] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
-                    Tampilkan Semua
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    Tampilkan semua
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
         {/if}
     </div>
 
     {#if loading}
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-12 text-center shadow-sm">
-            <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent"></div>
-            <p class="mt-4 text-sm font-semibold text-slate-600">Memuat data agenda pimpinan...</p>
+        <div class="rounded-xl border border-[#e6e3dc] bg-white p-12 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+            <div class="inline-block h-7 w-7 animate-spin rounded-full border-2 border-[#e6e3dc] border-t-[#14378c]"></div>
+            <p class="mt-3 text-xs font-medium text-[#57534e]">Memuat data agenda pimpinan</p>
         </div>
     {:else}
-        <!-- BAGIAN 1: KALENDER AGENDA PIMPINAN (Terpisah dari Daftar) -->
-        <section class="space-y-4">
-            <div class="flex items-center justify-between px-0.5">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900 tracking-tight">Kalender Agenda</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Klik tanggal pada kalender untuk melihat rincian jadwal pimpinan pada hari tersebut.</p>
-                </div>
+        <!-- BAGIAN 1: KALENDER AGENDA PIMPINAN -->
+        <section class="space-y-3">
+            <div class="px-0.5">
+                <h2 class="text-[15px] font-semibold text-[#1c1917]">Kalender Agenda</h2>
+                <p class="text-xs text-[#78716c] mt-0.5">Pilih tanggal pada kalender untuk melihat rincian jadwal pimpinan</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
                 <!-- Main Calendar Box -->
-                <div class="lg:col-span-2 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
+                <div class="lg:col-span-2 rounded-xl border border-[#e6e3dc] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
                     <!-- Calendar Header -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                        <div class="flex items-center gap-2">
+                    <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-[#f2f0eb]">
+                        <div class="flex items-center gap-1.5 sm:gap-2">
                             <button
                                 type="button"
                                 on:click={prevCalendarMonth}
                                 aria-label="Bulan sebelumnya"
-                                class="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+                                class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e6e3dc] text-[#57534e] hover:bg-[#f2f0eb] hover:text-[#1c1917] transition-colors cursor-pointer"
                             >
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
                             </button>
-                            <h3 class="text-base font-bold text-slate-900 min-w-[150px] text-center">
+                            <h3 class="text-sm sm:text-base font-semibold text-[#1c1917] min-w-[132px] sm:min-w-[156px] text-center tabular-nums">
                                 {monthNames[calendarMonth]} {calendarYear}
                             </h3>
                             <button
                                 type="button"
                                 on:click={nextCalendarMonth}
                                 aria-label="Bulan berikutnya"
-                                class="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+                                class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e6e3dc] text-[#57534e] hover:bg-[#f2f0eb] hover:text-[#1c1917] transition-colors cursor-pointer"
                             >
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
                             </button>
                         </div>
 
                         <button
                             type="button"
                             on:click={resetCalendarToToday}
-                            class="rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition cursor-pointer"
+                            class="h-8 rounded-lg border border-[#dce4f5] bg-[#eef2fa] px-3 text-xs font-medium text-[#14378c] hover:bg-[#e1e8f7] transition-colors cursor-pointer"
                         >
-                            Hari Ini
+                            Hari ini
                         </button>
                     </div>
 
-                    <!-- Penjelasan Setiap Warna Kalender -->
-                    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-slate-200/70 bg-slate-50/80 px-4 py-2.5 text-[11px] text-slate-600">
-                        <span class="font-bold text-slate-700 mr-1">Keterangan Warna:</span>
-                        <div class="inline-flex items-center gap-1.5">
-                            <span class="h-3 w-3 rounded bg-emerald-100 border border-emerald-400"></span>
-                            <span><strong class="text-emerald-800">Hijau</strong> = Berlangsung (aktif hari ini)</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5">
-                            <span class="h-3 w-3 rounded bg-blue-100 border border-blue-400"></span>
-                            <span><strong class="text-blue-800">Biru</strong> = Akan Datang (terjadwal)</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5">
-                            <span class="h-3 w-3 rounded bg-slate-200 border border-slate-400"></span>
-                            <span><strong class="text-slate-700">Abu-abu</strong> = Selesai (riwayat)</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5">
-                            <span class="h-3 w-3 rounded-full bg-blue-600"></span>
-                            <span><strong class="text-slate-800">Bulatan Biru</strong> = Tanggal Hari Ini</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5">
-                            <span class="h-3 w-3 rounded border-2 border-blue-600 bg-blue-50"></span>
-                            <span><strong class="text-slate-800">Bingkai Biru</strong> = Tanggal Dipilih</span>
-                        </div>
+                    <!-- Quiet Compact Legend -->
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#57534e]">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                            Berlangsung
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-[#14378c]"></span>
+                            Akan datang
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-[#a8a29e]"></span>
+                            Selesai
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2.5 w-2.5 rounded-full border border-[#14378c] bg-[#eef2fa]"></span>
+                            Hari ini
+                        </span>
                     </div>
 
                     <!-- Day of week headers -->
-                    <div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400">
+                    <div class="mt-3 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-[#78716c]">
                         {#each dayNames as dn, idx}
-                            <div class="py-2 {idx === 0 ? 'text-red-500' : ''}">{dn}</div>
+                            <div class="py-1.5 {idx === 0 ? 'text-red-500/80' : ''}">{dn}</div>
                         {/each}
                     </div>
 
-                    <!-- Days Grid -->
-                    <div class="grid grid-cols-7 gap-1.5">
+                    <!-- Days Grid (Compact dot tiles on mobile, rich chip cells on sm+) -->
+                    <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
                         {#each blanks as _}
-                            <div class="h-24 rounded-xl bg-slate-50/50 border border-dashed border-slate-100 p-1"></div>
+                            <div class="h-12 sm:h-24 rounded-lg sm:rounded-xl bg-[#f8f7f4]/60 border border-dashed border-[#f2f0eb]"></div>
                         {/each}
 
                         {#each days as d}
@@ -435,35 +434,54 @@
                             <button
                                 type="button"
                                 on:click={() => (selectedCalendarDay = d)}
-                                class="h-24 rounded-xl p-1.5 transition border text-left cursor-pointer flex flex-col justify-between {isSelected
-                                    ? 'border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20'
+                                class="h-12 sm:h-24 rounded-lg sm:rounded-xl p-1 sm:p-1.5 transition-colors border text-left cursor-pointer flex flex-col items-center justify-center sm:items-stretch sm:justify-between {isSelected
+                                    ? 'border-[#14378c] bg-[#eef2fa]/80'
                                     : isToday
-                                        ? 'border-blue-300 bg-white ring-1 ring-blue-200'
-                                        : 'border-slate-100 hover:border-slate-200 bg-white hover:bg-slate-50/70'}"
+                                        ? 'border-[#14378c]/40 bg-white'
+                                        : 'border-[#f2f0eb] hover:border-[#e6e3dc] bg-white hover:bg-[#f8f7f4]'}"
                             >
-                                <div class="flex items-center justify-between w-full">
-                                    <span class="text-xs font-bold {isToday ? 'flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white' : 'text-slate-700'}">
+                                <!-- Day number + desktop count -->
+                                <div class="flex items-center justify-center sm:justify-between w-full">
+                                    <span class="font-mono text-xs tabular-nums {isToday
+                                        ? 'flex h-6 w-6 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#14378c] font-medium text-white'
+                                        : isSelected
+                                            ? 'font-semibold text-[#14378c]'
+                                            : 'font-medium text-[#1c1917]'}">
                                         {d}
                                     </span>
                                     {#if dayAgendas.length > 0}
-                                        <span class="rounded-full bg-blue-100 px-1.5 py-0.5 text-[9px] font-bold text-blue-800 leading-none">
+                                        <span class="hidden sm:inline-flex font-mono text-[10px] font-medium text-[#14378c] bg-[#eef2fa] px-1.5 py-0.5 rounded leading-none tabular-nums">
                                             {dayAgendas.length}
                                         </span>
                                     {/if}
                                 </div>
 
-                                <!-- Chips for Agendas on this day -->
-                                <div class="space-y-0.5 overflow-hidden w-full">
+                                <!-- Mobile: Clean Status Dots (never chops text on 360px screens) -->
+                                {#if dayAgendas.length > 0}
+                                    <div class="mt-1 flex sm:hidden items-center justify-center gap-0.5">
+                                        {#each dayAgendas.slice(0, 3) as item}
+                                            <span class="h-1.5 w-1.5 rounded-full {getStatusDotClass(item.timelineStatus)}"></span>
+                                        {/each}
+                                        {#if dayAgendas.length > 3}
+                                            <span class="text-[9px] font-mono leading-none text-[#78716c]">+</span>
+                                        {/if}
+                                    </div>
+                                {:else}
+                                    <div class="mt-1 h-1.5 sm:hidden"></div>
+                                {/if}
+
+                                <!-- Desktop: Agenda Preview Chips -->
+                                <div class="hidden sm:block space-y-0.5 overflow-hidden w-full">
                                     {#each dayAgendas.slice(0, 2) as item}
                                         <div
-                                            class="truncate rounded px-1.5 py-0.5 text-[9px] font-semibold {getStatusChipClass(item.timelineStatus)}"
+                                            class="truncate rounded px-1.5 py-0.5 text-[10px] font-medium {getStatusChipClass(item.timelineStatus)}"
                                             title={`${item.pimpinanNama} (${item.timelineStatus}): ${item.location}`}
                                         >
                                             {item.pimpinanNama.split(' ')[0]}: {item.location}
                                         </div>
                                     {/each}
                                     {#if dayAgendas.length > 2}
-                                        <div class="text-[9px] text-slate-400 font-semibold">+{dayAgendas.length - 2} lainnya</div>
+                                        <div class="text-[10px] text-[#78716c] font-medium">+{dayAgendas.length - 2} lainnya</div>
                                     {/if}
                                 </div>
                             </button>
@@ -472,43 +490,51 @@
                 </div>
 
                 <!-- Day Detail Sidebar -->
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.035)] flex flex-col">
-                    <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
-                        {selectedCalendarDay !== null
-                            ? `Agenda Tanggal ${selectedCalendarDay} ${monthNames[calendarMonth]} ${calendarYear}`
-                            : 'Pilih Tanggal pada Kalender'}
-                    </h3>
+                <div class="rounded-xl border border-[#e6e3dc] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col">
+                    <div class="flex items-center justify-between gap-2 border-b border-[#f2f0eb] pb-3">
+                        <h3 class="text-sm font-semibold text-[#1c1917]">
+                            {selectedCalendarDay !== null
+                                ? `${selectedCalendarDay} ${monthNames[calendarMonth]} ${calendarYear}`
+                                : 'Rincian Tanggal'}
+                        </h3>
+                        {#if selectedCalendarDay !== null && selectedDayAgendas.length > 0}
+                            <span class="font-mono text-[11px] text-[#78716c] tabular-nums">
+                                {selectedDayAgendas.length} agenda
+                            </span>
+                        {/if}
+                    </div>
 
                     {#if selectedCalendarDay === null}
-                        <div class="py-12 text-center text-xs text-slate-400 my-auto">
-                            Klik salah satu tanggal pada kalender untuk melihat detail agenda pimpinan.
+                        <div class="py-10 text-center text-xs text-[#78716c] my-auto">
+                            Pilih tanggal pada kalender untuk melihat rincian agenda
                         </div>
                     {:else if selectedDayAgendas.length === 0}
-                        <div class="py-12 text-center text-xs text-slate-400 my-auto">
-                            Tidak ada agenda perjalanan dinas tercatat pada tanggal ini.
+                        <div class="py-10 text-center text-xs text-[#78716c] my-auto">
+                            Tidak ada agenda perjalanan dinas pada tanggal ini
                         </div>
                     {:else}
-                        <div class="mt-4 space-y-3.5 max-h-[540px] overflow-y-auto pr-1">
+                        <div class="mt-3.5 space-y-3 max-h-[480px] overflow-y-auto pr-0.5">
                             {#each selectedDayAgendas as item}
-                                <div class="rounded-xl border border-slate-200/75 bg-slate-50/80 p-4 space-y-2 text-xs">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="font-bold text-slate-900">{item.pimpinanNama}</span>
-                                        <span class="text-[10px] font-bold rounded-full px-2 py-0.5 shrink-0 {getStatusChipClass(item.timelineStatus)}">
+                                <div class="rounded-lg border border-[#e6e3dc] bg-[#f8f7f4] p-3.5 space-y-1.5 text-xs">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <span class="font-semibold text-[#1c1917] leading-snug">{item.pimpinanNama}</span>
+                                        <span class="inline-flex items-center gap-1 text-[11px] font-medium shrink-0 {item.timelineStatus === 'Berlangsung' ? 'text-emerald-700' : item.timelineStatus === 'Akan Datang' ? 'text-[#14378c]' : 'text-[#78716c]'}">
+                                            <span class="h-1.5 w-1.5 rounded-full {getStatusDotClass(item.timelineStatus)}"></span>
                                             {item.timelineStatus}
                                         </span>
                                     </div>
-                                    <div class="text-slate-700 font-semibold">
-                                        {item.location}, {item.province}
+                                    <div class="text-[#1c1917] font-medium">
+                                        {item.location}{item.province ? `, ${item.province}` : ''}
                                     </div>
-                                    <div class="text-slate-500">
-                                        {formatDate(item.startDate)} — {formatDate(item.endDate)}
+                                    <div class="font-mono text-[11px] text-[#78716c] tabular-nums">
+                                        {formatDate(item.startDate)} – {formatDate(item.endDate)}
                                     </div>
-                                    <div class="text-slate-700 pt-1.5 border-t border-slate-200/70 leading-relaxed">
+                                    <div class="text-[#57534e] pt-1.5 border-t border-[#e6e3dc] leading-relaxed">
                                         {item.agenda || item.purpose || '-'}
                                     </div>
                                     {#if item.petugas && item.petugas.length > 0}
-                                        <div class="text-[11px] text-slate-500 pt-1">
-                                            <span class="font-bold text-slate-700">Pendamping:</span> {item.petugas.map((p) => p.name).join(', ')}
+                                        <div class="text-[11px] text-[#78716c] pt-0.5">
+                                            <span class="font-medium text-[#57534e]">Pendamping:</span> {item.petugas.map((p) => p.name).join(', ')}
                                         </div>
                                     {/if}
                                 </div>
@@ -519,134 +545,121 @@
             </div>
         </section>
 
-        <!-- BAGIAN 2: DAFTAR AGENDA PIMPINAN (Terpisah di bawah Kalender) -->
-        <section class="space-y-4 pt-2">
+        <!-- BAGIAN 2: DAFTAR AGENDA PIMPINAN -->
+        <section class="space-y-3.5 pt-2">
             <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900 tracking-tight">Daftar Agenda Pimpinan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">
-                        Menampilkan {filteredAgendas.length} dari {agendas.length} agenda perjalanan dinas.
+                    <h2 class="text-[15px] font-semibold text-[#1c1917]">Daftar Agenda Pimpinan</h2>
+                    <p class="text-xs text-[#78716c] mt-0.5 tabular-nums">
+                        Menampilkan {filteredAgendas.length} dari {agendas.length} agenda
                     </p>
                 </div>
                 {#if selectedStakeholder !== 'all' || searchQuery.trim() !== '' || statusFilter !== 'all'}
                     <button
                         type="button"
                         on:click={() => { selectedStakeholder = 'all'; searchQuery = ''; statusFilter = 'all'; }}
-                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+                        class="rounded-lg border border-[#e6e3dc] bg-white px-3 py-1.5 text-xs font-medium text-[#57534e] hover:bg-[#f2f0eb] transition-colors cursor-pointer"
                     >
-                        Reset Filter
+                        Reset filter
                     </button>
                 {/if}
             </div>
 
             {#if filteredAgendas.length === 0}
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-12 text-center shadow-[0_2px_12px_rgba(15,23,42,0.035)]">
-                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <div class="rounded-xl border border-[#e6e3dc] bg-white p-10 text-center shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#f2f0eb] text-[#78716c]">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <h3 class="mt-4 text-base font-bold text-slate-800">Tidak ada agenda ditemukan</h3>
-                    <p class="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
-                        Tidak ada agenda perjalanan dinas yang sesuai dengan kriteria filter pimpinan atau kata kunci pencarian.
+                    <h3 class="mt-3 text-sm font-semibold text-[#1c1917]">Tidak ada agenda ditemukan</h3>
+                    <p class="mt-1 text-xs text-[#78716c] max-w-sm mx-auto">
+                        Tidak ada jadwal yang cocok dengan filter pimpinan atau kata kunci pencarian
                     </p>
                     <button
                         type="button"
                         on:click={() => { selectedStakeholder = 'all'; searchQuery = ''; statusFilter = 'all'; }}
-                        class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 transition cursor-pointer"
+                        class="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#14378c] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0f2b70] transition-colors cursor-pointer"
                     >
-                        Reset Semua Filter
+                        Reset semua filter
                     </button>
                 </div>
             {:else}
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {#each filteredAgendas as item}
-                        <div class="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.035)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.07)] transition-colors group">
+                        <div class="flex flex-col justify-between rounded-xl border border-[#e6e3dc] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#d6d3cb] transition-colors group">
                             <div>
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-bold text-xs {getPimpinanColor(item.pimpinanNama)}">
+                                <div class="flex items-start justify-between gap-2.5">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-medium text-xs {getPimpinanColor(item.pimpinanNama)}">
                                             {getPimpinanInitial(item.pimpinanNama)}
                                         </div>
                                         <div class="min-w-0">
-                                            <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition truncate" title={item.pimpinanNama}>
+                                            <h3 class="text-sm font-semibold text-[#1c1917] group-hover:text-[#14378c] transition-colors truncate" title={item.pimpinanNama}>
                                                 {item.pimpinanNama}
                                             </h3>
-                                            <p class="text-[11px] font-medium text-slate-500 truncate" title={item.pimpinanJabatan}>
+                                            <p class="text-[11px] text-[#78716c] truncate" title={item.pimpinanJabatan}>
                                                 {item.pimpinanJabatan}
                                             </p>
                                         </div>
                                     </div>
 
-                                    {#if item.timelineStatus === 'Berlangsung'}
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 border border-emerald-200 shrink-0">
-                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                            Berlangsung
-                                        </span>
-                                    {:else if item.timelineStatus === 'Akan Datang'}
-                                        <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-blue-700 border border-blue-200 shrink-0">
-                                            Akan Datang
-                                        </span>
-                                    {:else}
-                                        <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600 border border-slate-200 shrink-0">
-                                            Selesai
-                                        </span>
-                                    {/if}
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-medium shrink-0 {item.timelineStatus === 'Berlangsung' ? 'text-emerald-700' : item.timelineStatus === 'Akan Datang' ? 'text-[#14378c]' : 'text-[#78716c]'}">
+                                        <span class="h-1.5 w-1.5 rounded-full {getStatusDotClass(item.timelineStatus)}"></span>
+                                        {item.timelineStatus}
+                                    </span>
                                 </div>
 
                                 <!-- Date & Location -->
-                                <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3 text-xs">
-                                    <div class="flex items-center gap-2 text-slate-700 font-semibold">
-                                        <svg class="h-4 w-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <div class="mt-3.5 space-y-1.5 rounded-lg bg-[#f8f7f4] border border-[#f2f0eb] p-3 text-xs">
+                                    <div class="flex items-center gap-2 text-[#1c1917] font-medium">
+                                        <svg class="h-4 w-4 text-[#14378c] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                         </svg>
-                                        <span class="truncate">{item.location}, {item.province}</span>
+                                        <span class="truncate">{item.location}{item.province ? `, ${item.province}` : ''}</span>
                                     </div>
 
-                                    <div class="flex items-center gap-2 text-slate-600">
-                                        <svg class="h-4 w-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    <div class="flex items-center gap-2 text-[#57534e] font-mono text-[11px] tabular-nums">
+                                        <svg class="h-4 w-4 text-[#78716c] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                         </svg>
-                                        <span>{formatDate(item.startDate)} s/d {formatDate(item.endDate)} ({item.days} Hari)</span>
+                                        <span class="truncate">{formatDate(item.startDate)} – {formatDate(item.endDate)} ({item.days} hr)</span>
                                     </div>
                                 </div>
 
                                 <!-- Agenda Description -->
-                                <div class="mt-3.5">
-                                    <div class="text-[10px] font-bold  text-slate-400">Detail Kegiatan</div>
-                                    <p class="mt-1 text-xs text-slate-700 font-medium line-clamp-3 leading-relaxed">
+                                <div class="mt-3">
+                                    <div class="text-[11px] font-medium text-[#78716c]">Detail kegiatan</div>
+                                    <p class="mt-1 text-xs text-[#1c1917] line-clamp-3 leading-relaxed">
                                         {item.agenda || item.purpose || '-'}
                                     </p>
                                 </div>
 
                                 <!-- Assigned Pendamping / Petugas -->
-                                <div class="mt-3.5 border-t border-slate-100 pt-3">
-                                    <div class="text-[10px] font-bold  text-slate-400">Petugas Pendamping</div>
+                                <div class="mt-3 border-t border-[#f2f0eb] pt-2.5">
+                                    <div class="text-[11px] font-medium text-[#78716c]">Petugas pendamping</div>
                                     <div class="mt-1.5 flex flex-wrap gap-1.5">
                                         {#if item.petugas && item.petugas.length > 0}
                                             {#each item.petugas as p}
-                                                <span class="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 border border-blue-100">
-                                                    <svg class="h-3 w-3 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
-                                                    </svg>
+                                                <span class="inline-flex items-center rounded-md bg-[#f2f0eb] px-2 py-0.5 text-[11px] font-medium text-[#1c1917]">
                                                     {p.name}
                                                 </span>
                                             {/each}
                                         {:else}
-                                            <span class="text-xs text-slate-400 italic">Belum ada penugasan petugas</span>
+                                            <span class="text-xs text-[#78716c]">Belum ada penugasan petugas</span>
                                         {/if}
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Card Footer: Metadata & Link -->
-                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                                <div class="truncate pr-2">
-                                    <span class="font-bold text-slate-700">SPD:</span> {item.spdNumber || '-'}
+                            <div class="mt-3.5 pt-2.5 border-t border-[#f2f0eb] flex items-center justify-between text-[11px] text-[#78716c]">
+                                <div class="truncate pr-2 font-mono tabular-nums">
+                                    <span class="font-medium text-[#57534e]">SPD:</span> {item.spdNumber || '-'}
                                     {#if item.suratTugasNumber}
-                                        <span class="mx-1.5">•</span>
-                                        <span class="font-bold text-slate-700">ST:</span> {item.suratTugasNumber}
+                                        <span class="mx-1">•</span>
+                                        <span class="font-medium text-[#57534e]">ST:</span> {item.suratTugasNumber}
                                     {/if}
                                 </div>
 

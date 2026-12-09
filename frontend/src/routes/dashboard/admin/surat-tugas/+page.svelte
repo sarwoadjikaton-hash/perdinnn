@@ -807,7 +807,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-700">
+            <table class="w-full min-w-[760px] text-left text-xs text-slate-700">
                 <thead class="bg-slate-50 text-[11px] font-bold text-slate-500  border-b border-slate-100">
                     <tr>
                         <th class="py-3 px-4">No. SPD</th>

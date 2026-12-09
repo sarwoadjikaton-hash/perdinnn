@@ -522,6 +522,46 @@ async getGupMaster(
     >(`/gup/master?year=${encodeURIComponent(year)}`);
 }
 
+async createGupProcurementType(payload: {
+    name: string;
+    accountCodeId?: string;
+    accountCode?: string;
+    mak?: string;
+}): Promise<import('./types').GupProcurementType> {
+    return this.request<import('./types').GupProcurementType>(
+        '/gup/procurement-types',
+        {
+            method: 'POST',
+            body: JSON.stringify(payload)
+        }
+    );
+}
+
+async updateGupProcurementType(
+    id: string,
+    payload: {
+        name: string;
+        accountCodeId?: string;
+        accountCode?: string;
+        mak?: string;
+    }
+): Promise<import('./types').GupProcurementType> {
+    return this.request<import('./types').GupProcurementType>(
+        `/gup/procurement-types/${encodeURIComponent(id)}`,
+        {
+            method: 'PUT',
+            body: JSON.stringify(payload)
+        }
+    );
+}
+
+async deleteGupProcurementType(id: string): Promise<void> {
+    await this.request<{ message: string }>(
+        `/gup/procurement-types/${encodeURIComponent(id)}`,
+        { method: 'DELETE' }
+    );
+}
+
 async createGup(
     formData: FormData
 ): Promise<import('./types').GupTransaction> {

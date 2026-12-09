@@ -19,6 +19,9 @@
     const api = new RealApiClient();
     
     let fetchingLiveKurs = false;
+    $: canManageSettings = ['super_admin', 'tim_keuangan'].includes(
+        ($userStore?.role || '').toLowerCase()
+    );
 
     function formatKursDisplay(raw) {
         const digits = String(raw || '').replace(/[^0-9]/g, '');
@@ -117,6 +120,10 @@
     }
 
     async function handleSave() {
+        if (!canManageSettings) {
+            toast.error('Hanya Super Admin atau Tim Keuangan yang dapat mengubah pengaturan ini.');
+            return;
+        }
         const mode = settings.usd_to_idr_mode === 'manual' ? 'manual' : 'auto';
         const parsedRate = parseKursValue(settings.usd_to_idr_rate);
         if (mode === 'manual' && (parsedRate < 5000 || parsedRate > 100000)) {
@@ -289,30 +296,37 @@
 
                     <div class="space-y-4">
                         <div class="pb-2 border-b border-slate-100">
-                            <span class="text-xs font-bold text-indigo-600">Pembebanan Akun Dalkot</span>
+                            <span class="text-xs font-bold text-indigo-600">Nama / Kode Akun Daftar Penerimaan Dalkot</span>
                         </div>
                         <div class="space-y-1.5">
-                            <Label for="dalkot_akun" class="text-xs font-semibold text-slate-600">Kode Akun Daftar Penerimaan Dalkot</Label>
+                            <Label for="dalkot_akun" class="text-xs font-semibold text-slate-600">Nama / Kode Akun Daftar Penerimaan Dalam Kota</Label>
                             <Input
                                 id="dalkot_akun"
                                 bind:value={settings.dalkot_akun}
+                                disabled={!canManageSettings}
                                 placeholder="Contoh: 026.2158.EBA.994.002.I.524113"
                                 class="font-mono"
                             />
-                            <p class="text-[11px] text-slate-400">Ditampilkan pada bagian atas cetak Daftar Penerimaan Dalam Kota.</p>
+                            <p class="text-[11px] text-slate-400">Hanya dapat diatur oleh Super Admin atau Tim Keuangan. Ditampilkan pada baris <strong>AKUN : ...</strong> di cetak Daftar Penerimaan Dalam Kota.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
-                <Button 
-                    on:click={handleSave} 
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-8"
-                >
-                    Simpan Perubahan
-                </Button>
-            </div>
+            {#if canManageSettings}
+                <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
+                    <Button 
+                        on:click={handleSave} 
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-8"
+                    >
+                        Simpan Perubahan
+                    </Button>
+                </div>
+            {:else}
+                <div class="p-4 bg-amber-50 border-t border-amber-100 text-xs text-amber-800">
+                    Mode lihat saja — pengaturan pejabat penandatangan, akun Daftar Penerimaan Dalam Kota, dan kurs hanya dapat diubah oleh <strong>Super Admin</strong> atau <strong>Tim Keuangan</strong>.
+                </div>
+            {/if}
         </div>
 
         <!-- Kurs USD ke IDR Section (Dinas Luar Negeri) -->
@@ -384,14 +398,16 @@
                 {/if}
             </div>
 
-            <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
-                <Button
-                    on:click={handleSave}
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-8"
-                >
-                    Simpan Pengaturan Kurs
-                </Button>
-            </div>
+            {#if canManageSettings}
+                <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
+                    <Button
+                        on:click={handleSave}
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-8"
+                    >
+                        Simpan Pengaturan Kurs
+                    </Button>
+                </div>
+            {/if}
         </div>
 
         <!-- Info Box -->

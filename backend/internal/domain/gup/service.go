@@ -44,6 +44,22 @@ type Service interface {
 		ctx context.Context,
 		year int,
 	) (*MasterData, error)
+
+	CreateProcurementType(
+		ctx context.Context,
+		input SaveProcurementTypeInput,
+	) (*ProcurementType, error)
+
+	UpdateProcurementType(
+		ctx context.Context,
+		id uuid.UUID,
+		input SaveProcurementTypeInput,
+	) (*ProcurementType, error)
+
+	DeleteProcurementType(
+		ctx context.Context,
+		id uuid.UUID,
+	) error
 }
 
 // service merupakan implementasi Service.
@@ -102,6 +118,14 @@ func (s *service) GetMaster(
 		)
 	}
 
+	accountCodes, err := s.repo.GetAccountCodes(ctx)
+	if err != nil {
+		return nil, fmt.Errorf(
+			"gagal mengambil kode akun: %w",
+			err,
+		)
+	}
+
 	fundingSources, err :=
 		s.repo.GetFundingSources(ctx, year)
 
@@ -114,8 +138,78 @@ func (s *service) GetMaster(
 
 	return &MasterData{
 		ProcurementTypes: procurementTypes,
+		AccountCodes:     accountCodes,
 		FundingSources:   fundingSources,
 	}, nil
+}
+
+func validateProcurementTypeInput(input SaveProcurementTypeInput) (string, *uuid.UUID, string, string, error) {
+	name := strings.TrimSpace(input.Name)
+	if name == "" {
+		return "", nil, "", "", &ValidationError{Message: "Nama jenis pengadaan wajib diisi"}
+	}
+	if utf8.RuneCountInString(name) > 150 {
+		return "", nil, "", "", &ValidationError{Message: "Nama jenis pengadaan maksimal 150 karakter"}
+	}
+
+	var acID *uuid.UUID
+	rawACID := strings.TrimSpace(input.AccountCodeID)
+	if rawACID != "" {
+		parsed, err := uuid.Parse(rawACID)
+		if err != nil {
+			return "", nil, "", "", &ValidationError{Message: "ID kode akun tidak valid"}
+		}
+		acID = &parsed
+	}
+
+	code := strings.TrimSpace(input.AccountCode)
+	mak := strings.TrimSpace(input.MAK)
+	if acID == nil && code == "" {
+		return "", nil, "", "", &ValidationError{Message: "Pilih kode akun atau masukkan kode akun baru"}
+	}
+	if utf8.RuneCountInString(code) > 50 {
+		return "", nil, "", "", &ValidationError{Message: "Kode akun maksimal 50 karakter"}
+	}
+	if utf8.RuneCountInString(mak) > 120 {
+		return "", nil, "", "", &ValidationError{Message: "MAK maksimal 120 karakter"}
+	}
+	return name, acID, code, mak, nil
+}
+
+func (s *service) CreateProcurementType(
+	ctx context.Context,
+	input SaveProcurementTypeInput,
+) (*ProcurementType, error) {
+	name, acID, code, mak, err := validateProcurementTypeInput(input)
+	if err != nil {
+		return nil, err
+	}
+	return s.repo.CreateProcurementType(ctx, name, acID, code, mak)
+}
+
+func (s *service) UpdateProcurementType(
+	ctx context.Context,
+	id uuid.UUID,
+	input SaveProcurementTypeInput,
+) (*ProcurementType, error) {
+	if id == uuid.Nil {
+		return nil, &ValidationError{Message: "ID jenis pengadaan tidak valid"}
+	}
+	name, acID, code, mak, err := validateProcurementTypeInput(input)
+	if err != nil {
+		return nil, err
+	}
+	return s.repo.UpdateProcurementType(ctx, id, name, acID, code, mak)
+}
+
+func (s *service) DeleteProcurementType(
+	ctx context.Context,
+	id uuid.UUID,
+) error {
+	if id == uuid.Nil {
+		return &ValidationError{Message: "ID jenis pengadaan tidak valid"}
+	}
+	return s.repo.DeleteProcurementType(ctx, id)
 }
 
 // Create menyimpan transaksi GUP baru.

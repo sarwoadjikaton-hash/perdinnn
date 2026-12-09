@@ -520,7 +520,6 @@ func main() {
 		middleware.RoleMiddleware(
 			"super_admin",
 			"tim_keuangan",
-			"kasubag",
 		),
 	)
 
@@ -572,6 +571,21 @@ func main() {
 	gupGroup.GET(
 		"/master",
 		gupHandler.GetMaster,
+	)
+	gupGroup.POST(
+		"/procurement-types",
+		gupHandler.CreateProcurementType,
+		middleware.RoleMiddleware("super_admin", "tim_keuangan"),
+	)
+	gupGroup.PUT(
+		"/procurement-types/:id",
+		gupHandler.UpdateProcurementType,
+		middleware.RoleMiddleware("super_admin", "tim_keuangan"),
+	)
+	gupGroup.DELETE(
+		"/procurement-types/:id",
+		gupHandler.DeleteProcurementType,
+		middleware.RoleMiddleware("super_admin", "tim_keuangan"),
 	)
 	gupGroup.GET(
 		"/:id",

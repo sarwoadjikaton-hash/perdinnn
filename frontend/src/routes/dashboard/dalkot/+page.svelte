@@ -463,7 +463,7 @@
                                                 </div>
                                                 <div class="overflow-hidden rounded-b-[9px] rounded-tr-[9px] border border-[#b9cad6] bg-white">
                                                     <div class="overflow-x-auto">
-                                                        <table class="w-full min-w-[480px] table-fixed border-collapse text-xs">
+                                                        <table class="no-mobile-sticky w-full min-w-[480px] table-fixed border-collapse text-xs">
                                                             <thead>
                                                                 <tr class="bg-[#0b1f3a] text-white">
                                                                     <th class="w-[42%] border-r border-white/10 px-3 py-2.5 text-left text-[10px] font-semibold ">Nama Petugas</th>
@@ -522,7 +522,7 @@
                                                 </div>
                                                 <div class="overflow-hidden rounded-b-[9px] rounded-tr-[9px] border border-[#b9cad6] bg-white">
                                                     <div class="overflow-x-auto">
-                                                        <table class="w-full min-w-[480px] table-fixed border-collapse text-xs">
+                                                        <table class="no-mobile-sticky w-full min-w-[480px] table-fixed border-collapse text-xs">
                                                             <thead>
                                                                 <tr class="bg-[#0b1f3a] text-white">
                                                                     <th class="w-[42%] border-r border-white/10 px-3 py-2.5 text-left text-[10px] font-semibold ">Nama Petugas</th>

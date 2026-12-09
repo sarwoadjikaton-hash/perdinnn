@@ -196,26 +196,26 @@
         />
     </div>
 
-    <div class="rounded-xl border border-slate-200 shadow-xs bg-white overflow-hidden relative flex flex-col">
+    <div class="rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
         <div class="overflow-x-auto w-full relative min-h-[400px]">
-            <table class="w-full text-sm text-left relative border-collapse">
-                <thead class="bg-slate-50/80 sticky top-0 z-20 border-b border-slate-200/80 text-xs font-medium text-slate-500">
+            <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
+                <thead class="bg-[#f8f7f4] sticky top-0 z-20 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]">
                     <tr>
-                        <th class="min-w-[120px] font-semibold pl-5 py-3.5 bg-slate-50">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
-                        <th class="min-w-[250px] font-semibold py-3.5 bg-slate-50">Tujuan &amp; Negara</th>
-                        <th class="min-w-[160px] font-semibold py-3.5 bg-slate-50">Tanggal</th>
-                        <th class="w-[120px] min-w-[120px] font-semibold py-3.5 bg-slate-50">Status Laporan</th>
-                        <th class="w-[150px] min-w-[150px] font-semibold text-center pr-5 py-3.5 bg-slate-50">Aksi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#f8f7f4]">Tujuan &amp; Negara</th>
+                        <th class="min-w-[136px] font-medium px-4 py-3 bg-[#f8f7f4]">Tanggal</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">Status Laporan</th>
+                        <th class="w-[152px] min-w-[152px] font-medium text-center px-4 py-3 bg-[#f8f7f4]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-[#f2f0eb]">
                     {#if displayRecords.length === 0}
                         <tr>
                             <td colspan="5" class="p-0">
                                 {#if $isFetchingRecords}
                                     <SkeletonTable rows={8} />
                                 {:else}
-                                    <div class="p-12 text-center text-slate-500 w-full">
+                                    <div class="p-12 text-center text-[#78716c] w-full">
                                         <EmptyState />
                                     </div>
                                 {/if}
@@ -223,55 +223,55 @@
                         </tr>
                     {:else}
                         {#each displayRecords as record (record.spd)}
-                            <tr class="hover:bg-slate-50/50 border-b border-slate-100 transition-colors bg-white">
-                                <td class="pl-5 py-4 align-middle">
-                                    <span class="inline-flex items-center font-mono text-[13px] font-bold tracking-widest text-slate-700">{record.spd}</span>
-                                    <div class="mt-1">
-                                        <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide bg-indigo-50 text-indigo-700 border border-indigo-200">
-                                            Luar Negeri
-                                        </span>
+                            <tr class="hover:bg-[#f8f7f4]/70 transition-colors bg-white">
+                                <td class="px-4 py-3.5 align-top">
+                                    <div class="font-mono text-[13px] font-semibold text-[#1c1917] tabular-nums whitespace-nowrap">{record.spd}</div>
+                                    <div class="mt-1 text-[11px] font-medium text-[#14378c]">
+                                        Luar Negeri
                                     </div>
-                                    <div class="mt-2 text-[10px] text-slate-400">
+                                    <div class="mt-1 text-[11px] text-[#78716c]">
                                         {formatParticipantCount(groupedRecordsMap[record.spd] || [record])}
                                     </div>
                                 </td>
-                                <td class="py-4 align-top">
-                                    <div class="font-medium text-slate-800 text-sm line-clamp-2">
+                                <td class="px-4 py-3.5 align-top max-w-[300px]">
+                                    <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">
                                         {record.stakeholder ? `${record.purpose} ${record.stakeholder}` : record.purpose}
                                     </div>
                                     {#if record.agenda}
-                                        <div class="text-[11px] text-slate-600 mt-1.5 font-medium">
-                                            <span class="text-slate-400 font-normal mr-1">Agenda:</span>{record.agenda}
+                                        <div class="text-[11px] text-[#57534e] mt-1 truncate">
+                                            <span class="text-[#78716c]">Agenda:</span> {record.agenda}
                                         </div>
                                     {/if}
-                                    <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    <div class="text-[11px] text-[#78716c] mt-1 flex items-center gap-1.5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#78716c] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        <span class="line-clamp-2 leading-relaxed">{formatLocations(record)}</span>
+                                        <span class="truncate">{formatLocations(record)}</span>
                                     </div>
                                 </td>
-                                <td class="py-4 align-top text-xs text-slate-600">
+                                <td class="px-4 py-3.5 align-top text-xs text-[#57534e] font-mono tabular-nums">
                                     <div class="whitespace-nowrap">
                                         {new Date(record.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                                     </div>
-                                    <div class="text-slate-400 my-0.5 text-[10px]">s/d</div>
+                                    <div class="text-[#78716c] my-0.5 text-[10px] font-sans">s/d</div>
                                     <div class="whitespace-nowrap">
                                         {new Date(record.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                                     </div>
                                 </td>
-                                <td class="py-4 align-top">
-                                    <div class="flex flex-col gap-1.5 items-start">
-                                        <span class={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold  border",
-                                            record.reportStatus === 'Completed' ? "bg-emerald-50 text-emerald-700 border-emerald-100" :
-                                            record.reportStatus === 'Draft' ? "bg-sky-50 text-sky-700 border-sky-100" :
-                                            "bg-amber-50 text-amber-700 border-amber-100")}>
-                                            {record.reportStatus === 'Completed' ? 'Selesai' :
-                                             record.reportStatus === 'Draft' ? 'Draft' : 'Pending'}
-                                        </span>
-                                    </div>
+                                <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                                    <span class={cn("inline-flex items-center gap-1.5 text-xs font-medium",
+                                        record.reportStatus === 'Completed' ? "text-emerald-700" :
+                                        record.reportStatus === 'Draft' ? "text-[#14378c]" :
+                                        "text-amber-700")}>
+                                        <span class={cn("h-1.5 w-1.5 rounded-full",
+                                            record.reportStatus === 'Completed' ? "bg-emerald-600" :
+                                            record.reportStatus === 'Draft' ? "bg-[#14378c]" :
+                                            "bg-amber-500")}></span>
+                                        {record.reportStatus === 'Completed' ? 'Selesai' :
+                                         record.reportStatus === 'Draft' ? 'Draft' : 'Pending'}
+                                    </span>
                                 </td>
-                                <td class="text-center pr-5 py-4 align-top">
+                                <td class="text-center px-4 py-3.5 align-top">
                                     <div class="flex items-center justify-center gap-2">
                                         <a href={`/dashboard/laporan/${encodeURIComponent(record.spd)}`} class="flex-1">
                                             <button

@@ -11,16 +11,26 @@
         ReceiptText,
         RefreshCcw,
         Search,
+        Settings2,
         Trash2,
         Upload,
         X
     } from 'lucide-svelte';
     import { api } from '$lib/shared/api';
+    import { userStore } from '$lib/features/auth/store';
     import { toast } from '$lib/shared/stores/toast';
+
+    type AccountCodeOption = {
+        id: string;
+        code: string;
+        mak: string;
+        description?: string;
+    };
 
     type ProcurementType = {
         id: string;
         name: string;
+        accountCodeId?: string;
         accountCode: string;
         mak: string;
     };
@@ -101,10 +111,26 @@
 
     let rows: GupRow[] = [];
     let procurementTypes: ProcurementType[] = [];
+    let accountCodes: AccountCodeOption[] = [];
     let fundingSources: FundingSource[] = [];
     let loading = true;
     let saving = false;
     let loadError = '';
+
+    $: canManageProcurement = ['super_admin', 'tim_keuangan'].includes(
+        ($userStore?.role || '').toLowerCase()
+    );
+
+    // Modal Kelola Jenis Pengadaan (khusus Super Admin & Tim Keuangan)
+    let procurementModalOpen = false;
+    let savingProcurement = false;
+    let editingProcurementId: string | null = null;
+    let selectAfterProcurementCreate = false;
+    let ptForm = {
+        name: '',
+        accountCode: '',
+        mak: ''
+    };
 
 
     let searchQuery = '';
@@ -186,6 +212,7 @@
                 : transactionResult?.data ?? [];
 
             procurementTypes = masterResult?.procurementTypes ?? [];
+            accountCodes = masterResult?.accountCodes ?? [];
             fundingSources = masterResult?.fundingSources ?? [];
         } catch (error) {
             loadError = error instanceof Error ? error.message : 'Data GUP gagal dimuat.';
@@ -199,6 +226,110 @@
         searchQuery = '';
         procurementFilter = '';
         monthFilter = '';
+    }
+
+    function resetProcurementForm() {
+        editingProcurementId = null;
+        ptForm = {
+            name: '',
+            accountCode: '',
+            mak: ''
+        };
+    }
+
+    function openProcurementManager(autoSelectInGupForm = false) {
+        if (!canManageProcurement) return;
+        selectAfterProcurementCreate = autoSelectInGupForm;
+        resetProcurementForm();
+        procurementModalOpen = true;
+    }
+
+    function startEditProcurementType(item: ProcurementType) {
+        editingProcurementId = item.id;
+        ptForm = {
+            name: item.name,
+            accountCode: item.accountCode,
+            mak: item.mak
+        };
+    }
+
+    function prefillAccountCode(ac: AccountCodeOption) {
+        ptForm = {
+            ...ptForm,
+            accountCode: ac.code,
+            mak: ac.mak
+        };
+    }
+
+    async function refreshMasterOnly() {
+        const masterResult = await api.getGupMaster(new Date().getFullYear());
+        procurementTypes = masterResult?.procurementTypes ?? [];
+        accountCodes = masterResult?.accountCodes ?? [];
+        fundingSources = masterResult?.fundingSources ?? [];
+    }
+
+    async function saveProcurementType() {
+        if (savingProcurement || !canManageProcurement) return;
+        const cleanName = ptForm.name.trim();
+        const cleanCode = ptForm.accountCode.trim();
+        const cleanMak = ptForm.mak.trim();
+        if (!cleanName) {
+            toast.error('Nama jenis pengadaan wajib diisi.');
+            return;
+        }
+        if (!cleanCode) {
+            toast.error('Kode akun wajib diisi.');
+            return;
+        }
+        if (!cleanMak) {
+            toast.error('Nomor MAK wajib diisi.');
+            return;
+        }
+
+        const payload = {
+            name: cleanName,
+            accountCode: cleanCode,
+            mak: cleanMak
+        };
+
+        savingProcurement = true;
+        try {
+            let saved: ProcurementType;
+            if (editingProcurementId) {
+                saved = await api.updateGupProcurementType(editingProcurementId, payload);
+                toast.success(`Jenis pengadaan "${saved.name}" berhasil diperbarui.`);
+            } else {
+                saved = await api.createGupProcurementType(payload);
+                toast.success(`Jenis pengadaan "${saved.name}" berhasil ditambahkan.`);
+                if (selectAfterProcurementCreate && formOpen) {
+                    form.procurementTypeId = saved.id;
+                    procurementModalOpen = false;
+                }
+            }
+            await refreshMasterOnly();
+            resetProcurementForm();
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : 'Gagal menyimpan jenis pengadaan.');
+        } finally {
+            savingProcurement = false;
+        }
+    }
+
+    async function removeProcurementType(item: ProcurementType) {
+        if (savingProcurement || !canManageProcurement) return;
+        savingProcurement = true;
+        try {
+            await api.deleteGupProcurementType(item.id);
+            await refreshMasterOnly();
+            if (form.procurementTypeId === item.id) {
+                form.procurementTypeId = '';
+            }
+            toast.success(`Jenis pengadaan "${item.name}" berhasil dihapus.`);
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : 'Gagal menghapus jenis pengadaan.');
+        } finally {
+            savingProcurement = false;
+        }
     }
 
 
@@ -468,6 +599,170 @@
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
+{#if procurementModalOpen && canManageProcurement}
+    <div
+        class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4"
+        role="presentation"
+        on:click={(event) => {
+            if (event.currentTarget === event.target && !savingProcurement) {
+                procurementModalOpen = false;
+            }
+        }}
+    >
+        <div
+            class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-[0_8px_24px_rgba(28,25,23,0.14)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="procurementModalTitle"
+        >
+            <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+                <div>
+                    <p class="text-xs font-semibold text-[#14378c]">Master Pengadaan GUP</p>
+                    <h2 id="procurementModalTitle" class="text-lg font-bold text-slate-900">
+                        Kelola Jenis Pengadaan &amp; Kode Akun
+                    </h2>
+                </div>
+                <button
+                    type="button"
+                    disabled={savingProcurement}
+                    on:click={() => (procurementModalOpen = false)}
+                    class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Tutup modal jenis pengadaan"
+                >
+                    <X size={18} />
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <form class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4" on:submit|preventDefault={saveProcurementType}>
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-slate-800">
+                            {editingProcurementId ? 'Ubah Jenis Pengadaan' : 'Tambah Jenis Pengadaan Baru'}
+                        </h3>
+                        {#if editingProcurementId}
+                            <button
+                                type="button"
+                                on:click={resetProcurementForm}
+                                class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                            >
+                                Batal Ubah
+                            </button>
+                        {/if}
+                    </div>
+
+                    <div>
+                        <label for="ptNameInput" class="mb-1.5 block text-xs font-semibold text-slate-600">
+                            Nama Jenis Pengadaan *
+                        </label>
+                        <input
+                            id="ptNameInput"
+                            type="text"
+                            bind:value={ptForm.name}
+                            maxlength={150}
+                            disabled={savingProcurement}
+                            placeholder="Contoh: Belanja ATK Protokol / Sewa Zoom / Pemeliharaan AC"
+                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none"
+                        />
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="ptNewCode" class="mb-1.5 block text-xs font-semibold text-slate-600">Kode Akun *</label>
+                                <input
+                                    id="ptNewCode"
+                                    type="text"
+                                    bind:value={ptForm.accountCode}
+                                    disabled={savingProcurement}
+                                    placeholder="Contoh: S.521119"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                />
+                            </div>
+                            <div>
+                                <label for="ptNewMak" class="mb-1.5 block text-xs font-semibold text-slate-600">Nomor MAK *</label>
+                                <input
+                                    id="ptNewMak"
+                                    type="text"
+                                    bind:value={ptForm.mak}
+                                    disabled={savingProcurement}
+                                    placeholder="Contoh: 2158.01.WA.2158.EBA.994.002.S.521119"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                />
+                            </div>
+                        </div>
+
+                        {#if accountCodes.length > 0}
+                            <div class="space-y-1.5">
+                                <span class="block text-[11px] text-slate-500">Isi cepat dari kode akun yang sudah tersimpan (opsional):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {#each accountCodes as ac (ac.id)}
+                                        <button
+                                            type="button"
+                                            disabled={savingProcurement}
+                                            on:click={() => prefillAccountCode(ac)}
+                                            class="rounded-md border px-2 py-1 text-[11px] font-mono transition-colors cursor-pointer {ptForm.accountCode === ac.code
+                                                ? 'border-[#14378c] bg-blue-50 text-[#14378c] font-semibold'
+                                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}"
+                                            title={ac.mak}
+                                        >
+                                            {ac.code}
+                                        </button>
+                                    {/each}
+                                </div>
+                            </div>
+                        {/if}
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button
+                            type="submit"
+                            disabled={savingProcurement}
+                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14378c] px-4 text-xs font-semibold text-white hover:bg-[#0f2b70] disabled:opacity-50 cursor-pointer"
+                        >
+                            <Plus size={14} />
+                            {savingProcurement ? 'Menyimpan...' : editingProcurementId ? 'Simpan Perubahan' : 'Simpan Jenis Pengadaan'}
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Daftar Jenis Pengadaan Aktif ({procurementTypes.length})
+                    </h3>
+                    <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white max-h-[300px] overflow-y-auto">
+                        {#each procurementTypes as item (item.id)}
+                            <div class="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-800 truncate">{item.name}</p>
+                                    <p class="text-xs font-mono text-slate-500 truncate">{item.accountCode} • {item.mak}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button
+                                        type="button"
+                                        disabled={savingProcurement}
+                                        on:click={() => startEditProcurementType(item)}
+                                        class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                    >
+                                        Ubah
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={savingProcurement}
+                                        on:click={() => removeProcurementType(item)}
+                                        class="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-100 cursor-pointer"
+                                    >
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        {/each}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{/if}
+
 <style>
   body { font-family: Arial, sans-serif; color: #0f172a; margin: 32px; font-size: 13px; }
   .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
@@ -576,9 +871,20 @@
             </div>
 
             <div class="flex flex-col gap-2.5 sm:flex-row print:hidden">
+                {#if canManageProcurement}
+                    <button
+                        type="button"
+                        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 text-sm font-medium text-[#14378c] hover:bg-blue-100 transition-colors cursor-pointer"
+                        on:click={() => openProcurementManager(false)}
+                    >
+                        <Settings2 size={16} />
+                        Kelola Jenis Pengadaan
+                    </button>
+                {/if}
+
                 <button
                     type="button"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
                     on:click={printPage}
                 >
                     <Printer size={16} />
@@ -587,7 +893,7 @@
 
                 <button
                     type="button"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#14378c] px-4 text-sm font-medium text-white hover:bg-[#0f2b70] transition-colors"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#14378c] px-4 text-sm font-medium text-white hover:bg-[#0f2b70] transition-colors cursor-pointer"
                     on:click={openAddForm}
                 >
                     <Plus size={16} />
@@ -656,76 +962,76 @@
             </div>
         {/if}
 
-        <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden relative flex flex-col">
-    <div class="overflow-x-auto w-full relative min-h-[400px]">
-        <table class="w-full text-sm text-left relative border-collapse">
+        <div class="bg-white overflow-hidden relative flex flex-col">
+    <div class="overflow-x-auto w-full relative min-h-[380px]">
+        <table class="w-full min-w-[980px] text-sm text-left relative border-collapse">
             <thead
-                class="bg-slate-50 sticky top-0 z-20 shadow-sm border-b border-slate-200"
+                class="bg-[#f8f7f4] sticky top-0 z-20 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]"
             >
                 <tr>
                     <th
-                        class="w-[60px] min-w-[60px] bg-slate-50 py-3 pl-4 font-semibold text-slate-700"
+                        class="w-[60px] min-w-[60px] bg-[#f8f7f4] py-3 px-4 font-medium"
                     >
                         No
                     </th>
 
                     <th
-                        class="min-w-[240px] bg-slate-50 py-3 font-semibold text-slate-700"
+                        class="min-w-[230px] bg-[#f8f7f4] py-3 px-4 font-medium"
                     >
                         Pembayaran
                     </th>
 
                     <th
-                        class="min-w-[135px] bg-slate-50 py-3 text-right font-semibold text-slate-700"
+                        class="min-w-[130px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
                     >
                         Nilai
                     </th>
 
                     <th
-                        class="min-w-[145px] bg-slate-50 py-3 text-right font-semibold text-slate-700"
+                        class="min-w-[135px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
                     >
                         Dibayarkan
                     </th>
 
                     <th
-                        class="min-w-[110px] bg-slate-50 py-3 text-right font-semibold text-slate-700"
+                        class="min-w-[110px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
                     >
                         Pajak
                     </th>
 
                     <th
-                        class="min-w-[110px] bg-slate-50 py-3 text-right font-semibold text-slate-700"
+                        class="min-w-[110px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
                     >
                         Selisih
                     </th>
 
                     <th
-                        class="min-w-[145px] bg-slate-50 py-3 pl-5 font-semibold text-slate-700"
+                        class="min-w-[130px] bg-[#f8f7f4] py-3 px-4 font-medium"
                     >
                         Tanggal
                     </th>
 
                     <th
-                        class="w-[190px] min-w-[190px] bg-slate-50 py-3 pr-4 text-center font-semibold text-slate-700 print:hidden"
+                        class="w-[170px] min-w-[170px] bg-[#f8f7f4] py-3 px-4 text-center font-medium print:hidden"
                     >
                         Aksi
                     </th>
                 </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-[#f2f0eb]">
                 {#if loading}
                     <tr>
                         <td colspan="8" class="p-0">
                             <div
-                                class="flex min-h-[320px] flex-col items-center justify-center text-slate-500"
+                                class="flex min-h-[320px] flex-col items-center justify-center text-[#78716c]"
                             >
                                 <div
-                                    class="mb-3 h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600"
+                                    class="mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#e6e3dc] border-t-[#14378c]"
                                 ></div>
 
-                                <p class="text-sm">
-                                    Memuat data GUP...
+                                <p class="text-xs font-medium">
+                                    Memuat data GUP
                                 </p>
                             </div>
                         </td>
@@ -734,20 +1040,20 @@
                     <tr>
                         <td colspan="8" class="p-0">
                             <div
-                                class="flex min-h-[320px] flex-col items-center justify-center px-6 text-center text-slate-500"
+                                class="flex min-h-[320px] flex-col items-center justify-center px-6 text-center text-[#78716c]"
                             >
                                 <FileText
-                                    size={48}
+                                    size={40}
                                     strokeWidth={1.5}
-                                    class="mb-4 text-slate-300"
+                                    class="mb-3 text-[#d6d3cb]"
                                 />
 
-                                <p class="font-semibold text-slate-700">
+                                <p class="text-sm font-medium text-[#1c1917]">
                                     Belum ada pengajuan GUP
                                 </p>
 
-                                <p class="mt-1 text-sm text-slate-400">
-                                    Tambahkan data baru atau ubah filter pencarian.
+                                <p class="mt-1 text-xs text-[#78716c]">
+                                    Tambahkan data baru atau ubah filter pencarian
                                 </p>
                             </div>
                         </td>
@@ -755,58 +1061,54 @@
                 {:else}
                     {#each filteredRows as row, index (row.id)}
                         <tr
-                            class="border-b border-slate-100 bg-white transition-colors hover:bg-slate-50/50"
+                            class="bg-white transition-colors hover:bg-[#f8f7f4]/70"
                         >
                             <td
-                                class="py-4 pl-4 align-middle font-semibold text-slate-700"
+                                class="py-3.5 px-4 align-top font-mono text-xs font-medium text-[#57534e] tabular-nums"
                             >
                                 {filteredRows.length - index}
                             </td>
 
-                            <td class="py-4 align-middle">
+                            <td class="py-3.5 px-4 align-top max-w-[280px]">
                                 <div
-                                    class="max-w-[280px] font-medium text-slate-800"
+                                    class="text-[13px] font-medium text-[#1c1917] leading-snug line-clamp-2"
                                 >
                                     {row.paymentDescription}
                                 </div>
 
                                 <div
-                                    class="mt-1.5 flex flex-wrap items-center gap-2"
+                                    class="mt-1 text-[11px] font-medium text-[#14378c]"
                                 >
-                                    <span
-                                        class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[9px] font-bold tracking-wide text-indigo-700"
-                                    >
-                                        {row.procurementTypeName || 'Tanpa jenis'}
-                                    </span>
+                                    {row.procurementTypeName || 'Tanpa jenis'}
                                 </div>
 
                                 <div
-                                    class="mt-1.5 text-[10px] text-slate-400"
+                                    class="mt-0.5 font-mono text-[11px] text-[#78716c] tabular-nums"
                                 >
                                     {row.accountCode || '-'}
                                 </div>
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-4 text-right align-middle text-sm font-semibold text-slate-800"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1c1917] tabular-nums"
                             >
                                 {formatRupiah(row.valueAmount)}
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-4 text-right align-middle text-sm font-semibold text-slate-800"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1c1917] tabular-nums"
                             >
                                 {formatRupiah(row.paidAmount)}
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-4 text-right align-middle text-sm text-slate-600"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs text-[#57534e] tabular-nums"
                             >
                                 {formatRupiah(row.taxAmount)}
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-4 text-right align-middle"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top"
                             >
                                 <span
                                     class:bg-emerald-50={Number(row.differenceAmount) === 0}
@@ -815,26 +1117,26 @@
                                     class:bg-amber-50={Number(row.differenceAmount) !== 0}
                                     class:text-amber-700={Number(row.differenceAmount) !== 0}
                                     class:border-amber-200={Number(row.differenceAmount) !== 0}
-                                    class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold"
+                                    class="inline-flex rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums"
                                 >
                                     {formatRupiah(row.differenceAmount)}
                                 </span>
                             </td>
 
                             <td
-                                class="py-4 pl-5 align-middle text-xs text-slate-600"
+                                class="py-3.5 px-4 align-top text-xs text-[#57534e] font-mono tabular-nums"
                             >
                                 <div class="whitespace-nowrap">
                                     {formatDate(row.receiptDate)}
                                 </div>
 
-                                <div class="mt-1 text-[10px] text-slate-400">
+                                <div class="mt-1 font-sans text-[11px] text-[#78716c]">
                                     {row.fundingSourceLabel || '-'}
                                 </div>
                             </td>
 
                             <td
-                                class="py-4 pr-4 text-center align-middle print:hidden"
+                                class="py-3.5 px-4 text-center align-top print:hidden"
                             >
                                 <div
                                     class="flex items-center justify-center gap-2"
@@ -972,12 +1274,23 @@
                     </div>
 
                     <div>
-                        <label
-                            for="procurementType"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
-                            Jenis Pengadaan
-                        </label>
+                        <div class="mb-2 flex items-center justify-between gap-2">
+                            <label
+                                for="procurementType"
+                                class="block text-sm font-semibold text-slate-700"
+                            >
+                                Jenis Pengadaan
+                            </label>
+                            {#if canManageProcurement}
+                                <button
+                                    type="button"
+                                    on:click={() => openProcurementManager(true)}
+                                    class="text-xs font-semibold text-[#14378c] hover:underline cursor-pointer"
+                                >
+                                    + Tambah Jenis Baru
+                                </button>
+                            {/if}
+                        </div>
                         <select
                             id="procurementType"
                             bind:value={form.procurementTypeId}
@@ -1332,6 +1645,170 @@
             <div class="mt-6 flex justify-end gap-3">
                 <button type="button" on:click={() => (deleteOpen = false)} disabled={saving} class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
                 <button type="button" on:click={deleteGup} disabled={saving} class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50">{saving ? 'Menghapus...' : 'Hapus'}</button>
+            </div>
+        </div>
+    </div>
+{/if}
+
+{#if procurementModalOpen && canManageProcurement}
+    <div
+        class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4"
+        role="presentation"
+        on:click={(event) => {
+            if (event.currentTarget === event.target && !savingProcurement) {
+                procurementModalOpen = false;
+            }
+        }}
+    >
+        <div
+            class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-[0_8px_24px_rgba(28,25,23,0.14)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="procurementModalTitle"
+        >
+            <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+                <div>
+                    <p class="text-xs font-semibold text-[#14378c]">Master Pengadaan GUP</p>
+                    <h2 id="procurementModalTitle" class="text-lg font-bold text-slate-900">
+                        Kelola Jenis Pengadaan &amp; Kode Akun
+                    </h2>
+                </div>
+                <button
+                    type="button"
+                    disabled={savingProcurement}
+                    on:click={() => (procurementModalOpen = false)}
+                    class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                    aria-label="Tutup modal jenis pengadaan"
+                >
+                    <X size={18} />
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <form class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4" on:submit|preventDefault={saveProcurementType}>
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-slate-800">
+                            {editingProcurementId ? 'Ubah Jenis Pengadaan' : 'Tambah Jenis Pengadaan Baru'}
+                        </h3>
+                        {#if editingProcurementId}
+                            <button
+                                type="button"
+                                on:click={resetProcurementForm}
+                                class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                            >
+                                Batal Ubah
+                            </button>
+                        {/if}
+                    </div>
+
+                    <div>
+                        <label for="ptNameInput" class="mb-1.5 block text-xs font-semibold text-slate-600">
+                            Nama Jenis Pengadaan *
+                        </label>
+                        <input
+                            id="ptNameInput"
+                            type="text"
+                            bind:value={ptForm.name}
+                            maxlength={150}
+                            disabled={savingProcurement}
+                            placeholder="Contoh: Belanja ATK Protokol / Sewa Zoom / Pemeliharaan AC"
+                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none"
+                        />
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="ptNewCode" class="mb-1.5 block text-xs font-semibold text-slate-600">Kode Akun *</label>
+                                <input
+                                    id="ptNewCode"
+                                    type="text"
+                                    bind:value={ptForm.accountCode}
+                                    disabled={savingProcurement}
+                                    placeholder="Contoh: S.521119"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                />
+                            </div>
+                            <div>
+                                <label for="ptNewMak" class="mb-1.5 block text-xs font-semibold text-slate-600">Nomor MAK *</label>
+                                <input
+                                    id="ptNewMak"
+                                    type="text"
+                                    bind:value={ptForm.mak}
+                                    disabled={savingProcurement}
+                                    placeholder="Contoh: 2158.01.WA.2158.EBA.994.002.S.521119"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                />
+                            </div>
+                        </div>
+
+                        {#if accountCodes.length > 0}
+                            <div class="space-y-1.5">
+                                <span class="block text-[11px] text-slate-500">Isi cepat dari kode akun yang sudah tersimpan (opsional):</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {#each accountCodes as ac (ac.id)}
+                                        <button
+                                            type="button"
+                                            disabled={savingProcurement}
+                                            on:click={() => prefillAccountCode(ac)}
+                                            class="rounded-md border px-2 py-1 text-[11px] font-mono transition-colors cursor-pointer {ptForm.accountCode === ac.code
+                                                ? 'border-[#14378c] bg-blue-50 text-[#14378c] font-semibold'
+                                                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}"
+                                            title={ac.mak}
+                                        >
+                                            {ac.code}
+                                        </button>
+                                    {/each}
+                                </div>
+                            </div>
+                        {/if}
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button
+                            type="submit"
+                            disabled={savingProcurement}
+                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14378c] px-4 text-xs font-semibold text-white hover:bg-[#0f2b70] disabled:opacity-50 cursor-pointer"
+                        >
+                            <Plus size={14} />
+                            {savingProcurement ? 'Menyimpan...' : editingProcurementId ? 'Simpan Perubahan' : 'Simpan Jenis Pengadaan'}
+                        </button>
+                    </div>
+                </form>
+
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Daftar Jenis Pengadaan Aktif ({procurementTypes.length})
+                    </h3>
+                    <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white max-h-[300px] overflow-y-auto">
+                        {#each procurementTypes as item (item.id)}
+                            <div class="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-800 truncate">{item.name}</p>
+                                    <p class="text-xs font-mono text-slate-500 truncate">{item.accountCode} • {item.mak}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button
+                                        type="button"
+                                        disabled={savingProcurement}
+                                        on:click={() => startEditProcurementType(item)}
+                                        class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                    >
+                                        Ubah
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={savingProcurement}
+                                        on:click={() => removeProcurementType(item)}
+                                        class="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-100 cursor-pointer"
+                                    >
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        {/each}
+                    </div>
+                </div>
             </div>
         </div>
     </div>

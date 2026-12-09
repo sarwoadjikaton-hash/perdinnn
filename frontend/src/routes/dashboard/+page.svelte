@@ -1096,98 +1096,98 @@
 
     <!-- 3. Unified Aktivitas Terbaru (Tab Luar Kota | Luar Negeri | Dalam Kota) -->
     <section class="rounded-xl border border-[#e6e3dc] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-[#f2f0eb]">
-            <div>
-                <h3 class="text-[15px] font-medium text-[#1c1917]">
-                    {!isFinanceOrAdmin ? 'Riwayat terbaru' : 'Aktivitas terbaru'}
-                </h3>
-                <p class="text-xs text-[#78716c] mt-0.5">
-                    {#if activeActivityTab === 'luar_kota'}
-                        Catatan terakhir perjalanan dinas luar kota
-                    {:else if activeActivityTab === 'luar_negeri'}
-                        Catatan terakhir perjalanan dinas luar negeri
-                    {:else}
-                        Catatan terakhir perjalanan dinas dalam kota
-                    {/if}
-                </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5">
-                    <button
-                        type="button"
-                        on:click={() => (activeActivityTab = 'luar_kota')}
-                        class="rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer {activeActivityTab === 'luar_kota'
-                            ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                            : 'text-[#57534e] hover:text-[#1c1917]'}"
-                    >
-                        Luar Kota ({luarKotaGroups.length})
-                    </button>
-                    <button
-                        type="button"
-                        on:click={() => (activeActivityTab = 'luar_negeri')}
-                        class="rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer {activeActivityTab === 'luar_negeri'
-                            ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                            : 'text-[#57534e] hover:text-[#1c1917]'}"
-                    >
-                        Luar Negeri ({luarNegeriGroups.length})
-                    </button>
-                    <button
-                        type="button"
-                        on:click={() => (activeActivityTab = 'dalkot')}
-                        class="rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer {activeActivityTab === 'dalkot'
-                            ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                            : 'text-[#57534e] hover:text-[#1c1917]'}"
-                    >
-                        Dalam Kota ({dalkotRows.length})
-                    </button>
+        <div class="flex flex-col gap-3 px-4 sm:px-5 py-4 border-b border-[#f2f0eb]">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 class="text-[15px] font-semibold text-[#1c1917]">
+                        {!isFinanceOrAdmin ? 'Riwayat terbaru' : 'Aktivitas terbaru'}
+                    </h3>
+                    <p class="text-xs text-[#78716c] mt-0.5">
+                        {#if activeActivityTab === 'luar_kota'}
+                            Catatan terakhir perjalanan dinas luar kota
+                        {:else if activeActivityTab === 'luar_negeri'}
+                            Catatan terakhir perjalanan dinas luar negeri
+                        {:else}
+                            Catatan terakhir perjalanan dinas dalam kota
+                        {/if}
+                    </p>
                 </div>
 
                 {#if isFinanceOrAdmin}
                     <a
                         href={`/dashboard/admin/perdin?type=${activeActivityTab}`}
-                        class="inline-flex items-center gap-1 rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors"
+                        class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors whitespace-nowrap"
                     >
                         Lihat semua →
                     </a>
                 {:else if activeActivityTab === 'luar_kota'}
                     <a
                         href="/dashboard/pengajuan"
-                        class="inline-flex items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors"
+                        class="inline-flex shrink-0 items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors whitespace-nowrap"
                     >
                         Lihat semua
                     </a>
                 {:else if activeActivityTab === 'luar_negeri'}
                     <a
                         href="/dashboard/luar-negeri"
-                        class="inline-flex items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors"
+                        class="inline-flex shrink-0 items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors whitespace-nowrap"
                     >
                         Lihat semua
                     </a>
                 {:else}
                     <a
                         href="/dashboard/dalkot"
-                        class="inline-flex items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors"
+                        class="inline-flex shrink-0 items-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#1c1917] transition-colors whitespace-nowrap"
                     >
                         Lihat semua
                     </a>
                 {/if}
+            </div>
+
+            <div class="grid grid-cols-3 sm:inline-flex sm:self-start rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5 gap-0.5">
+                <button
+                    type="button"
+                    on:click={() => (activeActivityTab = 'luar_kota')}
+                    class="rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeActivityTab === 'luar_kota'
+                        ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                        : 'text-[#57534e] hover:text-[#1c1917]'}"
+                >
+                    Luar Kota <span class="font-mono text-[10px] opacity-75">({luarKotaGroups.length})</span>
+                </button>
+                <button
+                    type="button"
+                    on:click={() => (activeActivityTab = 'luar_negeri')}
+                    class="rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeActivityTab === 'luar_negeri'
+                        ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                        : 'text-[#57534e] hover:text-[#1c1917]'}"
+                >
+                    Luar Negeri <span class="font-mono text-[10px] opacity-75">({luarNegeriGroups.length})</span>
+                </button>
+                <button
+                    type="button"
+                    on:click={() => (activeActivityTab = 'dalkot')}
+                    class="rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeActivityTab === 'dalkot'
+                        ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                        : 'text-[#57534e] hover:text-[#1c1917]'}"
+                >
+                    Dalam Kota <span class="font-mono text-[10px] opacity-75">({dalkotRows.length})</span>
+                </button>
             </div>
         </div>
 
         {#if activeActivityTab === 'luar_kota' || activeActivityTab === 'luar_negeri'}
             {@const tabRows = activeActivityTab === 'luar_negeri' ? recentLuarNegeriRows : recentLuarKotaRows}
             <div class="overflow-x-auto">
-                <table class="min-w-full text-xs">
+                <table class="min-w-[720px] w-full text-xs">
                     <thead class="bg-[#f8f7f4] text-left text-xs font-medium text-[#57534e] border-b border-[#e6e3dc]">
                         <tr>
-                            <th class="px-5 py-3 font-medium">Kode &amp; tanggal</th>
-                            <th class="px-4 py-3 font-medium">Tujuan &amp; agenda</th>
-                            <th class="px-4 py-3 font-medium">Pimpinan &amp; tim</th>
+                            <th class="min-w-[124px] px-4 py-3 font-medium">Kode &amp; tanggal</th>
+                            <th class="min-w-[220px] px-4 py-3 font-medium">Tujuan &amp; agenda</th>
+                            <th class="min-w-[170px] px-4 py-3 font-medium">Pimpinan &amp; tim</th>
                             {#if isFinanceOrAdmin}
-                                <th class="px-4 py-3 text-right font-medium">Total biaya</th>
+                                <th class="min-w-[132px] px-4 py-3 text-right font-medium">Total biaya</th>
                             {/if}
-                            <th class="px-5 py-3 text-right font-medium">Status</th>
+                            <th class="min-w-[128px] px-4 py-3 text-right font-medium">Status</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#f2f0eb]">
@@ -1196,40 +1196,45 @@
                             {@const targetHref = isFinanceOrAdmin
                                 ? `/dashboard/admin/perdin?type=${activeActivityTab}&search=${encodeURIComponent(item.spd || '')}`
                                 : `/dashboard/laporan/${encodeURIComponent(item.spd || '')}`}
-                            <tr class="hover:bg-[#f8f7f4]/70 transition-colors">
-                                <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <a href={targetHref} class="font-mono font-medium text-[#14378c] hover:underline">
+                            <tr class="hover:bg-[#f8f7f4]/70 transition-colors bg-white">
+                                <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                                    <a href={targetHref} class="font-mono text-[13px] font-semibold text-[#14378c] hover:underline tabular-nums">
                                         {item.spd || '-'}
                                     </a>
-                                    <div class="font-mono text-[11px] text-[#78716c] mt-0.5">
-                                        {formatDalkotDate(item.startDate)} – {formatDalkotDate(item.endDate)}
+                                    <div class="font-mono text-[11px] text-[#78716c] mt-0.5 tabular-nums">
+                                        {formatDalkotDate(item.startDate)}
                                     </div>
+                                    {#if item.endDate && formatDalkotDate(item.endDate) !== formatDalkotDate(item.startDate)}
+                                        <div class="font-mono text-[10px] text-[#78716c]/80 tabular-nums">
+                                            s/d {formatDalkotDate(item.endDate)}
+                                        </div>
+                                    {/if}
                                 </td>
-                                <td class="px-4 py-3.5 min-w-[220px]">
-                                    <div class="font-medium text-[#1c1917] line-clamp-1">{formatLocations(item)}</div>
-                                    <div class="text-[11px] text-[#78716c] mt-0.5 line-clamp-1">
+                                <td class="px-4 py-3.5 align-top max-w-[280px]">
+                                    <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">{formatLocations(item)}</div>
+                                    <div class="text-[11px] text-[#78716c] mt-1 truncate">
                                         {item.agenda || item.purpose || '-'}
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 min-w-[180px]">
-                                    <div class="text-[#1c1917] line-clamp-1">{item.stakeholder || 'Tanpa pimpinan'}</div>
+                                <td class="px-4 py-3.5 align-top max-w-[200px]">
+                                    <div class="text-[#1c1917] truncate">{item.stakeholder || 'Tanpa pimpinan'}</div>
                                     <div class="text-[11px] text-[#78716c] mt-0.5">
                                         {formatParticipantCount(item.employeesList || [item])}
                                     </div>
                                 </td>
                                 {#if isFinanceOrAdmin}
-                                    <td class="px-4 py-3.5 text-right whitespace-nowrap font-mono tabular-nums">
+                                    <td class="px-4 py-3.5 align-top text-right whitespace-nowrap font-mono tabular-nums">
                                         <div class="font-medium text-[#1c1917]">{formatIDR(item.totalSpdCost || item.totalCost || 0)}</div>
                                         {#if item.budgetSource}
-                                            <span class="inline-flex mt-0.5 items-center rounded bg-[#eef2fa] px-1.5 py-0.5 text-[10px] font-medium text-[#14378c]">
+                                            <span class="inline-flex mt-1 items-center rounded bg-[#eef2fa] px-1.5 py-0.5 text-[10px] font-medium text-[#14378c]">
                                                 {item.budgetSource}
                                             </span>
                                         {:else}
-                                            <div class="text-[11px] font-sans text-[#78716c]">Belum dipilih</div>
+                                            <div class="text-[11px] font-sans text-[#78716c] mt-0.5">Belum dipilih</div>
                                         {/if}
                                     </td>
                                 {/if}
-                                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
                                     <span class="inline-flex items-center gap-1.5 text-xs font-medium {item.paymentStatus === 'Paid' ? 'text-emerald-700' : item.status === 'Approved' ? 'text-[#14378c]' : item.status === 'Rejected' ? 'text-red-700' : 'text-[#57534e]'}">
                                         <span class="h-1.5 w-1.5 rounded-full {item.paymentStatus === 'Paid' ? 'bg-emerald-600' : item.status === 'Approved' ? 'bg-[#14378c]' : item.status === 'Rejected' ? 'bg-red-600' : 'bg-amber-500'}"></span>
                                         {badge.label}
@@ -1249,14 +1254,14 @@
             </div>
         {:else}
             <div class="overflow-x-auto">
-                <table class="min-w-full text-xs">
+                <table class="min-w-[720px] w-full text-xs">
                     <thead class="bg-[#f8f7f4] text-left text-xs font-medium text-[#57534e] border-b border-[#e6e3dc]">
                         <tr>
-                            <th class="px-5 py-3 font-medium">Kode &amp; tanggal</th>
-                            <th class="px-4 py-3 font-medium">Kegiatan &amp; wilayah</th>
-                            <th class="px-4 py-3 font-medium">Kategori</th>
-                            <th class="px-4 py-3 text-right font-medium">Total biaya</th>
-                            <th class="px-5 py-3 text-right font-medium">Status</th>
+                            <th class="min-w-[124px] px-4 py-3 font-medium">Kode &amp; tanggal</th>
+                            <th class="min-w-[220px] px-4 py-3 font-medium">Kegiatan &amp; wilayah</th>
+                            <th class="min-w-[140px] px-4 py-3 font-medium">Kategori</th>
+                            <th class="min-w-[132px] px-4 py-3 text-right font-medium">Total biaya</th>
+                            <th class="min-w-[136px] px-4 py-3 text-right font-medium">Status</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-[#f2f0eb]">
@@ -1264,32 +1269,33 @@
                             {@const dalkotHref = isFinanceOrAdmin
                                 ? `/dashboard/admin/perdin?type=dalkot&search=${encodeURIComponent(item.businessId || '')}`
                                 : `/dashboard/dalkot/laporan/${encodeURIComponent(item.id)}`}
-                            <tr class="hover:bg-[#f8f7f4]/70 transition-colors">
-                                <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <a href={dalkotHref} class="font-mono font-medium text-[#14378c] hover:underline">
+                            <tr class="hover:bg-[#f8f7f4]/70 transition-colors bg-white">
+                                <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                                    <a href={dalkotHref} class="font-mono text-[13px] font-semibold text-[#14378c] hover:underline tabular-nums">
                                         {item.businessId}
                                     </a>
-                                    <div class="font-mono text-[11px] text-[#78716c] mt-0.5">{formatDalkotDate(item.serviceDate)}</div>
+                                    <div class="font-mono text-[11px] text-[#78716c] mt-0.5 tabular-nums">{formatDalkotDate(item.serviceDate)}</div>
                                 </td>
-                                <td class="px-4 py-3.5 min-w-[220px]">
-                                    <div class="font-medium text-[#1c1917] line-clamp-1">{item.activityName}</div>
-                                    <div class="text-[11px] text-[#78716c] mt-0.5 truncate">
+                                <td class="px-4 py-3.5 align-top max-w-[280px]">
+                                    <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">{item.activityName}</div>
+                                    <div class="text-[11px] text-[#78716c] mt-1 truncate">
                                         {item.location} • {item.accompaniedOfficial || 'Tanpa pimpinan'}
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 whitespace-nowrap text-[#57534e]">
+                                <td class="px-4 py-3.5 align-top whitespace-nowrap text-[#57534e]">
                                     {item.category}
                                 </td>
-                                <td class="px-4 py-3.5 text-right whitespace-nowrap font-mono tabular-nums">
+                                <td class="px-4 py-3.5 align-top text-right whitespace-nowrap font-mono tabular-nums">
                                     <div class="font-medium text-[#1c1917]">{formatIDR(Number(item.totalSPJAmount || 0) + Number(item.totalRiilAmount || 0))}</div>
-                                    <div class="text-[11px] text-[#78716c]">
+                                    <div class="text-[11px] text-[#78716c] mt-0.5">
                                         {#if item.budgetSource}
-                                            <span class="font-medium text-[#14378c]">{item.budgetSource}</span> •
+                                            <span class="font-medium text-[#14378c]">{item.budgetSource}</span>
+                                        {:else}
+                                            <span class="font-sans">Belum dipilih</span>
                                         {/if}
-                                        T: {formatIDR(item.totalSPJAmount || 0)} • UH: {formatIDR(item.totalRiilAmount || 0)}
                                     </div>
                                 </td>
-                                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
                                     <span class="inline-flex items-center gap-1.5 text-xs font-medium {item.status === 'Sukses'
                                         ? 'text-emerald-700'
                                         : item.status === 'Ditolak'

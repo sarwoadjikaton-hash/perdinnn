@@ -313,6 +313,25 @@ export interface ApiClient {
         year?: number
     ): Promise<GupMasterData>;
 
+    createGupProcurementType(payload: {
+        name: string;
+        accountCodeId?: string;
+        accountCode?: string;
+        mak?: string;
+    }): Promise<GupProcurementType>;
+
+    updateGupProcurementType(
+        id: string,
+        payload: {
+            name: string;
+            accountCodeId?: string;
+            accountCode?: string;
+            mak?: string;
+        }
+    ): Promise<GupProcurementType>;
+
+    deleteGupProcurementType(id: string): Promise<void>;
+
     createGup(
         formData: FormData
     ): Promise<GupTransaction>;
@@ -378,9 +397,17 @@ export interface ApiClient {
     sendChatbotMessage(message: string): Promise<ChatbotMessageResponse>;
 }
 
+export interface GupAccountCode {
+    id: string;
+    code: string;
+    mak: string;
+    description?: string;
+}
+
 export interface GupProcurementType {
     id: string;
     name: string;
+    accountCodeId?: string;
     accountCode: string;
     mak: string;
 }
@@ -395,6 +422,7 @@ export interface GupFundingSource {
 
 export interface GupMasterData {
     procurementTypes: GupProcurementType[];
+    accountCodes?: GupAccountCode[];
     fundingSources: GupFundingSource[];
 }
 

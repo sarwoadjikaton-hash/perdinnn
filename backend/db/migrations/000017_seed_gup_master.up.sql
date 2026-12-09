@@ -126,46 +126,15 @@ ON CONFLICT (year, month_number) DO UPDATE
 SET month_name = EXCLUDED.month_name,
     gup_label = EXCLUDED.gup_label;
 
--- Anggaran awal mengikuti aplikasi PHP lama.
+-- Pagu awal per jenis pengadaan dimulai dari 0 (diatur sendiri oleh Admin/Tim Keuangan; tidak menimpa data yang sudah ada).
 INSERT INTO budgets (year, procurement_type_id, amount)
-SELECT 2026, id,
-    CASE name
-        WHEN 'VIP Halim' THEN 6000000
-        WHEN 'Pass Bandara' THEN 4000000
-        WHEN 'Langganan AI' THEN 5000000
-        WHEN 'Pemeliharaan PC' THEN 10000000
-        WHEN 'Pemeliharaan Printer' THEN 6000000
-        WHEN 'Pemeliharaan Notebook' THEN 9000000
-        WHEN 'Pemeliharaan Mobil Operasional Protokol' THEN 13000000
-        WHEN 'Sewa Mobil Menaker' THEN 20000000
-        WHEN 'Sewa Kendaraan Protokol' THEN 16000000
-        WHEN 'Perjalanan Dinas Dalam Negeri' THEN 15000000
-        WHEN 'Perjalanan Dinas Dalam Kota' THEN 5000000
-        WHEN 'Luar Negeri' THEN 25000000
-        ELSE 0
-    END
+SELECT 2026, id, 0
 FROM procurement_types
-WHERE name IN (
-    'VIP Halim',
-    'Pass Bandara',
-    'Langganan AI',
-    'Pemeliharaan PC',
-    'Pemeliharaan Printer',
-    'Pemeliharaan Notebook',
-    'Pemeliharaan Mobil Operasional Protokol',
-    'Sewa Mobil Menaker',
-    'Sewa Kendaraan Protokol',
-    'Perjalanan Dinas Dalam Negeri',
-    'Perjalanan Dinas Dalam Kota',
-    'Luar Negeri'
-)
-ON CONFLICT (year, procurement_type_id) DO UPDATE
-SET amount = EXCLUDED.amount,
-    updated_at = CURRENT_TIMESTAMP;
+ON CONFLICT (year, procurement_type_id) DO NOTHING;
 
+-- LS bulanan dimulai dari 0 (diatur sendiri oleh Admin/Tim Keuangan; tidak menimpa data yang sudah ada).
 INSERT INTO monthly_ls (funding_source_id, amount)
-SELECT id,
-    CASE WHEN month_number = 6 THEN 100000000 ELSE 0 END
+SELECT id, 0
 FROM funding_sources
 WHERE year = 2026
 ON CONFLICT (funding_source_id) DO NOTHING;

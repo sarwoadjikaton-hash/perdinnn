@@ -152,6 +152,47 @@ func (h *Handler) Delete(c echo.Context) error {
 	)
 }
 
+func (h *Handler) CreateProcurementType(c echo.Context) error {
+	var input SaveProcurementTypeInput
+	if err := c.Bind(&input); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "Format data jenis pengadaan tidak valid")
+	}
+	result, err := h.service.CreateProcurementType(c.Request().Context(), input)
+	if err != nil {
+		return handleServiceError(err)
+	}
+	return c.JSON(http.StatusCreated, result)
+}
+
+func (h *Handler) UpdateProcurementType(c echo.Context) error {
+	id, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "ID jenis pengadaan tidak valid")
+	}
+	var input SaveProcurementTypeInput
+	if err := c.Bind(&input); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "Format data jenis pengadaan tidak valid")
+	}
+	result, err := h.service.UpdateProcurementType(c.Request().Context(), id, input)
+	if err != nil {
+		return handleServiceError(err)
+	}
+	return c.JSON(http.StatusOK, result)
+}
+
+func (h *Handler) DeleteProcurementType(c echo.Context) error {
+	id, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "ID jenis pengadaan tidak valid")
+	}
+	if err := h.service.DeleteProcurementType(c.Request().Context(), id); err != nil {
+		return handleServiceError(err)
+	}
+	return c.JSON(http.StatusOK, map[string]string{
+		"message": "Jenis pengadaan berhasil dihapus",
+	})
+}
+
 func parseFormInput(
 	c echo.Context,
 ) (FormInput, error) {

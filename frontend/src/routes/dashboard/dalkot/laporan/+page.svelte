@@ -218,22 +218,22 @@
 
     <!-- Table -->
     <div
-        class="rounded-xl border border-slate-200 shadow-xs bg-white overflow-hidden relative flex flex-col"
+        class="rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col"
     >
         <div class="overflow-x-auto w-full relative min-h-[380px]">
-            <table class="w-full text-sm text-left relative border-collapse">
+            <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
                 <thead
-                    class="bg-slate-50/80 sticky top-0 z-10 border-b border-slate-200/80 text-xs font-medium text-slate-500"
+                    class="bg-[#f8f7f4] sticky top-0 z-10 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]"
                 >
                     <tr>
-                        <th class="min-w-[140px] font-semibold pl-5 py-3.5 bg-slate-50">ID Dalkot</th>
-                        <th class="min-w-[260px] font-semibold py-3.5 bg-slate-50">Kegiatan &amp; Lokasi</th>
-                        <th class="min-w-[130px] font-semibold py-3.5 bg-slate-50">Tanggal</th>
-                        <th class="min-w-[140px] font-semibold py-3.5 bg-slate-50">Status Laporan</th>
-                        <th class="w-[160px] min-w-[160px] font-semibold text-center pr-5 py-3.5 bg-slate-50">Aksi</th>
+                        <th class="min-w-[128px] font-medium px-4 py-3 bg-[#f8f7f4]">ID Dalkot</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#f8f7f4]">Kegiatan &amp; Lokasi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">Tanggal</th>
+                        <th class="min-w-[144px] font-medium px-4 py-3 bg-[#f8f7f4]">Status Laporan</th>
+                        <th class="w-[164px] min-w-[164px] font-medium text-center px-4 py-3 bg-[#f8f7f4]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-[#f2f0eb]">
                     {#if loading}
                         <tr>
                             <td colspan="5" class="p-0">
@@ -242,7 +242,7 @@
                         </tr>
                     {:else if filteredRows.length === 0}
                         <tr>
-                            <td colspan="5" class="p-12 text-center text-slate-500 w-full">
+                            <td colspan="5" class="p-12 text-center text-[#78716c] w-full">
                                 <EmptyState />
                             </td>
                         </tr>
@@ -251,51 +251,52 @@
                             {@const repStatus = getReportCompletionStatus(row)}
                             {@const totalNominal = Number(row.totalSPJAmount || 0) + Number(row.totalRiilAmount || 0)}
                             <tr
-                                class="hover:bg-slate-50/50 border-b border-slate-100 transition-colors bg-white"
+                                class="hover:bg-[#f8f7f4]/70 transition-colors bg-white"
                             >
-                                <td class="pl-5 py-4 align-top">
-                                    <span
-                                        class="inline-flex items-center font-mono text-[13px] font-bold tracking-wider text-slate-700"
-                                    >
+                                <td class="px-4 py-3.5 align-top">
+                                    <div class="font-mono text-[13px] font-semibold text-[#1c1917] tabular-nums whitespace-nowrap">
                                         {row.businessId}
-                                    </span>
-                                    <div class="mt-1 flex flex-wrap gap-1">
-                                        <span
-                                            class="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wide bg-blue-50 text-[#14378c] border border-blue-200"
-                                        >
-                                            {row.category}
-                                        </span>
                                     </div>
-                                    <div class="mt-1.5 text-[11px] text-slate-500 font-mono">
-                                        {formatDalkotParticipantCount(row.officers, row.accompaniedOfficial)} • {formatRupiah(totalNominal)}
+                                    <div class="mt-1 text-[11px] font-medium text-[#14378c] leading-snug">
+                                        {row.category}
+                                    </div>
+                                    <div class="mt-1 font-mono text-[11px] text-[#57534e] tabular-nums whitespace-nowrap">
+                                        {formatRupiah(totalNominal)}
                                     </div>
                                 </td>
-                                <td class="py-4 align-top">
-                                    <div class="font-medium text-slate-800 text-sm line-clamp-2">
+                                <td class="px-4 py-3.5 align-top max-w-[300px]">
+                                    <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">
                                         {row.activityName}
                                     </div>
                                     {#if row.accompaniedOfficial}
-                                        <div class="text-[11px] text-slate-600 mt-1">
-                                            <span class="text-slate-400 mr-1">Pimpinan:</span>{row.accompaniedOfficial}
+                                        <div class="text-[11px] text-[#57534e] mt-1 truncate" title={row.accompaniedOfficial}>
+                                            <span class="text-[#78716c]">Pimpinan:</span> {row.accompaniedOfficial}
                                         </div>
                                     {/if}
-                                    <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                                        <MapPin size={13} class="text-slate-400 shrink-0" />
-                                        <span>{row.location}</span>
+                                    <div class="text-[11px] text-[#78716c] mt-1 flex items-center gap-1.5">
+                                        <MapPin size={12} class="text-[#78716c] shrink-0" />
+                                        <span class="truncate">{row.location} • {formatDalkotParticipantCount(row.officers, row.accompaniedOfficial)}</span>
                                     </div>
                                 </td>
-                                <td class="py-4 align-top text-xs text-slate-600 whitespace-nowrap">
+                                <td class="px-4 py-3.5 align-top text-xs text-[#57534e] whitespace-nowrap font-mono tabular-nums">
                                     {formatDate(row.serviceDate)}
                                 </td>
-                                <td class="py-4 align-top">
-                                    <div class="flex flex-col gap-1.5 items-start">
+                                <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                                    <div class="flex flex-col gap-1 items-start">
                                         <span
-                                            class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold  border {repStatus === 'Completed'
-                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                            class="inline-flex items-center gap-1.5 text-xs font-medium {repStatus === 'Completed'
+                                                ? 'text-emerald-700'
                                                 : repStatus === 'Draft'
-                                                    ? 'bg-sky-50 text-sky-700 border-sky-200'
-                                                    : 'bg-amber-50 text-amber-700 border-amber-200'}"
+                                                    ? 'text-[#14378c]'
+                                                    : 'text-amber-700'}"
                                         >
+                                            <span
+                                                class="h-1.5 w-1.5 rounded-full {repStatus === 'Completed'
+                                                    ? 'bg-emerald-600'
+                                                    : repStatus === 'Draft'
+                                                        ? 'bg-[#14378c]'
+                                                        : 'bg-amber-500'}"
+                                            ></span>
                                             {repStatus === 'Completed'
                                                 ? 'Selesai'
                                                 : repStatus === 'Draft'
@@ -303,21 +304,21 @@
                                                     : 'Belum Lapor'}
                                         </span>
                                         <span
-                                            class="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-semibold border {row.status === 'Sukses'
-                                                ? 'bg-emerald-50/70 text-emerald-700 border-emerald-200'
+                                            class="text-[11px] {row.status === 'Sukses'
+                                                ? 'text-emerald-700/80'
                                                 : row.status === 'Ditolak'
-                                                    ? 'bg-red-50 text-red-700 border-red-200'
-                                                    : 'bg-slate-50 text-slate-600 border-slate-200'}"
+                                                    ? 'text-red-600'
+                                                    : 'text-[#78716c]'}"
                                         >
                                             {row.status === 'Sukses'
                                                 ? 'Disetujui'
                                                 : row.status === 'Ditolak'
                                                     ? 'Ditolak'
-                                                    : 'Menunggu Verifikasi'}
+                                                    : 'Menunggu verifikasi'}
                                         </span>
                                     </div>
                                 </td>
-                                <td class="text-center pr-5 py-4 align-top">
+                                <td class="text-center px-4 py-3.5 align-top">
                                     <div class="flex items-center justify-center gap-1.5">
                                         <button
                                             type="button"
