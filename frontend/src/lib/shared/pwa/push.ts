@@ -24,13 +24,26 @@ export function isStandalonePWA() {
 export async function registerServiceWorker() {
     if (!browser || !('serviceWorker' in navigator)) return null;
     if (!swRegistrationPromise) {
-        swRegistrationPromise = navigator.serviceWorker
-            .register('/sw.js', { scope: '/' })
-            .catch((err) => {
-                console.warn('Service worker registration failed:', err);
+        swRegistrationPromise = (async () => {
+            try {
+                // Clean up any legacy duplicate /sw.js registration if present
+                const regs = await navigator.serviceWorker.getRegistrations();
+                for (const reg of regs) {
+                    const scriptURL = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
+                    if (scriptURL.endsWith('/sw.js')) {
+                        await reg.unregister();
+                    }
+                }
+                // Wait for SvelteKit's native /service-worker.js registration (or register if not yet)
+                const existing = await navigator.serviceWorker.getRegistration('/');
+                if (existing) return existing;
+                return await navigator.serviceWorker.ready;
+            } catch (err) {
+                console.warn('Service worker initialization failed:', err);
                 swRegistrationPromise = null;
                 return null;
-            });
+            }
+        })();
     }
     return swRegistrationPromise;
 }
