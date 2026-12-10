@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
@@ -31,8 +32,11 @@ type Notification struct {
 }
 
 type Service struct {
-	db  *sql.DB
-	cfg *config.Config
+	db              *sql.DB
+	cfg             *config.Config
+	vapidMu         sync.RWMutex
+	vapidPublicKey  string
+	vapidPrivateKey string
 }
 
 func NewService(db *sql.DB, cfg *config.Config) *Service {
@@ -118,6 +122,14 @@ func (s *Service) NotifyMentionedUsers(
 					_ = utils.SendWhatsAppMessage(s.cfg, phone, fmt.Sprintf("*%s*\n\n%s", title, message))
 				}
 			}
+
+			// 3. Web Push (PWA iOS / Android / Desktop)
+			_, _ = s.SendWebPushToUser(bgCtx, targetUID, PushPayload{
+				Title: title,
+				Body:  message,
+				URL:   link,
+				Tag:   notifType,
+			})
 		}()
 	}
 }
@@ -352,6 +364,14 @@ func (h *Handler) RemindReport(c echo.Context) error {
 				_ = utils.SendWhatsAppMessage(h.svc.cfg, phone, fmt.Sprintf("*%s*\n\n%s\n\nDiingatkan oleh: %s", title, customMsg, actorName))
 			}
 		}
+
+		// Web Push (PWA iOS / Android / Desktop)
+		_, _ = h.svc.SendWebPushToUser(bgCtx, targetUID, PushPayload{
+			Title: title,
+			Body:  customMsg,
+			URL:   link,
+			Tag:   "report_reminder",
+		})
 	}()
 
 	displayTarget := targetName

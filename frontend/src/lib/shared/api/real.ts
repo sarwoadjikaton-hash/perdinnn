@@ -945,6 +945,33 @@ async deleteFinanceAllocation(id: string): Promise<void> {
         });
     }
 
+    async getVapidPublicKey(): Promise<{ publicKey: string }> {
+        return this.request<{ publicKey: string }>('/notifications/push/vapid-public-key');
+    }
+
+    async subscribePush(subscription: {
+        endpoint: string;
+        keys: { p256dh: string; auth: string };
+    }): Promise<{ message: string }> {
+        return this.request<{ message: string }>('/notifications/push/subscribe', {
+            method: 'POST',
+            body: JSON.stringify(subscription)
+        });
+    }
+
+    async unsubscribePush(endpoint = ''): Promise<{ message: string }> {
+        return this.request<{ message: string }>('/notifications/push/unsubscribe', {
+            method: 'POST',
+            body: JSON.stringify({ endpoint })
+        });
+    }
+
+    async sendTestPush(): Promise<{ message: string; sent: number }> {
+        return this.request<{ message: string; sent: number }>('/notifications/push/test', {
+            method: 'POST'
+        });
+    }
+
     async updateMyProfile(data: {
         name: string;
         nip?: string;

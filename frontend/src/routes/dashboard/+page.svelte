@@ -483,10 +483,13 @@
 
 <div class="space-y-6 pb-20 relative">
     {#if isFetchingStats}
-        <div class="absolute inset-0 z-50 bg-[#f6f7f9]/85 flex items-start justify-center pt-32 rounded-xl">
-            <div class="flex flex-col items-center justify-center gap-1 bg-white p-5 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-slate-200">
-                <LottieLoader size="80px" />
-                <span class="text-sm font-medium text-slate-600 -mt-2">Menghitung statistik</span>
+        <div class="fixed inset-0 z-[90] grid h-[100dvh] w-screen place-items-center bg-[#f8f7f4]/80 backdrop-blur-xs px-6">
+            <div class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#e6e3dc] bg-[#fdfcfa] px-7 py-6 shadow-[0_12px_32px_rgba(28,25,23,0.08)]">
+                <LottieLoader size="76px" showLogo={true} />
+                <div class="text-center">
+                    <p class="text-[13px] font-semibold text-[#1c1917]">SIPERDIN</p>
+                    <p class="mt-0.5 text-[12px] text-[#78716c]">Menghitung statistik</p>
+                </div>
             </div>
         </div>
     {/if}

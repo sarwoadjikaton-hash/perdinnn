@@ -312,6 +312,10 @@ func main() {
 	protected.GET("/notifications", notifHandler.List)
 	protected.PUT("/notifications/read-all", notifHandler.MarkAllRead)
 	protected.PUT("/notifications/:id/read", notifHandler.MarkRead)
+	protected.GET("/notifications/push/vapid-public-key", notifHandler.GetVAPIDPublicKey)
+	protected.POST("/notifications/push/subscribe", notifHandler.SubscribePush)
+	protected.POST("/notifications/push/unsubscribe", notifHandler.UnsubscribePush)
+	protected.POST("/notifications/push/test", notifHandler.SendTestPush)
 	protected.POST(
 		"/notifications/remind-report",
 		notifHandler.RemindReport,

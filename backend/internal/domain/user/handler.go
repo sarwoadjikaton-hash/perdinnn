@@ -98,17 +98,13 @@ func (h *Handler) CreateUser(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "Invalid request payload")
 	}
 
-	if req.NomorHP == "" {
-		return echo.NewHTTPError(http.StatusBadRequest, "Nomor HP is required")
-	}
-
 	user := models.User{
 		Name:         req.Name,
 		Email:        req.Email,
 		Role:         req.Role,
 		Password:     req.Password,
 		NIP:          req.NIP,
-		NomorHP:      req.NomorHP,
+		NomorHP:      strings.TrimSpace(req.NomorHP),
 		Pangkat:      req.Pangkat,
 		Golongan:     req.Golongan,
 		Jabatan:      req.Jabatan,
@@ -149,10 +145,6 @@ func (h *Handler) UpdateUser(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "Invalid request payload")
 	}
 
-	if req.NomorHP == "" {
-		return echo.NewHTTPError(http.StatusBadRequest, "Nomor HP is required")
-	}
-
 	// Get existing user
 	existingUser, err := h.svc.GetUserByID(id)
 	if err != nil {
@@ -164,7 +156,7 @@ func (h *Handler) UpdateUser(c echo.Context) error {
 	existingUser.Email = req.Email
 	existingUser.Role = req.Role
 	existingUser.NIP = req.NIP
-	existingUser.NomorHP = req.NomorHP
+	existingUser.NomorHP = strings.TrimSpace(req.NomorHP)
 	existingUser.Pangkat = req.Pangkat
 	existingUser.Golongan = req.Golongan
 	existingUser.Jabatan = req.Jabatan

@@ -146,8 +146,8 @@
 
 
     function confirmSubmit() {
-        if (!formData.name || !formData.email || !formData.nomorHp || (!editingId && !formData.password)) {
-            toast.error('Nama, Nama Pengguna, Nomor WA, dan Kata Sandi (untuk pengguna baru) wajib diisi');
+        if (!formData.name || !formData.email || (!editingId && !formData.password)) {
+            toast.error('Nama, Nama Pengguna, dan Kata Sandi (untuk pengguna baru) wajib diisi');
             return;
         }
         isConfirmOpen = true;
@@ -427,7 +427,7 @@
                     <Input type="text" placeholder="198..." bind:value={formData.nip} />
                 </div>
                 <div class="space-y-2">
-                    <Label>Nomor HP (WhatsApp) <span class="text-red-500">*</span></Label>
+                    <Label>Nomor HP / WhatsApp (Opsional)</Label>
                     <Input type="text" placeholder="08..." bind:value={formData.nomorHp} />
                 </div>
             </div>

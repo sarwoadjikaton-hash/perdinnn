@@ -15,6 +15,7 @@
 	import MobileBottomNav from '$lib/shared/ui/layout/MobileBottomNav.svelte';
 	import SessionExpiredModal from '$lib/features/auth/ui/SessionExpiredModal.svelte';
 	import { sessionExpiredReason } from '$lib/features/auth/store';
+	import { registerServiceWorker, setupPWAInstallListener } from '$lib/shared/pwa/push';
 
 	$: activeRoute = $page.url?.pathname || '';
 	$: isBlankPage = activeRoute.startsWith('/login') || activeRoute.startsWith('/print') || Boolean($page.error);
@@ -49,9 +50,11 @@
 	}
 	$: handleStoreLoading($loadingStore);
 
-	// Handle initial hydration loading
+	// Register PWA Service Worker & Android install prompt listener
 	onMount(() => {
-		// Initialization logic if any
+		registerServiceWorker();
+		const cleanupInstall = setupPWAInstallListener();
+		return () => cleanupInstall();
 	});
 
 	$: showLoader = storeLoading;

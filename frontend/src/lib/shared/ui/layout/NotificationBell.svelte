@@ -3,6 +3,13 @@
     import { goto } from '$app/navigation';
     import { api } from '$lib/shared/api';
     import { userStore } from '$lib/features/auth/store';
+    import { toast } from '$lib/shared/stores/toast';
+    import {
+        deferredInstallPrompt,
+        getPushStatus,
+        enablePushNotifications,
+        disablePushNotifications
+    } from '$lib/shared/pwa/push';
 
     let open = false;
     let notifications = [];
@@ -10,6 +17,76 @@
     let loading = false;
     let pollTimer;
     let dismissedPopupIds = new Set();
+
+    let pushState = {
+        supported: false,
+        iosNeedsInstall: false,
+        isStandalone: false,
+        permission: 'default',
+        subscribed: false
+    };
+    let pushBusy = false;
+
+    async function refreshPushState() {
+        try {
+            pushState = await getPushStatus();
+        } catch {
+            // ignore
+        }
+    }
+
+    async function handleEnablePush() {
+        pushBusy = true;
+        try {
+            await enablePushNotifications();
+            await refreshPushState();
+            toast.success('Notifikasi push berhasil diaktifkan di perangkat ini');
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : 'Gagal mengaktifkan notifikasi push');
+        } finally {
+            pushBusy = false;
+        }
+    }
+
+    async function handleDisablePush() {
+        pushBusy = true;
+        try {
+            await disablePushNotifications();
+            await refreshPushState();
+            toast.info('Notifikasi push dinonaktifkan untuk perangkat ini');
+        } catch {
+            toast.error('Gagal menonaktifkan notifikasi push');
+        } finally {
+            pushBusy = false;
+        }
+    }
+
+    async function handleTestPush() {
+        pushBusy = true;
+        try {
+            const res = await api.sendTestPush();
+            if (res?.sent > 0) {
+                toast.success('Notifikasi uji coba dikirim ke perangkat Anda');
+            } else {
+                toast.warning('Belum ada perangkat terdaftar. Aktifkan ulang push notif');
+            }
+        } catch {
+            toast.error('Gagal mengirim notifikasi uji coba');
+        } finally {
+            pushBusy = false;
+        }
+    }
+
+    async function handleInstallPWA() {
+        const promptEvent = $deferredInstallPrompt;
+        if (!promptEvent) return;
+        promptEvent.prompt();
+        try {
+            await promptEvent.userChoice;
+        } finally {
+            deferredInstallPrompt.set(null);
+        }
+    }
 
     $: activeReminderPopup = notifications.find(
         (n) => !n.isRead && n.type === 'report_reminder' && !dismissedPopupIds.has(n.id)
@@ -74,6 +151,7 @@
 
     onMount(() => {
         fetchNotifications();
+        refreshPushState();
         pollTimer = setInterval(fetchNotifications, 30000);
     });
 
@@ -89,7 +167,10 @@
         type="button"
         on:click|stopPropagation={() => {
             open = !open;
-            if (open) fetchNotifications();
+            if (open) {
+                fetchNotifications();
+                refreshPushState();
+            }
         }}
         class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#e6e3dc] bg-white text-[#57534e] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#f2f0eb]/60 hover:text-[#14378c] hover:border-[#d6d3cb] transition-colors cursor-pointer"
         title="Notifikasi & Peringatan"
@@ -107,8 +188,8 @@
 
     {#if open}
         <div class="absolute right-0 top-full mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] sm:w-96 rounded-xl border border-[#e6e3dc] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.08)] overflow-hidden">
-            <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50">
-                <div class="text-xs font-bold  text-slate-700">
+            <div class="flex items-center justify-between border-b border-[#e6e3dc] px-4 py-3 bg-[#f8f7f4]">
+                <div class="text-xs font-semibold text-[#1c1917]">
                     Notifikasi ({unreadCount} baru)
                 </div>
                 {#if unreadCount > 0}
@@ -116,10 +197,76 @@
                         type="button"
                         disabled={loading}
                         on:click={handleMarkAllRead}
-                        class="text-xs font-semibold text-blue-600 hover:text-blue-800 disabled:opacity-50 cursor-pointer"
+                        class="text-xs font-medium text-[#14378c] hover:underline disabled:opacity-50 cursor-pointer"
                     >
                         Tandai semua dibaca
                     </button>
+                {/if}
+            </div>
+
+            <!-- Web Push & Install PWA Strip -->
+            <div class="border-b border-[#f2f0eb] bg-white px-4 py-2.5 space-y-2">
+                {#if pushState.iosNeedsInstall}
+                    <p class="text-[11px] text-[#57534e] leading-snug">
+                        Untuk notifikasi push di iPhone, pasang dulu lewat <span class="font-medium text-[#1c1917]">Bagikan → Tambah ke Layar Utama</span>.
+                    </p>
+                {:else if pushState.supported}
+                    <div class="flex items-center justify-between gap-2">
+                        {#if pushState.subscribed}
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                                Push notif aktif
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    disabled={pushBusy}
+                                    on:click={handleTestPush}
+                                    class="text-[11px] font-medium text-[#14378c] hover:underline disabled:opacity-50 cursor-pointer"
+                                >
+                                    Uji
+                                </button>
+                                <span class="text-[#e6e3dc]">·</span>
+                                <button
+                                    type="button"
+                                    disabled={pushBusy}
+                                    on:click={handleDisablePush}
+                                    class="text-[11px] font-medium text-[#78716c] hover:text-red-600 disabled:opacity-50 cursor-pointer"
+                                >
+                                    Matikan
+                                </button>
+                            </div>
+                        {:else if pushState.permission === 'denied'}
+                            <span class="text-[11px] text-[#78716c]">
+                                Izin notifikasi diblokir di pengaturan browser
+                            </span>
+                        {:else}
+                            <span class="text-[11px] text-[#57534e]">
+                                Terima notifikasi langsung di HP
+                            </span>
+                            <button
+                                type="button"
+                                disabled={pushBusy}
+                                on:click={handleEnablePush}
+                                class="rounded-md bg-[#14378c] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#0f2b70] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+                            >
+                                {pushBusy ? 'Memproses...' : 'Aktifkan'}
+                            </button>
+                        {/if}
+                    </div>
+                {/if}
+
+                {#if $deferredInstallPrompt}
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#f2f0eb]">
+                        <span class="text-[11px] text-[#57534e]">Pasang aplikasi SIPERDIN</span>
+                        <button
+                            type="button"
+                            on:click={handleInstallPWA}
+                            class="rounded-md border border-[#e6e3dc] bg-[#f8f7f4] px-2.5 py-1 text-[11px] font-medium text-[#1c1917] hover:bg-[#f2f0eb] transition-colors cursor-pointer shrink-0"
+                        >
+                            Pasang PWA
+                        </button>
+                    </div>
                 {/if}
             </div>
 
