@@ -382,11 +382,11 @@
     >
         <!-- LEVEL 1: Root Stack Screen (slides gently left with parallax when Level 2 pushes in) -->
         <div
-            class="ios-stack-root absolute inset-0 flex flex-col pb-[calc(6rem+env(safe-area-inset-bottom))]"
+            class="ios-stack-root absolute inset-0 flex flex-col"
             class:is-pushed={Boolean(pushedGroup)}
         >
             <!-- Scrollable Content -->
-            <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6">
+            <div class="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
                 <!-- iOS Back Row right below Navbar -->
                 <div class="mb-3">
                     <button
@@ -505,11 +505,11 @@
         <!-- LEVEL 2: Pushed Deeper Stack Screen (slides in from 100% right → 0, pops back 0 → 100% right) -->
         {#if displayedGroup}
             <div
-                class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F4F5F7] pb-[calc(6rem+env(safe-area-inset-bottom))]"
+                class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F4F5F7]"
                 class:is-open={Boolean(pushedGroup)}
             >
                 <!-- Deeper Stack Screen Content -->
-                <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6">
+                <div class="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
                     <!-- iOS Back Row right below Navbar -->
                     <div class="mb-3">
                         <button

@@ -69,7 +69,7 @@
 			: '');
 	$: contentContainerClass =
 		$userStore.loggedIn && !isBlankPage
-			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-6'
+			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))] md:pb-4'
 			: '';
 </script>
 

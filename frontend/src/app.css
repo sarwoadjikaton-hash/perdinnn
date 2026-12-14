@@ -134,8 +134,7 @@
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
-    overscroll-behavior-x: none;
-    overscroll-behavior-y: contain;
+    overscroll-behavior: none;
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -144,10 +143,7 @@
     color: #111827;
     width: 100%;
     max-width: 100%;
-    min-height: 100dvh;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
-    overscroll-behavior-y: contain;
+    overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
   }
   .font-mono,
