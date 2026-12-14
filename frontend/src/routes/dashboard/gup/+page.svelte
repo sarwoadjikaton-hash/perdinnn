@@ -18,6 +18,7 @@
     } from 'lucide-svelte';
     import { api } from '$lib/shared/api';
     import { userStore } from '$lib/features/auth/store';
+    import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
     import { toast } from '$lib/shared/stores/toast';
 
     type AccountCodeOption = {
@@ -617,7 +618,7 @@
         >
             <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
                 <div>
-                    <p class="text-xs font-semibold text-[#14378c]">Master Pengadaan GUP</p>
+                    <p class="text-xs font-semibold text-[#1B2856]">Master Pengadaan GUP</p>
                     <h2 id="procurementModalTitle" class="text-lg font-bold text-slate-900">
                         Kelola Jenis Pengadaan &amp; Kode Akun
                     </h2>
@@ -661,7 +662,7 @@
                             maxlength={150}
                             disabled={savingProcurement}
                             placeholder="Contoh: Belanja ATK Protokol / Sewa Zoom / Pemeliharaan AC"
-                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none"
+                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
                         />
                     </div>
 
@@ -675,7 +676,7 @@
                                     bind:value={ptForm.accountCode}
                                     disabled={savingProcurement}
                                     placeholder="Contoh: S.521119"
-                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none"
                                 />
                             </div>
                             <div>
@@ -686,7 +687,7 @@
                                     bind:value={ptForm.mak}
                                     disabled={savingProcurement}
                                     placeholder="Contoh: 2158.01.WA.2158.EBA.994.002.S.521119"
-                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -701,7 +702,7 @@
                                             disabled={savingProcurement}
                                             on:click={() => prefillAccountCode(ac)}
                                             class="rounded-md border px-2 py-1 text-[11px] font-mono transition-colors cursor-pointer {ptForm.accountCode === ac.code
-                                                ? 'border-[#14378c] bg-blue-50 text-[#14378c] font-semibold'
+                                                ? 'border-[#1B2856] bg-blue-50 text-[#1B2856] font-semibold'
                                                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}"
                                             title={ac.mak}
                                         >
@@ -717,7 +718,7 @@
                         <button
                             type="submit"
                             disabled={savingProcurement}
-                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14378c] px-4 text-xs font-semibold text-white hover:bg-[#0f2b70] disabled:opacity-50 cursor-pointer"
+                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1B2856] px-4 text-xs font-semibold text-white hover:bg-[#131D42] disabled:opacity-50 cursor-pointer"
                         >
                             <Plus size={14} />
                             {savingProcurement ? 'Menyimpan...' : editingProcurementId ? 'Simpan Perubahan' : 'Simpan Jenis Pengadaan'}
@@ -860,7 +861,7 @@
 </svelte:head>
 
 <main class="space-y-6 pb-20">
-    <section class="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
                 <p class="text-xs font-medium text-slate-500">Belanja Operasional • Ganti Uang Persediaan</p>
@@ -874,7 +875,7 @@
                 {#if canManageProcurement}
                     <button
                         type="button"
-                        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 text-sm font-medium text-[#14378c] hover:bg-blue-100 transition-colors cursor-pointer"
+                        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 text-sm font-medium text-[#1B2856] hover:bg-blue-100 transition-colors cursor-pointer"
                         on:click={() => openProcurementManager(false)}
                     >
                         <Settings2 size={16} />
@@ -893,7 +894,7 @@
 
                 <button
                     type="button"
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#14378c] px-4 text-sm font-medium text-white hover:bg-[#0f2b70] transition-colors cursor-pointer"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1B2856] px-4 text-sm font-medium text-white hover:bg-[#131D42] transition-colors cursor-pointer"
                     on:click={openAddForm}
                 >
                     <Plus size={16} />
@@ -918,7 +919,7 @@
         <div class="grid grid-cols-1 gap-3 border-b border-slate-200 bg-slate-50/70 px-6 py-4 md:grid-cols-2 xl:grid-cols-4 print:hidden">
             <div>
                 <label for="filterJenis" class="mb-1.5 block text-[11px] font-semibold  text-slate-500">Jenis Pengadaan</label>
-                <select id="filterJenis" bind:value={procurementFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                <select id="filterJenis" bind:value={procurementFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100">
                     <option value="">Semua Jenis Pengadaan</option>
                     {#each procurementTypes as item}
                         <option value={item.id}>{item.name}</option>
@@ -928,7 +929,7 @@
 
             <div>
                 <label for="filterBulan" class="mb-1.5 block text-[11px] font-semibold  text-slate-500">Bulan Transaksi</label>
-                <select id="filterBulan" bind:value={monthFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                <select id="filterBulan" bind:value={monthFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100">
                     <option value="">Semua Bulan</option>
                     {#each months as month}
                         <option value={month[0]}>{month[1]}</option>
@@ -940,7 +941,7 @@
                 <label for="searchGup" class="mb-1.5 block text-[11px] font-semibold  text-slate-500">Pencarian</label>
                 <div class="relative">
                     <Search size={16} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input id="searchGup" bind:value={searchQuery} type="search" placeholder="Cari pembayaran, penerima, PUM, akun..." class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+                    <input id="searchGup" bind:value={searchQuery} type="search" placeholder="Cari pembayaran, penerima, PUM, akun..." class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 outline-none transition focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100" />
                 </div>
             </div>
 
@@ -966,93 +967,83 @@
     <div class="overflow-x-auto w-full relative min-h-[380px]">
         <table class="w-full min-w-[980px] text-sm text-left relative border-collapse">
             <thead
-                class="bg-[#f8f7f4] sticky top-0 z-20 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]"
+                class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]"
             >
                 <tr>
                     <th
-                        class="w-[60px] min-w-[60px] bg-[#f8f7f4] py-3 px-4 font-medium"
+                        class="w-[60px] min-w-[60px] bg-[#F7F3EB] py-3 px-4 font-medium"
                     >
                         No
                     </th>
 
                     <th
-                        class="min-w-[230px] bg-[#f8f7f4] py-3 px-4 font-medium"
+                        class="min-w-[230px] bg-[#F7F3EB] py-3 px-4 font-medium"
                     >
                         Pembayaran
                     </th>
 
                     <th
-                        class="min-w-[130px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
+                        class="min-w-[130px] bg-[#F7F3EB] py-3 px-4 text-right font-medium"
                     >
                         Nilai
                     </th>
 
                     <th
-                        class="min-w-[135px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
+                        class="min-w-[135px] bg-[#F7F3EB] py-3 px-4 text-right font-medium"
                     >
                         Dibayarkan
                     </th>
 
                     <th
-                        class="min-w-[110px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
+                        class="min-w-[110px] bg-[#F7F3EB] py-3 px-4 text-right font-medium"
                     >
                         Pajak
                     </th>
 
                     <th
-                        class="min-w-[110px] bg-[#f8f7f4] py-3 px-4 text-right font-medium"
+                        class="min-w-[110px] bg-[#F7F3EB] py-3 px-4 text-right font-medium"
                     >
                         Selisih
                     </th>
 
                     <th
-                        class="min-w-[130px] bg-[#f8f7f4] py-3 px-4 font-medium"
+                        class="min-w-[130px] bg-[#F7F3EB] py-3 px-4 font-medium"
                     >
                         Tanggal
                     </th>
 
                     <th
-                        class="w-[170px] min-w-[170px] bg-[#f8f7f4] py-3 px-4 text-center font-medium print:hidden"
+                        class="w-[170px] min-w-[170px] bg-[#F7F3EB] py-3 px-4 text-center font-medium print:hidden"
                     >
                         Aksi
                     </th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-[#f2f0eb]">
+            <tbody class="divide-y divide-[#EFE9DE]">
                 {#if loading}
                     <tr>
                         <td colspan="8" class="p-0">
-                            <div
-                                class="flex min-h-[320px] flex-col items-center justify-center text-[#78716c]"
-                            >
-                                <div
-                                    class="mb-3 h-7 w-7 animate-spin rounded-full border-2 border-[#e6e3dc] border-t-[#14378c]"
-                                ></div>
-
-                                <p class="text-xs font-medium">
-                                    Memuat data GUP
-                                </p>
-                            </div>
+                            <SkeletonTable rows={6} />
                         </td>
                     </tr>
                 {:else if filteredRows.length === 0}
                     <tr>
                         <td colspan="8" class="p-0">
                             <div
-                                class="flex min-h-[320px] flex-col items-center justify-center px-6 text-center text-[#78716c]"
+                                class="flex min-h-[320px] flex-col items-center justify-center px-6 text-center text-[#6E7894]"
                             >
                                 <FileText
                                     size={40}
                                     strokeWidth={1.5}
-                                    class="mb-3 text-[#d6d3cb]"
+                                    class="mb-3 text-[#D5CBB8]"
                                 />
 
-                                <p class="text-sm font-medium text-[#1c1917]">
+                                <p class="text-sm font-medium text-[#1B2856]">
                                     Belum ada pengajuan GUP
                                 </p>
 
-                                <p class="mt-1 text-xs text-[#78716c]">
+                                <p class="mt-1 text-xs text-[#6E7894]">
                                     Tambahkan data baru atau ubah filter pencarian
                                 </p>
                             </div>
@@ -1061,48 +1052,48 @@
                 {:else}
                     {#each filteredRows as row, index (row.id)}
                         <tr
-                            class="bg-white transition-colors hover:bg-[#f8f7f4]/70"
+                            class="bg-white transition-colors hover:bg-[#F7F3EB]/70"
                         >
                             <td
-                                class="py-3.5 px-4 align-top font-mono text-xs font-medium text-[#57534e] tabular-nums"
+                                class="py-3.5 px-4 align-top font-mono text-xs font-medium text-[#4A5575] tabular-nums"
                             >
                                 {filteredRows.length - index}
                             </td>
 
                             <td class="py-3.5 px-4 align-top max-w-[280px]">
                                 <div
-                                    class="text-[13px] font-medium text-[#1c1917] leading-snug line-clamp-2"
+                                    class="text-[13px] font-medium text-[#1B2856] leading-snug line-clamp-2"
                                 >
                                     {row.paymentDescription}
                                 </div>
 
                                 <div
-                                    class="mt-1 text-[11px] font-medium text-[#14378c]"
+                                    class="mt-1 text-[11px] font-medium text-[#1B2856]"
                                 >
                                     {row.procurementTypeName || 'Tanpa jenis'}
                                 </div>
 
                                 <div
-                                    class="mt-0.5 font-mono text-[11px] text-[#78716c] tabular-nums"
+                                    class="mt-0.5 font-mono text-[11px] text-[#6E7894] tabular-nums"
                                 >
                                     {row.accountCode || '-'}
                                 </div>
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1c1917] tabular-nums"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1B2856] tabular-nums"
                             >
                                 {formatRupiah(row.valueAmount)}
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1c1917] tabular-nums"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs font-medium text-[#1B2856] tabular-nums"
                             >
                                 {formatRupiah(row.paidAmount)}
                             </td>
 
                             <td
-                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs text-[#57534e] tabular-nums"
+                                class="whitespace-nowrap py-3.5 px-4 text-right align-top font-mono text-xs text-[#4A5575] tabular-nums"
                             >
                                 {formatRupiah(row.taxAmount)}
                             </td>
@@ -1124,13 +1115,13 @@
                             </td>
 
                             <td
-                                class="py-3.5 px-4 align-top text-xs text-[#57534e] font-mono tabular-nums"
+                                class="py-3.5 px-4 align-top text-xs text-[#4A5575] font-mono tabular-nums"
                             >
                                 <div class="whitespace-nowrap">
                                     {formatDate(row.receiptDate)}
                                 </div>
 
-                                <div class="mt-1 font-sans text-[11px] text-[#78716c]">
+                                <div class="mt-1 font-sans text-[11px] text-[#6E7894]">
                                     {row.fundingSourceLabel || '-'}
                                 </div>
                             </td>
@@ -1285,7 +1276,7 @@
                                 <button
                                     type="button"
                                     on:click={() => openProcurementManager(true)}
-                                    class="text-xs font-semibold text-[#14378c] hover:underline cursor-pointer"
+                                    class="text-xs font-semibold text-[#1B2856] hover:underline cursor-pointer"
                                 >
                                     + Tambah Jenis Baru
                                 </button>
@@ -1603,7 +1594,7 @@
 
                 <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
                     <div class="rounded-xl bg-slate-900 p-4 text-white"><p class="text-xs text-slate-300">Nilai</p><p class="mt-2 font-bold">{formatRupiah(selectedRow.valueAmount)}</p></div>
-                    <div class="rounded-xl bg-blue-600 p-4 text-white"><p class="text-xs text-blue-100">Dibayarkan</p><p class="mt-2 font-bold">{formatRupiah(selectedRow.paidAmount)}</p></div>
+                    <div class="rounded-xl bg-[#1B2856] p-4 text-white"><p class="text-xs text-blue-100">Dibayarkan</p><p class="mt-2 font-bold">{formatRupiah(selectedRow.paidAmount)}</p></div>
                     <div class="rounded-xl bg-amber-500 p-4 text-slate-950"><p class="text-xs text-amber-900">Pajak</p><p class="mt-2 font-bold">{formatRupiah(selectedRow.taxAmount)}</p></div>
                     <div class="rounded-xl bg-emerald-600 p-4 text-white"><p class="text-xs text-emerald-100">Selisih</p><p class="mt-2 font-bold">{formatRupiah(selectedRow.differenceAmount)}</p></div>
                 </div>
@@ -1629,7 +1620,7 @@
 
                 <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
                     <button type="button" on:click={() => (detailOpen = false)} class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Tutup</button>
-                    <button type="button" on:click={() => openEditForm(selectedRow)} class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"><Pencil size={16} /> Ubah Data</button>
+                    <button type="button" on:click={() => openEditForm(selectedRow)} class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B2856] px-5 py-3 text-sm font-semibold text-white hover:bg-[#131D42]"><Pencil size={16} /> Ubah Data</button>
                 </div>
             </div>
         </div>
@@ -1668,7 +1659,7 @@
         >
             <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
                 <div>
-                    <p class="text-xs font-semibold text-[#14378c]">Master Pengadaan GUP</p>
+                    <p class="text-xs font-semibold text-[#1B2856]">Master Pengadaan GUP</p>
                     <h2 id="procurementModalTitle" class="text-lg font-bold text-slate-900">
                         Kelola Jenis Pengadaan &amp; Kode Akun
                     </h2>
@@ -1712,7 +1703,7 @@
                             maxlength={150}
                             disabled={savingProcurement}
                             placeholder="Contoh: Belanja ATK Protokol / Sewa Zoom / Pemeliharaan AC"
-                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none"
+                            class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
                         />
                     </div>
 
@@ -1726,7 +1717,7 @@
                                     bind:value={ptForm.accountCode}
                                     disabled={savingProcurement}
                                     placeholder="Contoh: S.521119"
-                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none"
                                 />
                             </div>
                             <div>
@@ -1737,7 +1728,7 @@
                                     bind:value={ptForm.mak}
                                     disabled={savingProcurement}
                                     placeholder="Contoh: 2158.01.WA.2158.EBA.994.002.S.521119"
-                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -1752,7 +1743,7 @@
                                             disabled={savingProcurement}
                                             on:click={() => prefillAccountCode(ac)}
                                             class="rounded-md border px-2 py-1 text-[11px] font-mono transition-colors cursor-pointer {ptForm.accountCode === ac.code
-                                                ? 'border-[#14378c] bg-blue-50 text-[#14378c] font-semibold'
+                                                ? 'border-[#1B2856] bg-blue-50 text-[#1B2856] font-semibold'
                                                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}"
                                             title={ac.mak}
                                         >
@@ -1768,7 +1759,7 @@
                         <button
                             type="submit"
                             disabled={savingProcurement}
-                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14378c] px-4 text-xs font-semibold text-white hover:bg-[#0f2b70] disabled:opacity-50 cursor-pointer"
+                            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1B2856] px-4 text-xs font-semibold text-white hover:bg-[#131D42] disabled:opacity-50 cursor-pointer"
                         >
                             <Plus size={14} />
                             {savingProcurement ? 'Menyimpan...' : editingProcurementId ? 'Simpan Perubahan' : 'Simpan Jenis Pengadaan'}

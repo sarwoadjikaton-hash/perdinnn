@@ -18,6 +18,7 @@
     } from '$lib/shared/api/types';
     import { userStore } from '$lib/features/auth/store';
     import { toast } from '$lib/shared/stores/toast';
+    import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
 
     const monthOptions = [
         { value: 0, label: 'Semua Bulan' },
@@ -321,7 +322,7 @@
 
 <div class="space-y-6 pb-20 w-full">
     <!-- Institutional Light Header -->
-    <section class="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-medium text-slate-500">
@@ -368,7 +369,7 @@
                     type="button"
                     on:click={handleExportExcel}
                     disabled={exporting || loading}
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#14378c] hover:bg-[#0f2b70] px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-60"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-60"
                 >
                     <Download size={16} />
                     {exporting ? 'Menyiapkan .xlsx...' : 'Unduh Excel (.xlsx)'}
@@ -387,7 +388,7 @@
                     type="text"
                     bind:value={satkerName}
                     placeholder="Sekretariat Jenderal Kementerian Ketenagakerjaan RI"
-                    class="w-full rounded-lg bg-slate-50/70 border border-slate-200 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#14378c]"
+                    class="w-full rounded-lg bg-slate-50/70 border border-slate-200 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#1B2856]"
                 />
             </div>
             <div>
@@ -399,7 +400,7 @@
                     type="text"
                     bind:value={kodeSatker}
                     placeholder="451001"
-                    class="w-full rounded-lg bg-slate-50/70 border border-slate-200 px-3.5 py-2 text-sm font-mono text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#14378c]"
+                    class="w-full rounded-lg bg-slate-50/70 border border-slate-200 px-3.5 py-2 text-sm font-mono text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#1B2856]"
                 />
             </div>
         </div>
@@ -407,15 +408,15 @@
 
     <!-- Summary KPI Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Data Perjadin</p>
             <p class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{report.summary.totalRows}</p>
             <p class="mt-1 text-xs text-slate-500">
-                <span class="font-semibold text-[#14378c]">{report.summary.completedMetaCount}</span> baris dilengkapi detail keuangan
+                <span class="font-semibold text-[#1B2856]">{report.summary.completedMetaCount}</span> baris dilengkapi detail keuangan
             </p>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Transportasi</p>
             <p class="mt-2 font-mono text-xl font-semibold text-slate-900 tabular-nums">
                 {formatIDR(report.summary.totalTaxi + report.summary.totalTicket)}
@@ -423,7 +424,7 @@
             <p class="mt-1 text-xs text-slate-500">Taksi PP + Tiket Berangkat &amp; Pulang</p>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Penginapan &amp; Uang Harian</p>
             <p class="mt-2 font-mono text-xl font-semibold text-slate-900 tabular-nums">
                 {formatIDR(report.summary.totalHotel + report.summary.totalHotel30 + report.summary.totalDailyAllowance)}
@@ -431,7 +432,7 @@
             <p class="mt-1 text-xs text-slate-500">Hotel + Tarif 30% + Uang Harian</p>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Dipertanggungjawabkan</p>
             <p class="mt-2 font-mono text-xl font-semibold text-emerald-700 tabular-nums">
                 {formatIDR(report.summary.totalAccounted)}
@@ -454,14 +455,14 @@
                         bind:value={searchQuery}
                         on:input={handleSearchInput}
                         placeholder="Cari nama, NIP, No. ST, SPM, DRPP, tujuan..."
-                        class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 placeholder-slate-400 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                        class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 placeholder-slate-400 outline-none transition-colors focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100"
                     />
                 </div>
 
                 <select
                     bind:value={selectedMonth}
                     on:change={handleFilterChange}
-                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100"
                 >
                     {#each monthOptions as opt}
                         <option value={opt.value}>{opt.label}</option>
@@ -471,7 +472,7 @@
                 <select
                     bind:value={selectedYear}
                     on:change={handleYearChange}
-                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100"
                 >
                     <option value={0}>Semua Tahun</option>
                     {#each report.availableYears as y}
@@ -483,7 +484,7 @@
                     <select
                         bind:value={selectedFinanceSourceId}
                         on:change={handleFilterChange}
-                        class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                        class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100"
                     >
                         <option value="">Semua Sumber Dana</option>
                         {#each financeSources as src}
@@ -495,7 +496,7 @@
                 <select
                     bind:value={selectedStatus}
                     on:change={handleFilterChange}
-                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100"
                 >
                     {#each statusOptions as opt}
                         <option value={opt.value}>{opt.label}</option>
@@ -544,7 +545,7 @@
         <!-- Table Content -->
         <div class="overflow-x-auto">
             {#if loading}
-                <div class="p-12 text-center text-sm text-slate-500">Memuat data laporan keuangan...</div>
+                <SkeletonTable rows={6} />
             {:else if loadError}
                 <div class="p-12 text-center text-sm text-red-600">{loadError}</div>
             {:else if report.rows.length === 0}
@@ -743,7 +744,7 @@
                                 type="text"
                                 bind:value={metaForm.originCity}
                                 placeholder="Jakarta"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -752,7 +753,7 @@
                                 type="text"
                                 bind:value={metaForm.transportCarrier}
                                 placeholder="Contoh: Garuda - Batik Air"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -761,7 +762,7 @@
                                 type="text"
                                 bind:value={metaForm.hotelName}
                                 placeholder="Contoh: Mercure / Oakwood"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -770,7 +771,7 @@
                                 type="text"
                                 bind:value={metaForm.ticketGoNumber}
                                 placeholder="Contoh: 9902155771440"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div class="sm:col-span-2">
@@ -779,7 +780,7 @@
                                 type="text"
                                 bind:value={metaForm.ticketBackNumber}
                                 placeholder="Contoh: 3003827397"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                     </div>
@@ -795,7 +796,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.taxiAmount}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -804,7 +805,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.ticketGoPrice}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -813,7 +814,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.ticketBackPrice}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -822,7 +823,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.hotelRate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -831,7 +832,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.hotelNights}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                             <p class="text-[11px] text-slate-500 mt-1">Subtotal: <span class="font-mono font-semibold text-slate-700">{formatIDR(previewHotelTotal)}</span></p>
                         </div>
@@ -841,7 +842,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.dailyAllowanceRate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                             <p class="text-[11px] text-slate-500 mt-1">{editingRow.durationDays} hari = <span class="font-mono font-semibold text-slate-700">{formatIDR(previewDailyTotal)}</span></p>
                         </div>
@@ -851,7 +852,7 @@
                                 type="text"
                                 bind:value={metaForm.otherCostDesc}
                                 placeholder="Contoh: Bagasi / Tol / BBM"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -860,7 +861,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.otherCostAmount}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                     </div>
@@ -879,7 +880,7 @@
                                         type="number"
                                         min="0"
                                         bind:value={metaForm.hotel30Nights}
-                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-blue-500"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                                     />
                                 </div>
                                 <div>
@@ -888,7 +889,7 @@
                                         type="number"
                                         min="0"
                                         bind:value={metaForm.hotel30BaseRate}
-                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-blue-500"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                                     />
                                 </div>
                             </div>
@@ -928,7 +929,7 @@
                                         type="number"
                                         min="0"
                                         bind:value={metaForm.representationRate}
-                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-blue-500"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                                     />
                                 </div>
                                 <div>
@@ -937,7 +938,7 @@
                                         type="number"
                                         min="0"
                                         bind:value={metaForm.representationDays}
-                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-blue-500"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                                     />
                                 </div>
                             </div>
@@ -963,7 +964,7 @@
                                 type="text"
                                 bind:value={metaForm.spmNumber}
                                 placeholder="Contoh: 011/878"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -971,7 +972,7 @@
                             <input
                                 type="date"
                                 bind:value={metaForm.spmDate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -980,7 +981,7 @@
                                 type="text"
                                 bind:value={metaForm.drppNumber}
                                 placeholder="Contoh: DRPP-001"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -989,7 +990,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.receivedAmount}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -997,7 +998,7 @@
                             <input
                                 type="date"
                                 bind:value={metaForm.refundDate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                         <div>
@@ -1006,7 +1007,7 @@
                                 type="number"
                                 min="0"
                                 bind:value={metaForm.refundAmount}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-[#FF7A1A]"
                             />
                         </div>
                     </div>
@@ -1029,7 +1030,7 @@
                     <button
                         type="submit"
                         disabled={savingMeta}
-                        class="rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-60"
+                        class="rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-5 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-60"
                     >
                         {savingMeta ? 'Menyimpan...' : 'Simpan Rincian'}
                     </button>

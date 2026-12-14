@@ -107,7 +107,7 @@
                             bind:value={name}
                             required
                             placeholder="Nama lengkap sesuai data kepegawaian"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
 
@@ -129,7 +129,7 @@
                             type="text"
                             bind:value={nip}
                             placeholder="Nomor Induk Pegawai"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
 
@@ -140,7 +140,7 @@
                             type="text"
                             bind:value={jabatan}
                             placeholder="Contoh: Analis Kebijakan / Pelaksana Biro Umum"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
 
@@ -151,7 +151,7 @@
                             type="text"
                             bind:value={pangkat}
                             placeholder="Contoh: Penata Muda"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
 
@@ -162,7 +162,7 @@
                             type="text"
                             bind:value={golongan}
                             placeholder="Contoh: III/a"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
 
@@ -173,7 +173,7 @@
                             type="text"
                             bind:value={nomorHp}
                             placeholder="Contoh: 0812xxxxxxxx"
-                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition"
+                            class="w-full h-10 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition"
                         />
                     </div>
                 </div>
@@ -190,7 +190,7 @@
                     <button
                         type="submit"
                         disabled={isSaving}
-                        class="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
+                        class="rounded-xl bg-[#1B2856] hover:bg-[#131D42] px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer"
                     >
                         {isSaving ? 'Menyimpan...' : 'Simpan Profil'}
                     </button>

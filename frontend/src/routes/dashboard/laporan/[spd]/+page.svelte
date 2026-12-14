@@ -2315,7 +2315,7 @@
 				class={cn(
 					'flex-1 sm:flex-none px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap',
 					currentTab === 'rincian'
-						? 'bg-white text-indigo-600 shadow-xs ring-1 ring-slate-200/80'
+						? 'bg-white text-[#1B2856] shadow-xs ring-1 ring-slate-200/80'
 						: 'text-slate-600 hover:text-slate-900'
 				)}
 			>
@@ -2355,9 +2355,9 @@
                     href={`/api/v1/records/${record.id}/surat-tugas-docx`}
                     target="_blank"
                     title="Unduh DOCX Surat Tugas (Tata Naskah Kemnaker 2026)"
-                    class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-indigo-50/70 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 font-semibold text-xs transition-colors whitespace-nowrap"
+                    class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-indigo-50/70 border border-indigo-200 text-[#1B2856] hover:bg-indigo-100 font-semibold text-xs transition-colors whitespace-nowrap"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#1B2856] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>ST (.docx)</span>
@@ -2431,20 +2431,22 @@
 		<!-- Prevent error flash on first load by showing skeleton if records are empty and likely fetching -->
 		{#if $isFetchingRecords || initialLoad}
 			<div
-				class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-8 animate-pulse"
+				class="bg-white rounded-xl shadow-xs border border-[#E4DCCE] p-6 md:p-8 space-y-8"
+				role="status"
+				aria-label="Memuat data laporan"
 			>
-				<div class="flex flex-col gap-4">
-					<div class="h-8 bg-slate-200 rounded w-1/3"></div>
-					<div class="h-4 bg-slate-100 rounded w-1/4"></div>
+				<div class="flex flex-col gap-3">
+					<div class="h-7 skeleton-shimmer rounded-md w-1/3"></div>
+					<div class="h-4 skeleton-shimmer rounded w-1/4"></div>
 				</div>
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 					<div class="space-y-4">
-						<div class="h-10 bg-slate-100 rounded"></div>
-						<div class="h-32 bg-slate-50 rounded border border-slate-100"></div>
+						<div class="h-10 skeleton-shimmer rounded-lg"></div>
+						<div class="h-32 skeleton-shimmer rounded-xl"></div>
 					</div>
 					<div class="space-y-4">
-						<div class="h-10 bg-slate-100 rounded"></div>
-						<div class="h-32 bg-slate-50 rounded border border-slate-100"></div>
+						<div class="h-10 skeleton-shimmer rounded-lg"></div>
+						<div class="h-32 skeleton-shimmer rounded-xl"></div>
 					</div>
 				</div>
 			</div>
@@ -2679,9 +2681,9 @@
 										<div class="flex items-center gap-3 min-w-0">
 											<div
 												class="w-10 h-10 rounded-full font-bold flex items-center justify-center border shadow-sm shrink-0 {isEmpSelf
-													? 'bg-blue-600 text-white border-blue-600'
+													? 'bg-[#1B2856] text-white border-[#1B2856]'
 													: isEmpPimpinan
-														? 'bg-[#14378c] text-white border-[#14378c]'
+														? 'bg-[#1B2856] text-white border-[#1B2856]'
 														: 'bg-slate-100 text-slate-600 border-slate-200'}"
 											>
 												{getInitials(emp.employee?.name || '-')}
@@ -2693,7 +2695,7 @@
 												<div class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
 													<span
 														class="px-2 py-0.5 rounded text-[10px] font-semibold border {isEmpPimpinan
-															? 'bg-blue-50 text-[#14378c] border-blue-200'
+															? 'bg-blue-50 text-[#1B2856] border-blue-200'
 															: 'bg-slate-50 text-slate-600 border-slate-200'}"
 													>
 														{isEmpPimpinan ? 'Pimpinan' : 'Staf / Pendamping'}
@@ -2705,13 +2707,13 @@
 													</span>
 													{#if isEmpSelf}
 														<span
-															class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white shadow-xs"
+															class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#1B2856] text-white shadow-xs"
 														>
 															Akun Saya
 														</span>
 													{:else if showPendampingHelperBadge}
 														<span
-															class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"
+															class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-[#1B2856] border border-indigo-200"
 														>
 															Dapat dilengkapi pendamping
 														</span>
@@ -2735,7 +2737,7 @@
 												href={`/api/v1/records/${emp.id}/surat-tugas-docx`}
 												target="_blank"
 												title="Unduh ST (.docx)"
-												class="inline-flex items-center px-2 py-1 rounded-md border border-indigo-200 bg-indigo-50/70 text-[10px] font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors"
+												class="inline-flex items-center px-2 py-1 rounded-md border border-indigo-200 bg-indigo-50/70 text-[10px] font-semibold text-[#1B2856] hover:bg-indigo-100 transition-colors"
 											>
 												ST .docx
 											</a>
@@ -2824,7 +2826,7 @@
 															type="button"
 															disabled={docState.saving}
 															on:click={() => saveEmployeeDocs(emp)}
-															class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shrink-0 disabled:opacity-50"
+															class="px-2.5 py-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] text-white text-[11px] font-semibold shrink-0 disabled:opacity-50"
 														>
 															{docState.saving ? '...' : 'Simpan ST'}
 														</button>
@@ -3009,7 +3011,7 @@
 						{#if hasStakeholderWithoutPimpinanRecord && canEditLaporan}
 							<div class="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 								<div class="text-xs text-slate-700 space-y-0.5">
-									<p class="font-bold text-[#14378c]">
+									<p class="font-bold text-[#1B2856]">
 										Perjalanan ini mendampingi {stakeholderPimpinanName}
 									</p>
 									<p>
@@ -3020,7 +3022,7 @@
 									type="button"
 									disabled={addingPimpinanRecord}
 									on:click={attachPimpinanRecordToSpd}
-									class="bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 py-2 shrink-0"
+									class="bg-[#1B2856] hover:bg-[#131D42] text-white text-xs px-4 py-2 shrink-0"
 								>
 									{addingPimpinanRecord ? 'Menambahkan...' : '+ Tambahkan Form Pimpinan'}
 								</Button>
@@ -3046,7 +3048,7 @@
 									<a
 										href="/print?type=laporan&spd={encodeURIComponent(spd)}&id={activeReportRecord?.id || ''}&format={activeReportScope === 'pimpinan' ? 'pimpinan' : 'pendamping'}"
 										target="_blank"
-										class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-50 transition-colors"
+										class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-50 transition-colors"
 									>
 										Cetak {activeReportScope === 'pimpinan' ? 'Laporan Pimpinan' : 'Laporan Staf'}
 									</a>
@@ -3056,7 +3058,7 @@
 										type="button"
 										on:click={() => switchReportScope('pimpinan')}
 										class="flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors cursor-pointer {activeReportScope === 'pimpinan'
-											? 'border-[#14378c] bg-white shadow-xs'
+											? 'border-[#1B2856] bg-white shadow-xs'
 											: 'border-slate-200 bg-white/70 hover:border-slate-300'}"
 									>
 										<div class="min-w-0">
@@ -3077,7 +3079,7 @@
 											type="button"
 											on:click={() => switchReportScope('staff')}
 											class="flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors cursor-pointer {activeReportScope === 'staff'
-												? 'border-[#14378c] bg-white shadow-xs'
+												? 'border-[#1B2856] bg-white shadow-xs'
 												: 'border-slate-200 bg-white/70 hover:border-slate-300'}"
 										>
 											<div class="min-w-0">
@@ -3369,7 +3371,7 @@
 							<Button
 								size="lg"
 								disabled={$loadingStore}
-								class="bg-[#14378c] hover:bg-[#0f2b70] text-white px-7 w-full sm:w-auto"
+								class="bg-[#1B2856] hover:bg-[#131D42] text-white px-7 w-full sm:w-auto"
 								on:click={submitLaporan}
 							>
 								Kirim {hasSeparatePimpinan
@@ -3391,7 +3393,7 @@
 					{#if hasStakeholderWithoutPimpinanRecord && canEditLaporan}
 						<div class="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 							<div class="text-xs text-slate-700 space-y-0.5">
-								<p class="font-bold text-[#14378c]">
+								<p class="font-bold text-[#1B2856]">
 									Perjalanan ini mendampingi {stakeholderPimpinanName}
 								</p>
 								<p>
@@ -3402,7 +3404,7 @@
 								type="button"
 								disabled={addingPimpinanRecord}
 								on:click={attachPimpinanRecordToSpd}
-								class="bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 py-2 shrink-0"
+								class="bg-[#1B2856] hover:bg-[#131D42] text-white text-xs px-4 py-2 shrink-0"
 							>
 								{addingPimpinanRecord ? 'Menambahkan...' : '+ Tambahkan Rincian Biaya Pimpinan'}
 							</Button>
@@ -3419,13 +3421,13 @@
 						{#if showPimpinanSectionHeader}
 							<div class="flex flex-wrap items-center justify-between gap-2 pb-1">
 								<div class="flex items-center gap-2">
-									<span class="h-5 w-1 rounded-full bg-[#14378c]"></span>
+									<span class="h-5 w-1 rounded-full bg-[#1B2856]"></span>
 									<h3 class="text-sm font-bold text-slate-900 ">
 										Rincian Biaya Pimpinan ({pimpinanRecords.length})
 									</h3>
 								</div>
 								<div class="flex flex-wrap items-center gap-2">
-									<span class="text-[11px] font-semibold text-[#14378c] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+									<span class="text-[11px] font-semibold text-[#1B2856] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
 										Terpisah dari Staf + Uang Representasi
 									</span>
 									{#if canEditEmployeeRincian(empRecord)}
@@ -3471,8 +3473,8 @@
 										: 'rounded-b-xl'} {isEmpReadOnly
 										? 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
 										: isEmpPimpinan
-											? 'bg-[#14378c] hover:bg-[#0f2b70] text-white'
-											: 'bg-indigo-600 hover:bg-indigo-700 text-white'}"
+											? 'bg-[#1B2856] hover:bg-[#131D42] text-white'
+											: 'bg-[#1B2856] hover:bg-[#131D42] text-white'}"
 									on:click={() => {
 										localCosts[empId]._expanded = !localCosts[empId]._expanded;
 										localCosts = { ...localCosts };
@@ -3575,7 +3577,7 @@
 														class={cn(
 															'px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border',
 															localCosts[empId].selectedLocationIndex === idx
-																? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+																? 'bg-[#1B2856] text-white border-[#1B2856] shadow-sm'
 																: 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
 														)}
 														on:click={() => {
@@ -3697,7 +3699,7 @@
 																>
 																	<svg
 																		xmlns="http://www.w3.org/2000/svg"
-																		class="h-4 w-4 text-[#14378c]"
+																		class="h-4 w-4 text-[#1B2856]"
 																		fill="none"
 																		viewBox="0 0 24 24"
 																		stroke="currentColor"
@@ -4606,7 +4608,7 @@
 														{#if !isEmpReadOnly}
 															<button
 																type="button"
-																class="text-[10px] md:text-xs font-bold  text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
+																class="text-[10px] md:text-xs font-bold  text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
 																on:click={() => openSplitHotelModal(empId, idx)}
 															>
 																<svg
@@ -4784,7 +4786,7 @@
 																			{#if !isEmpReadOnly}
 																				<button
 																					type="button"
-																					class="text-[10px] md:text-xs font-bold  text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
+																					class="text-[10px] md:text-xs font-bold  text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
 																					on:click={() =>
 																						openSplitHotelModal(empId, idx, true, costIdx)}
 																				>
@@ -5004,7 +5006,7 @@
 																	class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {!isRegionalAtCost(
 																		detail
 																	)
-																		? 'bg-white text-[#14378c] shadow-xs'
+																		? 'bg-white text-[#1B2856] shadow-xs'
 																		: 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
 																>
 																	Lumpsum
@@ -5016,7 +5018,7 @@
 																	class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {isRegionalAtCost(
 																		detail
 																	)
-																		? 'bg-white text-[#14378c] shadow-xs'
+																		? 'bg-white text-[#1B2856] shadow-xs'
 																		: 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
 																>
 																	At Cost
@@ -5025,7 +5027,7 @@
 															{#if isRegionalAtCost(detail) && !isEmpReadOnly}
 																<Button
 																	size="sm"
-																	class="h-7 px-3 text-xs font-medium bg-[#14378c] hover:bg-[#0f2b70] text-white transition-colors rounded-lg flex items-center gap-1"
+																	class="h-7 px-3 text-xs font-medium bg-[#1B2856] hover:bg-[#131D42] text-white transition-colors rounded-lg flex items-center gap-1"
 																	on:click={() => addRegionalCost(empId, idx)}
 																>
 																	+ Tambah Biaya
@@ -5340,7 +5342,7 @@
 																	type="button"
 																	disabled={savingFinanceMetaId === empId}
 																	on:click={() => saveFinanceMetaForRecord(empRecord, false)}
-																	class="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-60 shrink-0"
+																	class="inline-flex items-center justify-center rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-60 shrink-0"
 																>
 																	{savingFinanceMetaId === empId
 																		? 'Menyimpan...'
@@ -5358,7 +5360,7 @@
 																	disabled={isMetaReadOnly}
 																	bind:value={financeMetaByRecord[empId].spmNumber}
 																	placeholder="Contoh: 00142/SPM/2026"
-																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-500 outline-none disabled:opacity-60"
+																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#FF7A1A] outline-none disabled:opacity-60"
 																/>
 															</div>
 															<div class="space-y-1">
@@ -5369,7 +5371,7 @@
 																	type="date"
 																	disabled={isMetaReadOnly}
 																	bind:value={financeMetaByRecord[empId].spmDate}
-																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-500 outline-none disabled:opacity-60"
+																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#FF7A1A] outline-none disabled:opacity-60"
 																/>
 															</div>
 															<div class="space-y-1">
@@ -5381,7 +5383,7 @@
 																	disabled={isMetaReadOnly}
 																	bind:value={financeMetaByRecord[empId].drppNumber}
 																	placeholder="Contoh: DRPP-001/SETJEN/2026"
-																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-blue-500 outline-none disabled:opacity-60"
+																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#FF7A1A] outline-none disabled:opacity-60"
 																/>
 															</div>
 														</div>
@@ -5444,7 +5446,7 @@
 								variant="outline"
 								size="lg"
 								disabled={$loadingStore}
-								class="border-indigo-200 text-indigo-700 hover:bg-indigo-50 px-6 w-full sm:w-auto"
+								class="border-indigo-200 text-[#1B2856] hover:bg-indigo-50 px-6 w-full sm:w-auto"
 								on:click={saveDraftRincian}
 							>
 								Simpan Draf
@@ -5452,7 +5454,7 @@
 							<Button
 								size="lg"
 								disabled={$loadingStore}
-								class="bg-[#14378c] hover:bg-[#0f2b70] text-white px-7 w-full sm:w-auto"
+								class="bg-[#1B2856] hover:bg-[#131D42] text-white px-7 w-full sm:w-auto"
 								on:click={submitRincian}
 							>
 								Simpan Rincian Biaya
@@ -5487,7 +5489,7 @@
 			<h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
-					class="h-5 w-5 text-indigo-600"
+					class="h-5 w-5 text-[#1B2856]"
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
@@ -5556,7 +5558,7 @@
 								<div class="flex items-center h-5">
 									<input
 										type="checkbox"
-										class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer transition-colors"
+										class="w-4 h-4 rounded border-slate-300 text-[#1B2856] focus:ring-indigo-600 cursor-pointer transition-colors"
 										checked={splitHotelData.selectedEmpIds.includes(emp.id)}
 										on:change={() => toggleSplitEmp(emp.id)}
 									/>
@@ -5586,7 +5588,7 @@
 					</div>
 				</div>
 				<div class="text-right">
-					<div class="text-xl font-bold text-indigo-700">
+					<div class="text-xl font-bold text-[#1B2856]">
 						{formatCurrency(
 							splitHotelData.selectedEmpIds.length > 0
 								? splitHotelData.totalBill / splitHotelData.selectedEmpIds.length
@@ -5605,7 +5607,7 @@
 			>
 				Batal
 			</Button>
-			<Button class="bg-[#14378c] hover:bg-[#0f2b70] text-white" on:click={applySplitHotel}>
+			<Button class="bg-[#1B2856] hover:bg-[#131D42] text-white" on:click={applySplitHotel}>
 				Terapkan Pembagian
 			</Button>
 		</div>

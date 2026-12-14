@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
     import {
         ArrowDownRight,
         Banknote,
@@ -205,7 +206,7 @@
 </svelte:head>
 
 <main class="space-y-6 pb-20">
-    <section class="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-medium text-slate-500">Belanja Operasional • Dana LS per Bulan</p>
@@ -220,7 +221,7 @@
             <button
                 type="button"
                 on:click={() => openModal()}
-                class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#14378c] px-4 text-sm font-medium text-white hover:bg-[#0f2b70] transition-colors shrink-0"
+                class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1B2856] px-4 text-sm font-medium text-white hover:bg-[#131D42] transition-colors shrink-0"
             >
                 <Plus size={16} />
                 Input LS Bulanan
@@ -238,17 +239,17 @@
     {/if}
 
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total LS</p>
             <h2 class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{formatRupiah(totalAmount)}</h2>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Realisasi GUP</p>
             <h2 class="mt-2 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">{formatRupiah(totalRealization)}</h2>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Sisa Dana</p>
             <h2
                 class:text-red-700={totalRemaining < 0}
@@ -258,15 +259,15 @@
             </h2>
         </article>
 
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Bulan Terisi</p>
-            <h2 class="mt-2 font-mono text-2xl font-semibold text-[#14378c] tabular-nums">
+            <h2 class="mt-2 font-mono text-2xl font-semibold text-[#1B2856] tabular-nums">
                 {filledMonths} / {filteredRows.length}
             </h2>
         </article>
     </section>
 
-    <section class="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="overflow-hidden rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="border-b border-slate-100 p-5 sm:p-6">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
@@ -310,8 +311,8 @@
         </div>
 
         {#if loading}
-            <div class="flex min-h-72 items-center justify-center p-6 text-sm text-slate-500">
-                Memuat data LS bulanan...
+            <div class="p-5 sm:p-6">
+                <SkeletonPage variant="cards" count={6} />
             </div>
         {:else if filteredRows.length === 0}
             <div class="flex min-h-72 items-center justify-center p-6 text-sm text-slate-500">

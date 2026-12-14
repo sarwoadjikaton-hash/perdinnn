@@ -309,7 +309,7 @@
 </script>
 
 <aside
-    class="sidebar-root fixed inset-y-0 left-0 z-[60] hidden md:flex h-[100dvh] max-w-[85vw] transform flex-col border-r border-[#e6e3dc] bg-[#fdfcfa] transition-[width,transform] duration-200 ease-out print:hidden {isSidebarOpen ? 'w-[264px]' : 'w-[76px]'}"
+    class="sidebar-root fixed inset-y-0 left-0 z-[60] hidden md:flex h-[100dvh] max-w-[85vw] transform flex-col border-r border-[#131D42] bg-[#1B2856] text-[#F7F3EB] transition-[width,transform] duration-200 ease-out print:hidden {isSidebarOpen ? 'w-[264px]' : 'w-[76px]'}"
     style="will-change: width, transform;"
     on:mouseenter={() => {
         if (!mobileOpen) isSidebarOpen = true;
@@ -320,26 +320,26 @@
 >
     <div class="sidebar-header-wrapper relative z-50 w-full flex-none">
         <div
-            class="sidebar-header-container flex h-16 items-center border-b border-[#e6e3dc] {isSidebarOpen || mobileOpen
+            class="sidebar-header-container flex h-16 items-center border-b border-white/10 {isSidebarOpen || mobileOpen
                 ? 'justify-between pl-4 pr-4'
                 : 'justify-center px-0'}"
         >
             <div
                 class="logo-group flex items-center overflow-hidden {isSidebarOpen || mobileOpen ? 'gap-3' : 'gap-0'}"
             >
-                <div class="logo-image-wrapper flex-shrink-0">
-                    <img src="/kemnaker-ri.webp" alt="Logo Kemnaker RI" class="h-8 w-auto object-contain" />
+                <div class="logo-image-wrapper flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#F7F3EB] p-1">
+                    <img src="/kemnaker-ri-logo-only.webp" alt="Logo Kemnaker RI" class="h-full w-full object-contain" />
                 </div>
                 <div
                     class="logo-text-wrapper flex flex-col leading-none {isSidebarOpen || mobileOpen
                         ? 'opacity-100'
                         : 'hidden opacity-0'}"
                 >
-                    <span class="logo-title whitespace-nowrap font-sans text-[15px] font-semibold text-[#1c1917]"
+                    <span class="logo-title whitespace-nowrap font-sans text-[15px] font-semibold text-[#F7F3EB]"
                         >SIPERDIN</span
                     >
                     <span
-                        class="logo-subtitle mt-1 whitespace-nowrap font-sans text-[11px] font-normal text-[#78716c]"
+                        class="logo-subtitle mt-1 whitespace-nowrap font-sans text-[11px] font-normal text-[#F7F3EB]/65"
                         >Setjen Kemnaker RI</span
                     >
                 </div>
@@ -347,7 +347,7 @@
         </div>
 
         <button
-            class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center text-slate-400 hover:text-slate-600 focus:outline-none md:hidden"
+            class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center text-[#F7F3EB]/70 hover:text-[#F7F3EB] focus:outline-none md:hidden"
             on:click={() => dispatch('close')}
             title="Tutup sidebar"
             aria-label="Tutup sidebar"
@@ -367,15 +367,15 @@
                             class="nav-link group flex h-9 items-center whitespace-nowrap rounded-lg px-3 transition-colors {isSidebarOpen || mobileOpen
                                 ? ''
                                 : 'justify-center'} {isItemActive(dashboardItem, activeRoute)
-                                ? 'bg-slate-100 text-[#14378c] font-medium'
-                                : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                ? 'bg-[#FF7A1A] text-[#1B2856] font-semibold'
+                                : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                             href={dashboardItem.href}
                             on:click={handleLinkClick}
                         >
                             <span
                                 class="icon-wrapper flex-shrink-0 {isItemActive(dashboardItem, activeRoute)
-                                    ? 'text-[#14378c]'
-                                    : 'text-slate-400 group-hover:text-slate-600'}"
+                                    ? 'text-[#1B2856]'
+                                    : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d={dashboardItem.icon} />
@@ -396,15 +396,15 @@
                             class="nav-link group flex h-9 items-center whitespace-nowrap rounded-lg px-3 transition-colors {isSidebarOpen || mobileOpen
                                 ? ''
                                 : 'justify-center'} {isItemActive(agendaPimpinanItem, activeRoute)
-                                ? 'bg-slate-100 text-[#14378c] font-medium'
-                                : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                ? 'bg-[#FF7A1A] text-[#1B2856] font-semibold'
+                                : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                             href={agendaPimpinanItem.href}
                             on:click={handleLinkClick}
                         >
                             <span
                                 class="icon-wrapper flex-shrink-0 {isItemActive(agendaPimpinanItem, activeRoute)
-                                    ? 'text-[#14378c]'
-                                    : 'text-slate-400 group-hover:text-slate-600'}"
+                                    ? 'text-[#1B2856]'
+                                    : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d={agendaPimpinanItem.icon} />
@@ -418,7 +418,7 @@
                 </div>
             {/if}
 
-            <div class="my-2 h-px bg-slate-200/70"></div>
+            <div class="my-2 h-px bg-white/10"></div>
 
             {#each nestedMenus as menu}
                 {#if menu.id === 'keuangan' && hasAccess(verifikasiBiayaItem.role)}
@@ -428,15 +428,15 @@
                                 class="nav-link group flex h-9 items-center whitespace-nowrap rounded-lg px-3 transition-colors {isSidebarOpen || mobileOpen
                                     ? ''
                                     : 'justify-center'} {isItemActive(verifikasiBiayaItem, activeRoute)
-                                    ? 'bg-slate-100 text-[#14378c] font-medium'
-                                    : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                    ? 'bg-[#FF7A1A] text-[#1B2856] font-semibold'
+                                    : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                                 href={verifikasiBiayaItem.href}
                                 on:click={handleLinkClick}
                             >
                                 <span
                                     class="icon-wrapper flex-shrink-0 {isItemActive(verifikasiBiayaItem, activeRoute)
-                                        ? 'text-[#14378c]'
-                                        : 'text-slate-400 group-hover:text-slate-600'}"
+                                        ? 'text-[#1B2856]'
+                                        : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                         <path stroke-linecap="round" stroke-linejoin="round" d={verifikasiBiayaItem.icon} />
@@ -456,8 +456,8 @@
                             class="group flex h-9 w-full items-center rounded-lg px-3 text-left transition-colors {isSidebarOpen || mobileOpen
                                 ? ''
                                 : 'justify-center'} {isMenuActive(menu, activeRoute, activeSearch)
-                                ? 'bg-slate-100 text-[#14378c]'
-                                : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                ? 'bg-white/14 text-[#F7F3EB]'
+                                : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                             title={!isSidebarOpen && !mobileOpen ? menu.label : ''}
                             aria-expanded={expandedMenus[menu.id]}
                             aria-controls={`sidebar-submenu-${menu.id}`}
@@ -465,8 +465,8 @@
                         >
                             <span
                                 class="flex-shrink-0 {isMenuActive(menu, activeRoute, activeSearch)
-                                    ? 'text-[#14378c]'
-                                    : 'text-slate-400 group-hover:text-slate-600'}"
+                                    ? 'text-[#FF7A1A]'
+                                    : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d={menu.icon} />
@@ -477,7 +477,7 @@
                                 <span class="ml-3 min-w-0 flex-1 truncate text-sm font-medium">{menu.label}</span>
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    class="h-4 w-4 flex-shrink-0 text-slate-400 transition-transform duration-150 {expandedMenus[menu.id]
+                                    class="h-4 w-4 flex-shrink-0 text-[#F7F3EB]/55 transition-transform duration-150 {expandedMenus[menu.id]
                                         ? 'rotate-180'
                                         : ''}"
                                     fill="none"
@@ -493,21 +493,21 @@
                         {#if expandedMenus[menu.id] && (isSidebarOpen || mobileOpen)}
                             <div
                                 id={`sidebar-submenu-${menu.id}`}
-                                class="relative ml-5 mt-1 space-y-0.5 border-l border-slate-200 pl-3"
+                                class="relative ml-5 mt-1 space-y-0.5 border-l border-white/15 pl-3"
                             >
                                 {#each menu.items as item}
                                     {#if hasAccess(item.role)}
                                         <a
                                             class="group flex h-8 items-center rounded-lg px-2.5 text-[13px] transition-colors {isItemActive(item, activeRoute, activeSearch)
-                                                ? 'bg-[#eef2fa] font-medium text-[#14378c]'
-                                                : 'text-[#57534e] hover:bg-[#f2f0eb] hover:text-[#1c1917]'}"
+                                                ? 'bg-[#FF7A1A] font-semibold text-[#1B2856]'
+                                                : 'text-[#F7F3EB]/75 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                                             href={item.href}
                                             on:click={handleLinkClick}
                                         >
                                             <span
                                                 class="mr-2.5 flex-shrink-0 {isItemActive(item, activeRoute, activeSearch)
-                                                    ? 'text-[#14378c]'
-                                                    : 'text-[#78716c] group-hover:text-[#57534e]'}"
+                                                    ? 'text-[#1B2856]'
+                                                    : 'text-[#F7F3EB]/50 group-hover:text-[#F7F3EB]'}"
                                             >
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
@@ -523,7 +523,7 @@
                 {/if}
             {/each}
 
-            <div class="my-2 h-px bg-slate-200/70"></div>
+            <div class="my-2 h-px bg-white/10"></div>
 
             {#if hasAccess(chatbotItem.role)}
                 <div class="nav-item-wrapper w-full">
@@ -532,15 +532,15 @@
                             class="nav-link group flex h-9 items-center whitespace-nowrap rounded-lg px-3 transition-colors {isSidebarOpen || mobileOpen
                                 ? ''
                                 : 'justify-center'} {isItemActive(chatbotItem, activeRoute)
-                                ? 'bg-slate-100 text-[#14378c] font-medium'
-                                : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                ? 'bg-[#FF7A1A] text-[#1B2856] font-semibold'
+                                : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                             href={chatbotItem.href}
                             on:click={handleLinkClick}
                         >
                             <span
                                 class="icon-wrapper flex-shrink-0 {isItemActive(chatbotItem, activeRoute)
-                                    ? 'text-[#14378c]'
-                                    : 'text-slate-400 group-hover:text-slate-600'}"
+                                    ? 'text-[#1B2856]'
+                                    : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d={chatbotItem.icon} />
@@ -557,13 +557,13 @@
             {#if adminItems.some((item) => hasAccess(item.role))}
                 <div class="nav-item-wrapper relative flex w-full items-center justify-center pb-1.5 pt-5 {isSidebarOpen || mobileOpen ? 'px-3 justify-start' : 'px-0'}">
                     <span
-                        class="whitespace-nowrap text-xs font-medium text-slate-400 {isSidebarOpen || mobileOpen
+                        class="whitespace-nowrap text-xs font-medium text-[#F7F3EB]/50 {isSidebarOpen || mobileOpen
                             ? 'opacity-100'
                             : 'hidden opacity-0'}"
                     >
                         Administrasi
                     </span>
-                    <div class="h-px bg-slate-200 {isSidebarOpen || mobileOpen ? 'hidden' : 'w-8 opacity-100'}"></div>
+                    <div class="h-px bg-white/15 {isSidebarOpen || mobileOpen ? 'hidden' : 'w-8 opacity-100'}"></div>
                 </div>
 
                 {#each adminItems as item}
@@ -574,15 +574,15 @@
                                     class="nav-link group flex h-9 items-center whitespace-nowrap rounded-lg px-3 transition-colors {isSidebarOpen || mobileOpen
                                         ? ''
                                         : 'justify-center'} {isItemActive(item, activeRoute)
-                                        ? 'bg-slate-100 text-[#14378c] font-medium'
-                                        : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'}"
+                                        ? 'bg-[#FF7A1A] text-[#1B2856] font-semibold'
+                                        : 'text-[#F7F3EB]/80 hover:bg-white/10 hover:text-[#F7F3EB]'}"
                                     href={item.href}
                                     on:click={handleLinkClick}
                                 >
                                     <span
                                         class="icon-wrapper flex-shrink-0 {isItemActive(item, activeRoute)
-                                            ? 'text-[#14378c]'
-                                            : 'text-slate-400 group-hover:text-slate-600'}"
+                                            ? 'text-[#1B2856]'
+                                            : 'text-[#F7F3EB]/60 group-hover:text-[#F7F3EB]'}"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
@@ -600,7 +600,7 @@
         </nav>
     </div>
 
-    <div class="sidebar-footer-wrapper z-50 flex-none border-t border-slate-200/80 bg-slate-50/50">
+    <div class="sidebar-footer-wrapper z-50 flex-none border-t border-white/10 bg-[#131D42]/60">
         <div class="sidebar-footer-content p-3.5">
             <div class="user-session-card flex items-center px-1 py-0.5 {isSidebarOpen || mobileOpen ? 'justify-between' : 'justify-center'}">
                 <div
@@ -610,7 +610,7 @@
                 >
                     <div class="avatar-wrapper flex-shrink-0">
                         <div
-                            class="avatar-circle flex h-8 w-8 items-center justify-center rounded-full bg-[#14378c] text-white"
+                            class="avatar-circle flex h-8 w-8 items-center justify-center rounded-full bg-[#FF7A1A] text-[#1B2856]"
                         >
                             <span class="avatar-text select-none text-xs font-semibold uppercase">
                                 {getInitials($userStore.name || $userStore.role || 'US')}
@@ -619,11 +619,11 @@
                     </div>
 
                     <div class="user-details-wrapper flex min-w-0 flex-col justify-center">
-                        <span class="whitespace-nowrap text-[11px] font-normal leading-tight text-slate-400">
+                        <span class="whitespace-nowrap text-[11px] font-normal leading-tight text-[#F7F3EB]/60">
                             Masuk sebagai
                         </span>
                         <span
-                            class="mt-0.5 max-w-[132px] truncate text-xs font-semibold capitalize leading-tight text-slate-800"
+                            class="mt-0.5 max-w-[132px] truncate text-xs font-semibold capitalize leading-tight text-[#F7F3EB]"
                             title={$userStore.email}
                         >
                             {$userStore.name || $userStore.role?.replace('_', ' ') || 'Pengguna'}
@@ -633,7 +633,7 @@
 
                 <div class="session-actions-section flex items-center {isSidebarOpen || mobileOpen ? 'ml-0' : 'mx-auto w-full justify-center'}">
                     <button
-                        class="logout-btn group relative flex items-center justify-center rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-100"
+                        class="logout-btn group relative flex items-center justify-center rounded-lg p-2 text-[#F7F3EB]/65 transition-colors hover:bg-white/10 hover:text-[#FF7A1A] focus:outline-none focus:ring-2 focus:ring-[#FF7A1A]/40"
                         title="Keluar"
                         aria-label="Keluar"
                         on:click={logout}

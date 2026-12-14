@@ -46,11 +46,11 @@
     $: if (!hasDalkot && activeTab === 'dalkot') activeTab = 'tren';
 </script>
 
-<div class="rounded-xl border border-[#e6e3dc] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden flex flex-col h-full">
+<div class="rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden flex flex-col h-full">
     <!-- Card Header with Tab Switcher -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-[#f2f0eb]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-[#EFE9DE]">
         <div class="min-w-0">
-            <h3 class="text-[15px] font-medium text-[#1c1917]">
+            <h3 class="text-[15px] font-medium text-[#1B2856]">
                 {#if activeTab === 'tren'}
                     Tren pengeluaran bulanan
                 {:else if activeTab === 'rincian'}
@@ -59,12 +59,12 @@
                     Tren bulanan dalam kota
                 {/if}
             </h3>
-            <p class="text-xs text-[#78716c] mt-0.5 truncate">
+            <p class="text-xs text-[#6E7894] mt-0.5 truncate">
                 {#if activeTab === 'tren'}
                     {#if activeMonth}
-                        <span class="font-medium text-[#1c1917]">{activeMonth.label}</span>
-                        <span class="mx-1.5 text-[#d6d3cb]">•</span>
-                        <span class="font-mono font-medium text-[#14378c] tabular-nums">{formatCurrency(activeMonth.total)}</span>
+                        <span class="font-medium text-[#1B2856]">{activeMonth.label}</span>
+                        <span class="mx-1.5 text-[#D5CBB8]">•</span>
+                        <span class="font-mono font-medium text-[#1B2856] tabular-nums">{formatCurrency(activeMonth.total)}</span>
                     {:else}
                         Realisasi belanja Luar Kota dan Luar Negeri per bulan
                     {/if}
@@ -78,13 +78,13 @@
             </p>
         </div>
 
-        <div class="grid w-full sm:w-auto sm:inline-flex {hasDalkot ? 'grid-cols-3' : 'grid-cols-2'} rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5 gap-0.5 shrink-0">
+        <div class="grid w-full sm:w-auto sm:inline-flex {hasDalkot ? 'grid-cols-3' : 'grid-cols-2'} rounded-lg border border-[#E4DCCE] bg-[#EFE9DE] p-0.5 gap-0.5 shrink-0">
             <button
                 type="button"
                 on:click={() => (activeTab = 'tren')}
                 class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'tren'
-                    ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                    : 'text-[#57534e] hover:text-[#1c1917]'}"
+                    ? 'bg-white text-[#1B2856] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                    : 'text-[#4A5575] hover:text-[#1B2856]'}"
             >
                 Tren bulanan
             </button>
@@ -92,8 +92,8 @@
                 type="button"
                 on:click={() => (activeTab = 'rincian')}
                 class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'rincian'
-                    ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                    : 'text-[#57534e] hover:text-[#1c1917]'}"
+                    ? 'bg-white text-[#1B2856] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                    : 'text-[#4A5575] hover:text-[#1B2856]'}"
             >
                 Pos &amp; tujuan
             </button>
@@ -102,8 +102,8 @@
                     type="button"
                     on:click={() => (activeTab = 'dalkot')}
                     class="rounded-md px-2 sm:px-2.5 py-1.5 sm:py-1 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap text-center {activeTab === 'dalkot'
-                        ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                        : 'text-[#57534e] hover:text-[#1c1917]'}"
+                        ? 'bg-white text-[#1B2856] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                        : 'text-[#4A5575] hover:text-[#1B2856]'}"
                 >
                     Dalam kota
                 </button>
@@ -138,8 +138,8 @@
                                     <div class="w-full flex items-end justify-center h-full">
                                         <div
                                             class="w-full max-w-[38px] rounded-t-md transition-colors duration-150 {isActive
-                                                ? 'bg-[#14378c]'
-                                                : 'bg-[#e6e3dc] group-hover:bg-[#d6d3cb]'}"
+                                                ? 'bg-[#FF7A1A]'
+                                                : 'bg-[#1B2856]/20 group-hover:bg-[#1B2856]/40'}"
                                             style="height: {heightPct}%"
                                             title="{m.label}: {formatCurrency(m.total)}"
                                         ></div>
@@ -152,7 +152,7 @@
                     <div class="flex items-center gap-3 mt-2 px-1">
                         {#each monthlyTrend as m}
                             <div
-                                class="flex-1 text-center text-xs font-mono font-medium truncate transition-colors {activeMonth === m ? 'text-[#14378c]' : 'text-[#78716c]'}"
+                                class="flex-1 text-center text-xs font-mono font-medium truncate transition-colors {activeMonth === m ? 'text-[#1B2856]' : 'text-[#6E7894]'}"
                                 title={m.label}
                             >
                                 {m.label.split(' ')[0]}
@@ -203,7 +203,7 @@
                                     </div>
                                     <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                                         <div
-                                            class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#14378c]' : 'bg-slate-400'}"
+                                            class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#FF7A1A]' : 'bg-[#1B2856]/45'}"
                                             style="width: {Math.max(item.percent, item.amount > 0 ? 4 : 0)}%"
                                         ></div>
                                     </div>
@@ -234,7 +234,7 @@
                                     </div>
                                     <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                                         <div
-                                            class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#14378c]' : 'bg-slate-400'}"
+                                            class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#FF7A1A]' : 'bg-[#1B2856]/45'}"
                                             style="width: {widthPct}%"
                                         ></div>
                                     </div>
@@ -252,7 +252,7 @@
                 <div>
                     <div class="flex items-center justify-end gap-3 text-xs font-medium text-slate-600 mb-2">
                         <span class="inline-flex items-center gap-1.5">
-                            <span class="h-2 w-2 rounded-xs bg-[#14378c]"></span>
+                            <span class="h-2 w-2 rounded-xs bg-[#1B2856]"></span>
                             SPJ
                         </span>
                         <span class="inline-flex items-center gap-1.5">
@@ -279,7 +279,7 @@
                                     on:mouseleave={() => (hoveredDalkot = null)}
                                 >
                                     <div
-                                        class="w-6 sm:w-7 rounded-t-md transition-colors duration-150 {isActive ? 'bg-[#14378c]' : 'bg-[#14378c]/55 group-hover:bg-[#14378c]'}"
+                                        class="w-6 sm:w-7 rounded-t-md transition-colors duration-150 {isActive ? 'bg-[#1B2856]' : 'bg-[#1B2856]/55 group-hover:bg-[#1B2856]'}"
                                         style="height: {spjH}%"
                                         title="SPJ {m.label}: {formatCurrency(m.spj)}"
                                     ></div>
@@ -295,7 +295,7 @@
 
                     <div class="flex items-center justify-around gap-3 px-2 mt-2">
                         {#each dalkotMonthly as m}
-                            <div class="flex-1 max-w-[96px] text-center text-xs font-mono font-medium truncate {activeDalkotMonth === m ? 'text-[#14378c]' : 'text-slate-400'}">
+                            <div class="flex-1 max-w-[96px] text-center text-xs font-mono font-medium truncate {activeDalkotMonth === m ? 'text-[#1B2856]' : 'text-slate-400'}">
                                 {m.label}
                             </div>
                         {/each}

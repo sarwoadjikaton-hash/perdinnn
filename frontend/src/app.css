@@ -70,35 +70,37 @@
 }
 
 :root {
-  --background: 40 20% 97%;
-  --foreground: 24 10% 10%;
+  --background: 40 38% 95%;
+  --foreground: 227 52% 22%;
   --card: 0 0% 100%;
-  --card-foreground: 24 10% 10%;
+  --card-foreground: 227 52% 22%;
   --popover: 0 0% 100%;
-  --popover-foreground: 24 10% 10%;
-  --primary: 222 75% 31%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 38 16% 94%;
-  --secondary-foreground: 24 10% 10%;
-  --muted: 38 14% 94%;
-  --muted-foreground: 25 6% 45%;
-  --accent: 222 50% 96%;
-  --accent-foreground: 222 75% 31%;
+  --popover-foreground: 227 52% 22%;
+  --primary: 227 52% 22%;
+  --primary-foreground: 40 38% 96%;
+  --secondary: 38 30% 91%;
+  --secondary-foreground: 227 52% 22%;
+  --muted: 38 28% 91%;
+  --muted-foreground: 224 18% 45%;
+  --accent: 25 100% 55%;
+  --accent-foreground: 227 52% 22%;
   --destructive: 0 70% 48%;
   --destructive-foreground: 0 0% 100%;
-  --border: 36 14% 88%;
-  --input: 36 14% 88%;
-  --ring: 222 75% 31%;
+  --border: 37 26% 85%;
+  --input: 37 26% 85%;
+  --ring: 25 100% 55%;
   --radius: 0.75rem;
-  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
-  --surface-paper: #f8f7f4;
-  --surface-card: #ffffff;
-  --surface-raised: #f2f0eb;
-  --ink-primary: #1c1917;
-  --ink-secondary: #57534e;
-  --ink-muted: #78716c;
-  --ink-accent: #14378c;
-  --hairline: #e6e3dc;
+  --ease-ui: cubic-bezier(0.32, 0.72, 0, 1);
+  --surface-paper: #F7F3EB;
+  --surface-card: #FFFFFF;
+  --surface-raised: #EFE9DE;
+  --ink-primary: #1B2856;
+  --ink-secondary: #4A5575;
+  --ink-muted: #6E7894;
+  --ink-navy: #1B2856;
+  --ink-accent: #FF7A1A;
+  --ink-accent-text: #C85300;
+  --hairline: #E4DCCE;
 }
 
 .dark {
@@ -130,8 +132,8 @@
   html, body {
     @apply bg-background text-foreground font-sans;
     font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    background-color: #f8f7f4;
-    color: #1c1917;
+    background-color: #F7F3EB;
+    color: #1B2856;
     width: 100%;
     max-width: 100%;
     min-height: 100vh;
@@ -279,12 +281,12 @@
 
   .overflow-x-auto:has(> table > thead)::-webkit-scrollbar-track,
   .overflow-auto:has(> table > thead)::-webkit-scrollbar-track {
-    background: #f8f7f4;
+    background: #F7F3EB;
   }
 
   .overflow-x-auto:has(> table > thead)::-webkit-scrollbar-thumb,
   .overflow-auto:has(> table > thead)::-webkit-scrollbar-thumb {
-    background-color: rgba(120, 113, 108, 0.35);
+    background-color: rgba(27, 40, 86, 0.25);
     border-radius: 9999px;
   }
 
@@ -297,9 +299,9 @@
   .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr > th,
   .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > thead > tr > th {
     padding: 11px 14px;
-    border-bottom: 1px solid #e6e3dc;
-    background-color: #f8f7f4;
-    color: #57534e;
+    border-bottom: 1px solid #E4DCCE;
+    background-color: #F7F3EB;
+    color: #4A5575;
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
@@ -313,7 +315,7 @@
 
   .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:not(:last-child) > td,
   .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:not(:last-child) > td {
-    border-bottom: 1px solid #f2f0eb;
+    border-bottom: 1px solid #EFE9DE;
   }
 
   /* Pinned first column header */
@@ -323,9 +325,9 @@
     left: 0;
     z-index: 25;
     max-width: 140px;
-    background-color: #f8f7f4;
-    border-right: 1px solid #e6e3dc;
-    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.14);
+    background-color: #F7F3EB;
+    border-right: 1px solid #E4DCCE;
+    box-shadow: 4px 0 10px -6px rgba(27, 40, 86, 0.14);
     background-clip: padding-box;
   }
 
@@ -337,14 +339,14 @@
     z-index: 12;
     max-width: 140px;
     background-color: #ffffff;
-    border-right: 1px solid #e6e3dc;
-    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.12);
+    border-right: 1px solid #E4DCCE;
+    box-shadow: 4px 0 10px -6px rgba(27, 40, 86, 0.12);
     background-clip: padding-box;
   }
 
   .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:hover > td:first-child:not([colspan]),
   .overflow-auto > table:has(> thead):not(.no-mobile-sticky) > tbody > tr:hover > td:first-child:not([colspan]) {
-    background-color: #f8f7f4;
+    background-color: #F7F3EB;
   }
 
   .overflow-x-auto > table:has(> thead):not(.no-mobile-sticky) > tfoot > tr > td:first-child:not([colspan]),
@@ -353,10 +355,37 @@
     left: 0;
     z-index: 15;
     max-width: 140px;
-    background-color: #f8f7f4;
-    border-right: 1px solid #e6e3dc;
-    box-shadow: 4px 0 10px -6px rgba(28, 25, 23, 0.14);
+    background-color: #F7F3EB;
+    border-right: 1px solid #E4DCCE;
+    box-shadow: 4px 0 10px -6px rgba(27, 40, 86, 0.14);
     background-clip: padding-box;
+  }
+}
+
+/* CREAM SHIMMER SKELETON */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EAE3D6;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: siperdin-shimmer 1.45s ease-in-out infinite;
+}
+
+@keyframes siperdin-shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
 

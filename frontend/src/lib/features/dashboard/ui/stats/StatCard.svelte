@@ -5,9 +5,9 @@
     export let description = '';
     export let iconColor = 'blue';
     export let bgClass = '';
-    export let textColorClass = 'text-[#1c1917]';
-    export let titleColorClass = 'text-[#57534e]';
-    export let descColorClass = 'text-[#78716c]';
+    export let textColorClass = 'text-[#1B2856]';
+    export let titleColorClass = 'text-[#4A5575]';
+    export let descColorClass = 'text-[#6E7894]';
     export let blobClass = '';
     export let iconContainerClass = '';
     export let isSecret = false;
@@ -18,7 +18,7 @@
     $: effectiveRevealed = revealed !== null ? Boolean(revealed) : localRevealed;
 </script>
 
-<div class={cn("rounded-xl p-5 min-h-[132px] bg-white border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#d6d3cb] transition-colors duration-150", bgClass)}>
+<div class={cn("rounded-xl p-5 min-h-[132px] bg-white border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#D5CBB8] transition-colors duration-150", bgClass)}>
     <div class="flex flex-col h-full justify-between gap-3">
         <!-- Top Row: Title + Quiet Icon / Eye toggle -->
         <div class="flex items-start justify-between gap-3">
@@ -31,7 +31,7 @@
                 {#if isSecret && revealed === null}
                     <button
                         type="button"
-                        class="flex h-7 w-7 items-center justify-center rounded-md text-[#78716c] hover:text-[#1c1917] hover:bg-[#f2f0eb] transition-colors cursor-pointer"
+                        class="flex h-7 w-7 items-center justify-center rounded-md text-[#6E7894] hover:text-[#1B2856] hover:bg-[#EFE9DE] transition-colors cursor-pointer"
                         on:click={() => localRevealed = !localRevealed}
                         title={effectiveRevealed ? "Sembunyikan nominal" : "Tampilkan nominal"}
                         aria-label={effectiveRevealed ? "Sembunyikan nominal" : "Tampilkan nominal"}
@@ -48,7 +48,7 @@
                         {/if}
                     </button>
                 {:else if $$slots.icon}
-                    <div class={cn("text-[#78716c] [&_svg]:h-4 [&_svg]:w-4 [&_svg]:stroke-[1.5]", iconContainerClass)}>
+                    <div class={cn("text-[#6E7894] [&_svg]:h-4 [&_svg]:w-4 [&_svg]:stroke-[1.5]", iconContainerClass)}>
                         <slot name="icon" />
                     </div>
                 {/if}
@@ -67,7 +67,7 @@
                 title={isSecret && !effectiveRevealed ? "Tersembunyi" : value}
             >
                 {#if isSecret && !effectiveRevealed}
-                    <span class="tracking-widest text-[#78716c]">••••••••</span>
+                    <span class="tracking-widest text-[#6E7894]">••••••••</span>
                 {:else}
                     <span class="stat-value-text">{value}</span>
                 {/if}
@@ -81,7 +81,7 @@
 
         <!-- Optional Filter Footer -->
         {#if $$slots.filter}
-            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#f2f0eb]">
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#EFE9DE]">
                 <slot name="filter" />
             </div>
         {/if}

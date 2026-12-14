@@ -143,11 +143,11 @@
                 <span>Laporan Selesai</span>
             </div>
             <div class="inline-flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                <span class="w-3 h-3 rounded-full bg-[#1B2856]"></span>
                 <span>Hari Ini</span>
             </div>
             <div class="inline-flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded border-2 border-blue-600 bg-blue-50"></span>
+                <span class="w-3 h-3 rounded border-2 border-[#1B2856] bg-blue-50"></span>
                 <span>Tanggal Dipilih</span>
             </div>
         </div>
@@ -180,18 +180,18 @@
                         on:click={() => (selectedDay = day)}
                         class="relative h-20 sm:h-24 rounded-xl p-1.5 flex flex-col justify-between text-left transition-colors duration-150 border cursor-pointer
                             {isSelected
-                                ? 'border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20'
+                                ? 'border-[#1B2856] bg-blue-50/60 ring-2 ring-blue-500/20'
                                 : todayCell
                                     ? 'border-blue-300 bg-white ring-1 ring-blue-200'
                                     : dayRecords.length > 0
-                                        ? 'border-[#e6e3dc] bg-white hover:border-blue-300'
+                                        ? 'border-[#E4DCCE] bg-white hover:border-blue-300'
                                         : 'border-slate-100 bg-white hover:bg-slate-50 hover:border-slate-200'}"
                         title={dayRecords.length > 0
                             ? dayRecords.map((r) => `${getStakeholderName(r) ? `Mendampingi ${getStakeholderName(r)} — ` : ''}${r.purpose || r.location}`).join('\n')
                             : ''}
                     >
                         <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-bold {todayCell ? 'flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white' : 'text-slate-700'}">
+                            <span class="text-xs font-bold {todayCell ? 'flex h-5 w-5 items-center justify-center rounded-full bg-[#1B2856] text-white' : 'text-slate-700'}">
                                 {day}
                             </span>
                             {#if dayRecords.length > 0}

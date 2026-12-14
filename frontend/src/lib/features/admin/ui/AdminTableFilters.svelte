@@ -20,7 +20,7 @@
 	<!-- Search -->
 	<div class="relative w-full sm:w-64">
 			<div
-				class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#78716c]"
+				class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6E7894]"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +41,7 @@
 				type="text"
 				placeholder="Cari kode atau tujuan"
 				bind:value={searchQuery}
-				class="pl-9 h-9 text-xs sm:text-sm bg-white border-[#e6e3dc] w-full"
+				class="pl-9 h-9 text-xs sm:text-sm bg-white border-[#E4DCCE] w-full"
 			/>
 		</div>
 
@@ -49,7 +49,7 @@
 		<div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
 			{#if typeOptions.length > 0}
 				<div class="col-span-2 sm:flex-none sm:w-44">
-					<Select bind:value={typeFilter} class="h-9 text-xs w-full bg-white border-[#e6e3dc] rounded-lg">
+					<Select bind:value={typeFilter} class="h-9 text-xs w-full bg-white border-[#E4DCCE] rounded-lg">
 						{#each typeOptions as option}
 							<option value={option.value}>{option.label}</option>
 						{/each}
@@ -58,7 +58,7 @@
 			{/if}
 
 			<div class="sm:flex-none sm:w-40">
-				<Select bind:value={statusFilter} class="h-9 text-xs w-full bg-white border-[#e6e3dc] rounded-lg">
+				<Select bind:value={statusFilter} class="h-9 text-xs w-full bg-white border-[#E4DCCE] rounded-lg">
 					{#each statusOptions as option}
 						<option value={option.value}>{option.label}</option>
 					{/each}
@@ -66,7 +66,7 @@
 			</div>
 
 			<div class="sm:flex-none sm:w-44">
-				<Select bind:value={sortOption} class="h-9 text-xs w-full bg-white border-[#e6e3dc] rounded-lg">
+				<Select bind:value={sortOption} class="h-9 text-xs w-full bg-white border-[#E4DCCE] rounded-lg">
 					<option value="spj-desc">ID SPJ Terbaru</option>
 					<option value="spj-asc">ID SPJ Terlama</option>
 					<option value="date-desc">Tanggal Terbaru</option>
@@ -80,10 +80,10 @@
 	<!-- Date Filters -->
 	<div class="w-full sm:w-auto">
 		<div
-			class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-[#57534e] bg-white px-2.5 py-2 sm:py-1 sm:h-9 rounded-lg border border-[#e6e3dc]"
+			class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-[#4A5575] bg-white px-2.5 py-2 sm:py-1 sm:h-9 rounded-lg border border-[#E4DCCE]"
 		>
 			<div class="flex items-center justify-between sm:justify-start gap-2">
-				<span class="font-medium text-[11px] text-[#78716c]">Tanggal</span>
+				<span class="font-medium text-[11px] text-[#6E7894]">Tanggal</span>
 				{#if startDate || endDate}
 					<button
 						type="button"
@@ -102,14 +102,14 @@
 					type="date"
 					bind:value={startDate}
 					aria-label="Tanggal mulai"
-					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#e6e3dc] rounded-md px-2 focus:ring-2 focus:ring-[#14378c]/10 focus:border-[#14378c] text-[#1c1917] outline-none bg-[#f8f7f4]"
+					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#E4DCCE] rounded-md px-2 focus:ring-2 focus:ring-[#1B2856]/10 focus:border-[#1B2856] text-[#1B2856] outline-none bg-[#F7F3EB]"
 				/>
-				<span class="text-[#78716c] text-center">–</span>
+				<span class="text-[#6E7894] text-center">–</span>
 				<input
 					type="date"
 					bind:value={endDate}
 					aria-label="Tanggal selesai"
-					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#e6e3dc] rounded-md px-2 focus:ring-2 focus:ring-[#14378c]/10 focus:border-[#14378c] text-[#1c1917] outline-none bg-[#f8f7f4]"
+					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#E4DCCE] rounded-md px-2 focus:ring-2 focus:ring-[#1B2856]/10 focus:border-[#1B2856] text-[#1B2856] outline-none bg-[#F7F3EB]"
 				/>
 			</div>
 			{#if startDate || endDate}

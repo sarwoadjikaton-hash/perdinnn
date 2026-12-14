@@ -7,7 +7,7 @@
     import { isPimpinanRecord } from '$lib/shared/stores/master-data';
     import DocumentViewer from '$lib/shared/ui/document-viewer/DocumentViewer.svelte';
     import type { TravelRecord } from '$lib/shared/api/types';
-    import LottieLoader from '$lib/shared/ui/loader/LottieLoader.svelte';
+    import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
 
     let type: string = '';
     let spd: string = '';
@@ -262,10 +262,8 @@
     <!-- Document Viewer Area -->
     <div class="flex-1 overflow-hidden relative">
         {#if isGeneratingPdf && !pdfUrl}
-            <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-20">
-                <LottieLoader size="64px" />
-                <p class="text-slate-600 font-medium mt-6">Sedang menyiapkan pratinjau PDF...</p>
-                <p class="text-slate-400 text-sm mt-2">Ini mungkin memakan waktu beberapa detik karena merender via LibreOffice.</p>
+            <div class="absolute inset-0 flex items-center justify-center bg-[#F7F3EB] z-20 p-6 overflow-y-auto">
+                <SkeletonPage variant="document" />
             </div>
         {/if}
 

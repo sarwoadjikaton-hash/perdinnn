@@ -123,7 +123,7 @@
 
 <div class="space-y-5 pb-20 w-full">
     <div
-        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#e6e3dc]"
+        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE]"
     >
         <div>
             <p class="text-xs font-medium text-slate-500">Dinas Dalam Kota</p>
@@ -179,13 +179,13 @@
                     type="text"
                     bind:value={searchQuery}
                     placeholder="Cari ID Dalkot, kegiatan, lokasi, atau nama petugas..."
-                    class="w-full h-10 rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-sm text-slate-800 focus:bg-white focus:border-[#14378c] focus:outline-none"
+                    class="w-full h-10 rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-sm text-slate-800 focus:bg-white focus:border-[#1B2856] focus:outline-none"
                 />
             </div>
             <select
                 bind:value={statusFilter}
                 aria-label="Filter status laporan"
-                class="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:border-[#14378c] focus:outline-none"
+                class="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:border-[#1B2856] focus:outline-none"
             >
                 <option value="all">Semua Status Laporan</option>
                 <option value="Pending">Belum Lapor / Draft</option>
@@ -196,19 +196,19 @@
                     type="date"
                     bind:value={startDate}
                     aria-label="Tanggal mulai"
-                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#14378c] focus:outline-none"
+                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#1B2856] focus:outline-none"
                 />
                 <input
                     type="date"
                     bind:value={endDate}
                     aria-label="Tanggal selesai"
-                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#14378c] focus:outline-none"
+                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#1B2856] focus:outline-none"
                 />
             </div>
             <select
                 bind:value={sortOption}
                 aria-label="Urutkan"
-                class="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:border-[#14378c] focus:outline-none"
+                class="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:border-[#1B2856] focus:outline-none"
             >
                 <option value="date-desc">Tanggal Terbaru</option>
                 <option value="date-asc">Tanggal Terlama</option>
@@ -218,22 +218,22 @@
 
     <!-- Table -->
     <div
-        class="rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col"
+        class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col"
     >
         <div class="overflow-x-auto w-full relative min-h-[380px]">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
                 <thead
-                    class="bg-[#f8f7f4] sticky top-0 z-10 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]"
+                    class="bg-[#F7F3EB] sticky top-0 z-10 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]"
                 >
                     <tr>
-                        <th class="min-w-[128px] font-medium px-4 py-3 bg-[#f8f7f4]">ID Dalkot</th>
-                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#f8f7f4]">Kegiatan &amp; Lokasi</th>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">Tanggal</th>
-                        <th class="min-w-[144px] font-medium px-4 py-3 bg-[#f8f7f4]">Status Laporan</th>
-                        <th class="w-[164px] min-w-[164px] font-medium text-center px-4 py-3 bg-[#f8f7f4]">Aksi</th>
+                        <th class="min-w-[128px] font-medium px-4 py-3 bg-[#F7F3EB]">ID Dalkot</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F7F3EB]">Kegiatan &amp; Lokasi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">Tanggal</th>
+                        <th class="min-w-[144px] font-medium px-4 py-3 bg-[#F7F3EB]">Status Laporan</th>
+                        <th class="w-[164px] min-w-[164px] font-medium text-center px-4 py-3 bg-[#F7F3EB]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#f2f0eb]">
+                <tbody class="divide-y divide-[#EFE9DE]">
                     {#if loading}
                         <tr>
                             <td colspan="5" class="p-0">
@@ -242,7 +242,7 @@
                         </tr>
                     {:else if filteredRows.length === 0}
                         <tr>
-                            <td colspan="5" class="p-12 text-center text-[#78716c] w-full">
+                            <td colspan="5" class="p-12 text-center text-[#6E7894] w-full">
                                 <EmptyState />
                             </td>
                         </tr>
@@ -251,34 +251,34 @@
                             {@const repStatus = getReportCompletionStatus(row)}
                             {@const totalNominal = Number(row.totalSPJAmount || 0) + Number(row.totalRiilAmount || 0)}
                             <tr
-                                class="hover:bg-[#f8f7f4]/70 transition-colors bg-white"
+                                class="hover:bg-[#F7F3EB]/70 transition-colors bg-white"
                             >
                                 <td class="px-4 py-3.5 align-top">
-                                    <div class="font-mono text-[13px] font-semibold text-[#1c1917] tabular-nums whitespace-nowrap">
+                                    <div class="font-mono text-[13px] font-semibold text-[#1B2856] tabular-nums whitespace-nowrap">
                                         {row.businessId}
                                     </div>
-                                    <div class="mt-1 text-[11px] font-medium text-[#14378c] leading-snug">
+                                    <div class="mt-1 text-[11px] font-medium text-[#1B2856] leading-snug">
                                         {row.category}
                                     </div>
-                                    <div class="mt-1 font-mono text-[11px] text-[#57534e] tabular-nums whitespace-nowrap">
+                                    <div class="mt-1 font-mono text-[11px] text-[#4A5575] tabular-nums whitespace-nowrap">
                                         {formatRupiah(totalNominal)}
                                     </div>
                                 </td>
                                 <td class="px-4 py-3.5 align-top max-w-[300px]">
-                                    <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">
+                                    <div class="font-medium text-[#1B2856] text-[13px] leading-snug line-clamp-2">
                                         {row.activityName}
                                     </div>
                                     {#if row.accompaniedOfficial}
-                                        <div class="text-[11px] text-[#57534e] mt-1 truncate" title={row.accompaniedOfficial}>
-                                            <span class="text-[#78716c]">Pimpinan:</span> {row.accompaniedOfficial}
+                                        <div class="text-[11px] text-[#4A5575] mt-1 truncate" title={row.accompaniedOfficial}>
+                                            <span class="text-[#6E7894]">Pimpinan:</span> {row.accompaniedOfficial}
                                         </div>
                                     {/if}
-                                    <div class="text-[11px] text-[#78716c] mt-1 flex items-center gap-1.5">
-                                        <MapPin size={12} class="text-[#78716c] shrink-0" />
+                                    <div class="text-[11px] text-[#6E7894] mt-1 flex items-center gap-1.5">
+                                        <MapPin size={12} class="text-[#6E7894] shrink-0" />
                                         <span class="truncate">{row.location} • {formatDalkotParticipantCount(row.officers, row.accompaniedOfficial)}</span>
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 align-top text-xs text-[#57534e] whitespace-nowrap font-mono tabular-nums">
+                                <td class="px-4 py-3.5 align-top text-xs text-[#4A5575] whitespace-nowrap font-mono tabular-nums">
                                     {formatDate(row.serviceDate)}
                                 </td>
                                 <td class="px-4 py-3.5 align-top whitespace-nowrap">
@@ -287,14 +287,14 @@
                                             class="inline-flex items-center gap-1.5 text-xs font-medium {repStatus === 'Completed'
                                                 ? 'text-emerald-700'
                                                 : repStatus === 'Draft'
-                                                    ? 'text-[#14378c]'
+                                                    ? 'text-[#1B2856]'
                                                     : 'text-amber-700'}"
                                         >
                                             <span
                                                 class="h-1.5 w-1.5 rounded-full {repStatus === 'Completed'
                                                     ? 'bg-emerald-600'
                                                     : repStatus === 'Draft'
-                                                        ? 'bg-[#14378c]'
+                                                        ? 'bg-[#1B2856]'
                                                         : 'bg-amber-500'}"
                                             ></span>
                                             {repStatus === 'Completed'
@@ -308,7 +308,7 @@
                                                 ? 'text-emerald-700/80'
                                                 : row.status === 'Ditolak'
                                                     ? 'text-red-600'
-                                                    : 'text-[#78716c]'}"
+                                                    : 'text-[#6E7894]'}"
                                         >
                                             {row.status === 'Sukses'
                                                 ? 'Disetujui'
@@ -325,7 +325,7 @@
                                             title="Cetak Rincian Biaya"
                                             aria-label={`Cetak Rincian Biaya ${row.businessId}`}
                                             on:click={() => printRincianBiaya(row)}
-                                            class="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-blue-200 bg-blue-50/70 text-[#14378c] hover:bg-blue-100 transition-colors cursor-pointer"
+                                            class="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-blue-200 bg-blue-50/70 text-[#1B2856] hover:bg-blue-100 transition-colors cursor-pointer"
                                         >
                                             <ReceiptText size={14} />
                                         </button>
@@ -334,7 +334,7 @@
                                             title="Cetak Daftar Penerimaan"
                                             aria-label={`Cetak Daftar Penerimaan ${row.businessId}`}
                                             on:click={() => printDaftarPenerimaan(row)}
-                                            class="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#14378c] transition-colors cursor-pointer"
+                                            class="inline-grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#1B2856] transition-colors cursor-pointer"
                                         >
                                             <FileText size={14} />
                                         </button>
@@ -351,8 +351,8 @@
                                             <button
                                                 type="button"
                                                 class="px-3 py-1.5 rounded-lg text-[11px] font-semibold shadow-xs transition-colors border inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer {repStatus === 'Completed' || $userStore.role === 'kasubag'
-                                                    ? 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-[#14378c]'
-                                                    : 'bg-[#14378c] border-[#14378c] hover:bg-[#0f2b70] text-white'}"
+                                                    ? 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-[#1B2856]'
+                                                    : 'bg-[#1B2856] border-[#1B2856] hover:bg-[#131D42] text-white'}"
                                             >
                                                 <FileText size={13} />
                                                 {$userStore.role === 'kasubag'

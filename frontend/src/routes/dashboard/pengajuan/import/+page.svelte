@@ -128,7 +128,7 @@
                     </button>
                     
                     {#if selectedFile}
-                        <button type="button" class="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center shadow-sm  text-sm disabled:opacity-70 disabled:cursor-not-allowed" on:click={handleUpload} disabled={isUploading}>
+                        <button type="button" class="px-5 py-2.5 bg-[#1B2856] text-white rounded-lg hover:bg-[#131D42] transition-colors font-medium flex items-center shadow-sm  text-sm disabled:opacity-70 disabled:cursor-not-allowed" on:click={handleUpload} disabled={isUploading}>
                             {#if isUploading}
                                 <LottieLoader size="32px" className="brightness-0 invert -ml-1" />
                                 Mengunggah...
@@ -185,7 +185,7 @@
                     <a href="/dashboard/pengajuan" class="px-4 py-2 border border-slate-300 text-slate-700 hover:bg-slate-100 rounded-lg text-sm font-medium transition-colors">
                         Lihat Data Pengajuan
                     </a>
-                    <button class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-sm font-medium shadow-sm transition-colors" on:click={resetForm}>
+                    <button class="px-4 py-2 bg-[#1B2856] text-white hover:bg-[#131D42] rounded-lg text-sm font-medium shadow-sm transition-colors" on:click={resetForm}>
                         Impor Berkas Lain
                     </button>
                 </div>

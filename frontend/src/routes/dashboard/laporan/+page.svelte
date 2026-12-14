@@ -1,6 +1,5 @@
 <script>
     import { paginatedRecordsStore, paginatedMetadataStore, loadPaginatedRecords, updateRecord, isFetchingRecords } from '$lib/features/pengajuan/store';
-    import LottieLoader from '$lib/shared/ui/loader/LottieLoader.svelte';
     import { onMount, onDestroy } from 'svelte';
     import { userStore } from '$lib/features/auth/store';
     import { getInitials, getStatusBadge, toTitleCase, cn, formatLocations } from '$lib/shared/utils/utils';
@@ -205,7 +204,7 @@
 <svelte:window on:scroll|passive={handleWindowScroll} />
 
 <div class="space-y-5 pb-20 w-full">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#e6e3dc]">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE]">
         <div>
             <p class="text-xs font-medium text-slate-500">Dinas Luar Kota</p>
             <h1 class="mt-1 text-2xl font-semibold text-slate-900 tracking-tight">Laporan &amp; Berkas Perjadin</h1>
@@ -253,27 +252,27 @@
         />
     </div>
 
-    <div class="rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
+    <div class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
         <!-- NATIVE SCROLL CONTAINER -->
         <div class="overflow-x-auto w-full relative min-h-[400px]">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
-                <thead class="bg-[#f8f7f4] sticky top-0 z-20 border-b border-[#e6e3dc] text-xs font-medium text-[#57534e]">
+                <thead class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]">
                     <tr>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
-                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#f8f7f4]">Tujuan &amp; Lokasi</th>
-                        <th class="min-w-[136px] font-medium px-4 py-3 bg-[#f8f7f4]">Tanggal</th>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#f8f7f4]">Status Laporan</th>
-                        <th class="w-[152px] min-w-[152px] font-medium text-center px-4 py-3 bg-[#f8f7f4]">Aksi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F7F3EB]">Tujuan &amp; Lokasi</th>
+                        <th class="min-w-[136px] font-medium px-4 py-3 bg-[#F7F3EB]">Tanggal</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">Status Laporan</th>
+                        <th class="w-[152px] min-w-[152px] font-medium text-center px-4 py-3 bg-[#F7F3EB]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#f2f0eb]">
+                <tbody class="divide-y divide-[#EFE9DE]">
                     {#if displayRecords.length === 0}
                         <tr>
                             <td colspan="5" class="p-0">
                                 {#if $isFetchingRecords}
                                     <SkeletonTable rows={8} />
                                 {:else}
-                                    <div class="p-12 text-center text-[#78716c] w-full">
+                                    <div class="p-12 text-center text-[#6E7894] w-full">
                                         <EmptyState />
                                     </div>
                                 {/if}
@@ -281,38 +280,38 @@
                         </tr>
                     {:else}
                         {#each displayRecords as record (record.spd)}
-                                <tr class="hover:bg-[#f8f7f4]/70 transition-colors bg-white">
+                                <tr class="hover:bg-[#F7F3EB]/70 transition-colors bg-white">
                                     <td class="px-4 py-3.5 align-top">
-                                        <div class="font-mono text-[13px] font-semibold text-[#1c1917] tabular-nums whitespace-nowrap">{record.spd}</div>
-                                        <div class="mt-1 text-[11px] font-medium capitalize text-[#14378c]">
+                                        <div class="font-mono text-[13px] font-semibold text-[#1B2856] tabular-nums whitespace-nowrap">{record.spd}</div>
+                                        <div class="mt-1 text-[11px] font-medium capitalize text-[#1B2856]">
                                             {record.type ? record.type.replace(/_/g, ' ') : 'Luar Kota'}
                                         </div>
-                                        <div class="mt-1 text-[11px] text-[#78716c]">
+                                        <div class="mt-1 text-[11px] text-[#6E7894]">
                                             {formatParticipantCount(groupedRecordsMap[record.spd] || [record])}
                                         </div>
                                     </td>
                                     <td class="px-4 py-3.5 align-top max-w-[300px]">
-                                        <div class="font-medium text-[#1c1917] text-[13px] leading-snug line-clamp-2">
+                                        <div class="font-medium text-[#1B2856] text-[13px] leading-snug line-clamp-2">
                                             {record.stakeholder ? `${record.purpose} ${record.stakeholder}` : record.purpose}
                                         </div>
                                         {#if record.agenda}
-                                        <div class="text-[11px] text-[#57534e] mt-1 truncate">
-                                            <span class="text-[#78716c]">Agenda:</span> {record.agenda}
+                                        <div class="text-[11px] text-[#4A5575] mt-1 truncate">
+                                            <span class="text-[#6E7894]">Agenda:</span> {record.agenda}
                                         </div>
                                         {/if}
-                                        <div class="text-[11px] text-[#78716c] mt-1 flex items-center gap-1.5">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#78716c] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <div class="text-[11px] text-[#6E7894] mt-1 flex items-center gap-1.5">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#6E7894] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                             </svg>
                                             <span class="truncate">{formatLocations(record)}</span>
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3.5 align-top text-xs text-[#57534e] font-mono tabular-nums">
+                                    <td class="px-4 py-3.5 align-top text-xs text-[#4A5575] font-mono tabular-nums">
                                         <div class="whitespace-nowrap">
                                             {new Date(record.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric'})}
                                         </div>
-                                        <div class="text-[#78716c] my-0.5 text-[10px] font-sans">s/d</div>
+                                        <div class="text-[#6E7894] my-0.5 text-[10px] font-sans">s/d</div>
                                         <div class="whitespace-nowrap">
                                             {new Date(record.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric'})}
                                         </div>
@@ -320,11 +319,11 @@
                                     <td class="px-4 py-3.5 align-top whitespace-nowrap">
                                         <span class={cn("inline-flex items-center gap-1.5 text-xs font-medium",
                                             record.reportStatus === 'Completed' ? "text-emerald-700" :
-                                            record.reportStatus === 'Draft' ? "text-[#14378c]" :
+                                            record.reportStatus === 'Draft' ? "text-[#1B2856]" :
                                             "text-amber-700")}>
                                             <span class={cn("h-1.5 w-1.5 rounded-full",
                                                 record.reportStatus === 'Completed' ? "bg-emerald-600" :
-                                                record.reportStatus === 'Draft' ? "bg-[#14378c]" :
+                                                record.reportStatus === 'Draft' ? "bg-[#1B2856]" :
                                                 "bg-amber-500")}></span>
                                             {record.reportStatus === 'Completed' ? 'Selesai' :
                                              record.reportStatus === 'Draft' ? 'Draft' : 'Pending'}
@@ -338,7 +337,7 @@
                                                         class={cn("w-full px-2 py-1.5 rounded-lg text-[11px] font-medium shadow-sm transition-colors border flex items-center justify-center gap-1.5 whitespace-nowrap", 
                                                             record.reportStatus === 'Completed' || $userStore.role === 'kasubag'
                                                             ? "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-blue-600" 
-                                                            : "bg-[#14378c] border-[#14378c] hover:bg-[#0f2b70] text-white")}
+                                                            : "bg-[#1B2856] border-[#1B2856] hover:bg-[#131D42] text-white")}
                                                     >
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -354,11 +353,8 @@
                         
                         {#if $isFetchingRecords && currentCursor}
                             <tr>
-                                <td colspan="5" class="p-6 text-center">
-                                    <div class="flex items-center justify-center gap-1">
-                                        <LottieLoader size="32px" />
-                                        <span class="text-sm text-slate-500">Memuat data selanjutnya...</span>
-                                    </div>
+                                <td colspan="5" class="p-0">
+                                    <SkeletonTable rows={2} compact={true} />
                                 </td>
                             </tr>
                         {/if}
@@ -379,7 +375,7 @@
         {#if selectedDetailRecord}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-lg transition-colors duration-300 flex flex-col h-full relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-600"></div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#1B2856]"></div>
                     <div class="flex items-center gap-3 mb-4 md:mb-5 pb-3 border-b border-slate-100/80 relative z-10">
                         <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -416,9 +412,9 @@
                 </div>
 
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-lg transition-colors duration-300 flex flex-col h-full relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-indigo-600"></div>
+                    <div class="absolute top-0 left-0 w-full h-1 bg-[#1B2856]"></div>
                     <div class="flex items-center gap-3 mb-4 md:mb-5 pb-3 border-b border-slate-100/80 relative z-10">
-                        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
+                        <div class="p-2.5 bg-indigo-50 text-[#1B2856] rounded-xl border border-indigo-100">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
                         </div>
                         <h4 class="text-xs font-bold text-slate-700 ">Tim</h4>

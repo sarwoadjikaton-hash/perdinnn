@@ -244,7 +244,7 @@
                         <Button
                             type="submit"
                             disabled={!canSubmit}
-                            class="w-full text-sm font-semibold h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+                            class="w-full text-sm font-semibold h-12 rounded-xl bg-[#1B2856] hover:bg-[#131D42] text-white shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
                         >
                             {#if isLoading}
                                 <LottieLoader size="36px" className="brightness-0 invert -ml-1" />

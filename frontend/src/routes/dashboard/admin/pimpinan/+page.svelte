@@ -314,7 +314,7 @@
         </div>
 
         {#if canManagePimpinan}
-            <Button on:click={openAddModal} class="bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center gap-2">
+            <Button on:click={openAddModal} class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-sm flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -389,28 +389,28 @@
             <span class="text-xs font-medium text-slate-500 whitespace-nowrap">Filter Jabatan:</span>
             <button
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'all' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'all' ? 'bg-[#1B2856] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
                 on:click={() => selectedJabatanFilter = 'all'}
             >
                 Semua
             </button>
             <button
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'sekjen' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'sekjen' ? 'bg-[#1B2856] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
                 on:click={() => selectedJabatanFilter = 'sekjen'}
             >
                 Sekjen
             </button>
             <button
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'stafsus' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'stafsus' ? 'bg-[#1B2856] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
                 on:click={() => selectedJabatanFilter = 'stafsus'}
             >
                 Staf Khusus
             </button>
             <button
                 type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'sahli' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap {selectedJabatanFilter === 'sahli' ? 'bg-[#1B2856] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
                 on:click={() => selectedJabatanFilter = 'sahli'}
             >
                 Staf Ahli
@@ -420,12 +420,12 @@
 
     <!-- Content / Cards Grid -->
     {#if isLoading}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {#each Array(6) as _}
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 animate-pulse space-y-4">
-                    <div class="h-4 bg-slate-200 rounded w-1/3"></div>
-                    <div class="h-6 bg-slate-200 rounded w-2/3"></div>
-                    <div class="h-20 bg-slate-100 rounded"></div>
+                <div class="bg-white p-5 rounded-xl border border-[#E4DCCE] space-y-3.5">
+                    <div class="skeleton-shimmer h-3.5 rounded w-1/3"></div>
+                    <div class="skeleton-shimmer h-5 rounded w-2/3"></div>
+                    <div class="skeleton-shimmer h-16 rounded-lg"></div>
                 </div>
             {/each}
         </div>
@@ -587,7 +587,7 @@
             <select
                 id="pimpinan-jabatan"
                 bind:value={pimpinanForm.jabatan}
-                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#FF7A1A] focus:outline-none focus:ring-1 focus:ring-[#FF7A1A]"
             >
                 {#each jabatanOptions as opt}
                     <option value={opt}>{opt}</option>
@@ -677,7 +677,7 @@
             <Button type="button" variant="outline" on:click={() => isPimpinanModalOpen = false}>
                 Batal
             </Button>
-            <Button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+            <Button type="submit" class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-sm">
                 {isEditingPimpinan ? 'Simpan Perubahan' : 'Tambah Pimpinan'}
             </Button>
         </div>
@@ -737,7 +737,7 @@
             <Button type="button" variant="outline" on:click={() => isAddPendampingModalOpen = false}>
                 Batal
             </Button>
-            <Button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+            <Button type="submit" class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-sm">
                 Tambahkan
             </Button>
         </div>

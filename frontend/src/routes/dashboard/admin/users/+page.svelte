@@ -199,14 +199,14 @@
 </script>
 
 <div class="space-y-6 pb-20">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white px-6 py-5 rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white px-6 py-5 rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div>
             <p class="text-xs font-medium text-slate-500">Administrasi</p>
             <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Manajemen Pengguna</h2>
             <p class="mt-1 text-sm text-slate-500">Daftar akun pegawai dan peran akses di SIPERDIN</p>
         </div>
         <div class="flex items-center space-x-2 w-full md:w-auto">
-            <Button on:click={openAddModal} class="h-10 rounded-lg bg-[#14378c] hover:bg-[#0f2b70] text-white font-medium px-4">
+            <Button on:click={openAddModal} class="h-10 rounded-lg bg-[#1B2856] hover:bg-[#131D42] text-white font-medium px-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4" />
                 </svg>
@@ -237,37 +237,40 @@
         <!-- Card Grid View (Responsive) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {#if $isFetchingUsers && $usersStore.length === 0}
-                {#each Array(8) as _}
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3 relative animate-pulse">
+                {#each Array(8) as _, i}
+                    <div
+                        class="bg-white p-5 rounded-xl border border-[#E4DCCE] shadow-xs space-y-3 relative"
+                        style="opacity: {Math.max(0.5, 1 - i * 0.05)};"
+                    >
                         <div class="absolute top-4 right-4 flex gap-2">
-                             <div class="h-4 w-4 bg-slate-200 rounded"></div>
-                             <div class="h-4 w-4 bg-slate-200 rounded"></div>
+                             <div class="h-4 w-4 skeleton-shimmer rounded"></div>
+                             <div class="h-4 w-4 skeleton-shimmer rounded"></div>
                         </div>
                         <div>
-                            <div class="h-5 bg-slate-200 rounded w-3/4 mb-2"></div>
-                            <div class="h-3 bg-slate-100 rounded w-1/2 mt-1 mb-2"></div>
-                            
+                            <div class="h-5 skeleton-shimmer rounded w-3/4 mb-2"></div>
+                            <div class="h-3 skeleton-shimmer rounded w-1/2 mt-1 mb-2"></div>
+
                             <div class="grid grid-cols-2 gap-y-3 gap-x-4 mt-3">
                                 <div>
-                                    <div class="h-2 bg-slate-200 rounded w-8 mb-1"></div>
-                                    <div class="h-3 bg-slate-200 rounded w-16"></div>
+                                    <div class="h-2.5 skeleton-shimmer rounded w-10 mb-1.5"></div>
+                                    <div class="h-3 skeleton-shimmer rounded w-16"></div>
                                 </div>
                                 <div>
-                                    <div class="h-2 bg-slate-200 rounded w-16 mb-1"></div>
-                                    <div class="h-3 bg-slate-200 rounded w-12"></div>
+                                    <div class="h-2.5 skeleton-shimmer rounded w-16 mb-1.5"></div>
+                                    <div class="h-3 skeleton-shimmer rounded w-12"></div>
                                 </div>
                                 <div class="col-span-2">
-                                    <div class="h-2 bg-slate-200 rounded w-24 mb-1"></div>
-                                    <div class="h-3 bg-slate-200 rounded w-full"></div>
-                                    <div class="h-3 bg-slate-100 rounded w-3/4 mt-1"></div>
+                                    <div class="h-2.5 skeleton-shimmer rounded w-24 mb-1.5"></div>
+                                    <div class="h-3 skeleton-shimmer rounded w-full"></div>
+                                    <div class="h-3 skeleton-shimmer rounded w-3/4 mt-1.5"></div>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex gap-4 items-center justify-between border-t border-slate-100 pt-3 mt-2">
-                             <div class="h-5 bg-slate-200 rounded-full w-20"></div>
+                        <div class="flex gap-4 items-center justify-between border-t border-[#f0ede6] pt-3 mt-2">
+                             <div class="h-5 skeleton-shimmer rounded-full w-20"></div>
                              <div class="flex items-center gap-1.5">
-                                 <div class="h-4 w-4 bg-slate-200 rounded"></div>
-                                 <div class="h-3 bg-slate-200 rounded w-24"></div>
+                                 <div class="h-4 w-4 skeleton-shimmer rounded"></div>
+                                 <div class="h-3 skeleton-shimmer rounded w-24"></div>
                              </div>
                         </div>
                     </div>
@@ -325,7 +328,7 @@
                                 user.role === 'super_admin' ? "bg-purple-50 text-purple-700 border border-purple-100" :
                                 user.role === 'tim_keuangan' ? "bg-emerald-50 text-emerald-700 border border-emerald-100" :
                                 user.role === 'kasubag' ? "bg-amber-50 text-amber-700 border border-amber-100" :
-                                user.role === 'pimpinan' ? "bg-indigo-50 text-indigo-700 border border-indigo-100" :
+                                user.role === 'pimpinan' ? "bg-indigo-50 text-[#1B2856] border border-indigo-100" :
                                 "bg-blue-50 text-blue-700 border border-blue-100")}>
                                 {user.role === 'tim_keuangan' ? 'Tim Keuangan' : user.role === 'protokol' ? 'Staf / Protokol' : user.role}
                             </span>
@@ -390,7 +393,7 @@
                             </button>
                             {#each Array(totalPages) as _, i}
                                 {#if totalPages <= 7 || (i === 0 || i === totalPages - 1 || (i >= currentPage - 2 && i <= currentPage))}
-                                    <button on:click={() => currentPage = i + 1} class="relative inline-flex items-center px-4 py-2 text-sm font-semibold {currentPage === i + 1 ? 'z-10 bg-blue-600 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600' : 'text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0'}">
+                                    <button on:click={() => currentPage = i + 1} class="relative inline-flex items-center px-4 py-2 text-sm font-semibold {currentPage === i + 1 ? 'z-10 bg-[#1B2856] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]' : 'text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0'}">
                                         {i + 1}
                                     </button>
                                 {:else if i === 1 || i === totalPages - 2}
@@ -493,7 +496,7 @@
 
         <DialogFooter class="border-t border-slate-100 pt-4 flex justify-end gap-2">
             <Button variant="outline" on:click={() => isModalOpen = false}>Batal</Button>
-            <Button class="bg-blue-600 hover:bg-blue-700 text-white" on:click={confirmSubmit}>Simpan</Button>
+            <Button class="bg-[#1B2856] hover:bg-[#131D42] text-white" on:click={confirmSubmit}>Simpan</Button>
         </DialogFooter>
     </Dialog>
 

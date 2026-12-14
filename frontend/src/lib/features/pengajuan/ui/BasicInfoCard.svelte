@@ -117,7 +117,7 @@
                 <span class="inline-flex items-center px-3 border border-r-0 border-slate-300 bg-slate-100 text-slate-500 text-sm rounded-l-md h-11">
                     ID-SPJ-
                 </span>
-                <Input type="number" min="1" bind:value={spdNumberInput} placeholder="Cth: 005" disabled={readonly} class="flex-1 rounded-none rounded-r-md h-11 border-slate-300 focus:ring-blue-500 focus:border-blue-500 {readonly ? 'bg-slate-50 opacity-70 cursor-not-allowed' : ''}" />
+                <Input type="number" min="1" bind:value={spdNumberInput} placeholder="Cth: 005" disabled={readonly} class="flex-1 rounded-none rounded-r-md h-11 border-slate-300 focus:ring-[#FF7A1A] focus:border-[#FF7A1A] {readonly ? 'bg-slate-50 opacity-70 cursor-not-allowed' : ''}" />
             </div>
             <p class="text-[10px] text-slate-400">Hanya angka. Isi jika ingin menentukan nomor urut secara manual.</p>
         </div>
@@ -143,7 +143,7 @@
                             <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         <div class="flex text-sm text-slate-600 justify-center flex-col sm:flex-row items-center gap-1">
-                            <span class="relative cursor-pointer rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
+                            <span class="relative cursor-pointer rounded-md font-medium text-[#1B2856] hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
                                 <span>Unggah file</span>
                                 <input id="file-upload" name="file-upload" type="file" class="sr-only" bind:this={fileInput} on:change={handleFileSelect} disabled={readonly} accept=".pdf,.jpg,.jpeg,.png">
                             </span>

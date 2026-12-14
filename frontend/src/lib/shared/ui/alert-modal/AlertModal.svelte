@@ -24,6 +24,6 @@
     </DialogHeader>
     
     <DialogFooter class="border-t border-slate-100 pt-4 flex justify-end">
-        <Button class="bg-blue-600 hover:bg-blue-700 text-white shadow-lg min-w-[80px]" on:click={handleClose}>{buttonText}</Button>
+        <Button class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-lg min-w-[80px]" on:click={handleClose}>{buttonText}</Button>
     </DialogFooter>
 </Dialog>

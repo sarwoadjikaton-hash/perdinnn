@@ -1,9 +1,10 @@
 <script>
     import { userStore, logout } from '$lib/features/auth/store';
-    import { goto } from '$app/navigation';
+    import { goto, afterNavigate } from '$app/navigation';
     import { onMount, onDestroy } from 'svelte';
     import { browser } from '$app/environment';
     import { page, navigating } from '$app/stores';
+    import { openMobileStack } from '$lib/shared/stores/mobile-nav';
     import ChangePasswordModal from '$lib/features/auth/ui/ChangePasswordModal.svelte';
     import EditProfileModal from '$lib/features/auth/ui/EditProfileModal.svelte';
     import NotificationBell from '$lib/shared/ui/layout/NotificationBell.svelte';
@@ -12,6 +13,45 @@
 
     let isProfileMenuOpen = false;
     let isEditProfileVisible = false;
+    let pageSlideClass = '';
+    let slideParity = false;
+
+    /** @param {string} pathname */
+    function getNavTabIndex(pathname) {
+        const path = (pathname || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+        if (path === '/dashboard') return 0;
+        if (path.startsWith('/dashboard/agenda-pimpinan')) return 1;
+        if (
+            path.startsWith('/dashboard/pengajuan/new') ||
+            path.startsWith('/dashboard/dalkot/pengajuan') ||
+            path.startsWith('/dashboard/luar-negeri/pengajuan')
+        ) {
+            return 2;
+        }
+        if (
+            path.startsWith('/dashboard/admin/pimpinan') ||
+            path.startsWith('/dashboard/admin/surat-tugas') ||
+            path.startsWith('/dashboard/admin/settings') ||
+            path.startsWith('/dashboard/admin/users') ||
+            path.startsWith('/dashboard/chatbot')
+        ) {
+            return 4;
+        }
+        return 3;
+    }
+
+    afterNavigate(({ from, to }) => {
+        if (!browser || !from?.url || !to?.url) return;
+        const fromPath = from.url.pathname.replace(/\/+$/, '') || '/';
+        const toPath = to.url.pathname.replace(/\/+$/, '') || '/';
+        if (fromPath === toPath) return;
+
+        const fromIdx = getNavTabIndex(fromPath);
+        const toIdx = getNavTabIndex(toPath);
+        const dir = toIdx < fromIdx ? 'left' : 'right';
+        slideParity = !slideParity;
+        pageSlideClass = `ios-slide-from-${dir}-${slideParity ? 'a' : 'b'}`;
+    });
 
     function handleProfileOutsideClick(e) {
         if (isProfileMenuOpen && !e.target.closest('.profile-menu-wrapper')) {
@@ -33,6 +73,83 @@
         isProfileMenuOpen = false;
         await logout();
         goto('/login');
+    }
+
+    $: normalizedPath = ($page.url?.pathname || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+
+    /**
+     * Resolve exact hierarchical back target for mobile Stack Navigation.
+     * Returns null on root bottom-nav tabs (Beranda & Agenda Pimpinan).
+     * @param {string} path
+     * @returns {null | { label: string; kind: 'stack'; sheet: 'operasional' | 'administrasi'; groupId: string | null } | { label: string; kind: 'route'; href: string }}
+     */
+    function getMobileBackTarget(path) {
+        if (path === '/dashboard' || path.startsWith('/dashboard/agenda-pimpinan')) {
+            return null;
+        }
+        // Deep detail routes -> return to their parent list route
+        if (path.startsWith('/dashboard/dalkot/laporan/')) {
+            return { label: 'Laporan & Berkas', kind: 'route', href: '/dashboard/dalkot/laporan' };
+        }
+        if (path.startsWith('/dashboard/dalkot/rekap/')) {
+            return { label: 'Rekapitulasi Dalkot', kind: 'route', href: '/dashboard/dalkot/rekap' };
+        }
+        if (path.startsWith('/dashboard/laporan/')) {
+            return { label: 'Laporan & Berkas', kind: 'route', href: '/dashboard/laporan' };
+        }
+        // Pengajuan forms -> return to their respective list or Beranda
+        if (path === '/dashboard/dalkot/pengajuan') {
+            return { label: 'Dinas Dalam Kota', kind: 'stack', sheet: 'operasional', groupId: 'dalkot' };
+        }
+        if (path === '/dashboard/luar-negeri/pengajuan') {
+            return { label: 'Dinas Luar Negeri', kind: 'stack', sheet: 'operasional', groupId: 'luar-negeri' };
+        }
+        if (path.startsWith('/dashboard/pengajuan/new')) {
+            return { label: 'Dinas Luar Kota', kind: 'stack', sheet: 'operasional', groupId: 'luar-kota' };
+        }
+        // Perdin & GUP menu pages -> return directly to their Stack Nav category
+        if (path === '/dashboard/dalkot' || path === '/dashboard/dalkot/laporan' || path === '/dashboard/dalkot/rekap') {
+            return { label: 'Dinas Dalam Kota', kind: 'stack', sheet: 'operasional', groupId: 'dalkot' };
+        }
+        if (path === '/dashboard/pengajuan' || path === '/dashboard/laporan' || path.startsWith('/dashboard/pengajuan/')) {
+            return { label: 'Dinas Luar Kota', kind: 'stack', sheet: 'operasional', groupId: 'luar-kota' };
+        }
+        if (path === '/dashboard/luar-negeri' || path === '/dashboard/luar-negeri/laporan' || path.startsWith('/dashboard/luar-negeri/')) {
+            return { label: 'Dinas Luar Negeri', kind: 'stack', sheet: 'operasional', groupId: 'luar-negeri' };
+        }
+        if (
+            path.startsWith('/dashboard/admin/perdin') ||
+            path.startsWith('/dashboard/keuangan/')
+        ) {
+            return { label: 'Verifikasi & Keuangan', kind: 'stack', sheet: 'operasional', groupId: 'keuangan' };
+        }
+        if (path.startsWith('/dashboard/gup')) {
+            return { label: 'Belanja Operasional', kind: 'stack', sheet: 'operasional', groupId: 'gup' };
+        }
+        // Administrasi menu pages -> return to Administrasi stack
+        if (
+            path.startsWith('/dashboard/admin/pimpinan') ||
+            path.startsWith('/dashboard/admin/surat-tugas') ||
+            path.startsWith('/dashboard/admin/settings') ||
+            path.startsWith('/dashboard/admin/users')
+        ) {
+            return { label: 'Tata Naskah & Pengaturan', kind: 'stack', sheet: 'administrasi', groupId: 'tata-naskah' };
+        }
+        if (path.startsWith('/dashboard/chatbot')) {
+            return { label: 'Administrasi', kind: 'stack', sheet: 'administrasi', groupId: null };
+        }
+        return { label: 'Beranda', kind: 'route', href: '/dashboard' };
+    }
+
+    $: mobileBackTarget = getMobileBackTarget(normalizedPath);
+
+    function handleBackNavigation() {
+        if (!browser || !mobileBackTarget) return;
+        if (mobileBackTarget.kind === 'stack') {
+            openMobileStack(mobileBackTarget.sheet, mobileBackTarget.groupId);
+            return;
+        }
+        goto(mobileBackTarget.href);
     }
 
     $: roleLabel =
@@ -151,28 +268,28 @@
 <svelte:window on:click={handleProfileOutsideClick} />
 
 {#if $userStore.loggedIn && !isForbidden}
-    <!-- Unified Top Utility Bar (Sticky app bar on mobile, clean strip on desktop) -->
-    <div class="sticky top-0 z-30 -mx-4 sm:-mx-6 mb-4 md:mb-6 flex items-center justify-between gap-3 border-b border-[#e6e3dc] bg-[#f8f7f4]/95 backdrop-blur-sm px-4 sm:px-6 py-2.5 md:static md:mx-0 md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0 md:pb-3.5 print:hidden">
-        <!-- Mobile Brand & Section Title -->
+    <!-- Unified Top Utility Bar (Identical across Dashboard & every sub-menu, persistent above mobile stack nav) -->
+    <div class="sticky top-0 z-[45] h-[calc(57px+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] -mx-4 sm:-mx-6 mb-4 md:mb-6 flex items-center justify-between gap-3 border-b border-[#1B2856]/[0.08] bg-[#F7F3EB]/72 backdrop-blur-xl px-4 sm:px-6 md:static md:z-auto md:h-auto md:pt-0 md:mx-0 md:border-[#E4DCCE] md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0 md:pb-3.5 print:hidden">
+        <!-- Mobile Brand & Section Title (Identical to Dashboard on every route) -->
         <div class="flex md:hidden items-center gap-2.5 min-w-0">
-            <a href="/dashboard" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e6e3dc] bg-white p-1">
+            <a href="/dashboard" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E4DCCE] bg-white p-1">
                 <img src="/kemnaker-ri-logo-only.webp" alt="Logo Kemnaker RI" class="h-full w-full object-contain" />
             </a>
             <div class="min-w-0">
-                <p class="truncate text-[14px] font-semibold text-[#1c1917] leading-tight">
+                <p class="truncate text-[14px] font-semibold text-[#1B2856] leading-tight">
                     {isForbidden ? 'Akses Ditolak' : currentSectionLabel}
                 </p>
-                <p class="truncate text-[11px] text-[#78716c] leading-tight mt-0.5">
+                <p class="truncate text-[11px] text-[#6E7894] leading-tight mt-0.5">
                     SIPERDIN
                 </p>
             </div>
         </div>
 
         <!-- Desktop Breadcrumb -->
-        <div class="hidden md:flex items-center gap-2 text-xs text-[#78716c]">
-            <span class="font-medium text-[#1c1917]">SIPERDIN</span>
-            <span class="text-[#d6d3cb]">/</span>
-            <span class="text-[#57534e]">{isForbidden ? 'Akses Ditolak' : currentSectionLabel}</span>
+        <div class="hidden md:flex items-center gap-2 text-xs text-[#6E7894]">
+            <span class="font-medium text-[#1B2856]">SIPERDIN</span>
+            <span class="text-[#D5CBB8]">/</span>
+            <span class="text-[#4A5575]">{isForbidden ? 'Akses Ditolak' : currentSectionLabel}</span>
         </div>
 
         <div class="ml-auto flex items-center gap-2">
@@ -183,22 +300,22 @@
                     on:click|stopPropagation={() => (isProfileMenuOpen = !isProfileMenuOpen)}
                     aria-expanded={isProfileMenuOpen}
                     aria-haspopup="menu"
-                    class="flex items-center gap-2 rounded-lg border border-[#e6e3dc] bg-white px-2.5 sm:px-3 py-1.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#f2f0eb]/60 hover:border-[#d6d3cb] transition-colors cursor-pointer"
+                    class="flex items-center gap-2 rounded-lg border border-[#E4DCCE] bg-white px-2.5 sm:px-3 py-1.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#EFE9DE]/60 hover:border-[#D5CBB8] transition-colors cursor-pointer"
                 >
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#14378c] text-[11px] font-medium text-white">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1B2856] text-[11px] font-medium text-white">
                         {getInitials($userStore.name || $userStore.role || 'US')}
                     </span>
                     <div class="hidden sm:flex items-center gap-2 leading-none">
-                        <span class="text-xs font-medium text-[#1c1917] max-w-[170px] truncate">
+                        <span class="text-xs font-medium text-[#1B2856] max-w-[170px] truncate">
                             {$userStore.name || roleLabel}
                         </span>
-                        <span class="rounded bg-[#f2f0eb] px-1.5 py-0.5 text-[11px] text-[#57534e]">
+                        <span class="rounded bg-[#EFE9DE] px-1.5 py-0.5 text-[11px] text-[#4A5575]">
                             {roleLabel}
                         </span>
                     </div>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-3.5 w-3.5 text-[#78716c] transition-transform duration-150 {isProfileMenuOpen ? 'rotate-180 text-[#14378c]' : ''}"
+                        class="h-3.5 w-3.5 text-[#6E7894] transition-transform duration-150 {isProfileMenuOpen ? 'rotate-180 text-[#1B2856]' : ''}"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -216,7 +333,7 @@
                         <!-- User Identity Header -->
                         <div class="px-4 py-3 bg-slate-50/80 border-b border-slate-100">
                             <div class="flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#14378c] text-xs font-semibold text-white">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1B2856] text-xs font-semibold text-white">
                                     {getInitials($userStore.name || $userStore.role || 'US')}
                                 </span>
                                 <div class="min-w-0 flex-1">
@@ -291,28 +408,50 @@
 {#if isForbidden}
     <ErrorView status={403} fullPage={true} />
 {:else}
-    <slot />
+    {#if $userStore.loggedIn && mobileBackTarget}
+        <!-- Hierarchical iOS Back Action right below Navbar (hidden on Beranda & Agenda Pimpinan) -->
+        <div class="mb-3 md:hidden print:hidden">
+            <button
+                type="button"
+                on:click={handleBackNavigation}
+                class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>{mobileBackTarget.label}</span>
+            </button>
+        </div>
+    {/if}
+    <div
+        class={pageSlideClass}
+        on:animationend={(e) => {
+            if (e.target === e.currentTarget) pageSlideClass = '';
+        }}
+    >
+        <slot />
+    </div>
 {/if}
 
 {#if isPasswordNotifVisible}
     <div
-        class="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#e6e3dc] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
+        class="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#E4DCCE] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
         role="status"
         aria-live="polite"
     >
         <div class="flex items-start gap-3">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f2f0eb] text-[#57534e]">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFE9DE] text-[#4A5575]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex items-start justify-between gap-2">
-                    <h4 class="text-sm font-semibold text-[#1c1917]">Ganti kata sandi bawaan</h4>
+                    <h4 class="text-sm font-semibold text-[#1B2856]">Ganti kata sandi bawaan</h4>
                     <button
                         type="button"
                         on:click={dismissPasswordNotif}
-                        class="rounded-md p-0.5 text-[#78716c] hover:bg-[#f2f0eb] hover:text-[#1c1917] transition-colors"
+                        class="rounded-md p-0.5 text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors"
                         aria-label="Tutup pemberitahuan"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -320,21 +459,21 @@
                         </svg>
                     </button>
                 </div>
-                <p class="mt-1 text-xs text-[#57534e] leading-relaxed">
+                <p class="mt-1 text-xs text-[#4A5575] leading-relaxed">
                     Akun ini masih memakai sandi awal. Sebaiknya diganti dulu supaya lebih aman.
                 </p>
                 <div class="mt-3 flex items-center gap-2">
                     <button
                         type="button"
                         on:click={openPasswordModalFromNotif}
-                        class="inline-flex items-center justify-center rounded-lg bg-[#14378c] hover:bg-[#0f2b70] px-3 py-1.5 text-xs font-medium text-white transition-colors"
+                        class="inline-flex items-center justify-center rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-3 py-1.5 text-xs font-medium text-white transition-colors"
                     >
                         Ganti sandi
                     </button>
                     <button
                         type="button"
                         on:click={dismissPasswordNotif}
-                        class="inline-flex items-center justify-center rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3 py-1.5 text-xs font-medium text-[#57534e] transition-colors"
+                        class="inline-flex items-center justify-center rounded-lg border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-3 py-1.5 text-xs font-medium text-[#4A5575] transition-colors"
                     >
                         Nanti dulu
                     </button>
@@ -370,7 +509,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background-color: #3b82f6; /* Tailwind blue-500 */
+        background-color: #FF7A1A;
         z-index: 99999;
         animation: loader-progress 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         transform-origin: left;
@@ -380,5 +519,50 @@
         0% { transform: scaleX(0); opacity: 1; }
         50% { transform: scaleX(0.7); opacity: 1; }
         100% { transform: scaleX(1); opacity: 0; }
+    }
+
+    .ios-slide-from-right-a {
+        animation: iosSlideRightA 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .ios-slide-from-right-b {
+        animation: iosSlideRightB 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .ios-slide-from-left-a {
+        animation: iosSlideLeftA 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .ios-slide-from-left-b {
+        animation: iosSlideLeftB 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    @keyframes iosSlideRightA {
+        from { opacity: 0.72; transform: translate3d(20px, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes iosSlideRightB {
+        from { opacity: 0.72; transform: translate3d(20px, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes iosSlideLeftA {
+        from { opacity: 0.72; transform: translate3d(-20px, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes iosSlideLeftB {
+        from { opacity: 0.72; transform: translate3d(-20px, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ios-slide-from-right-a,
+        .ios-slide-from-right-b,
+        .ios-slide-from-left-a,
+        .ios-slide-from-left-b {
+            animation: none;
+        }
     }
 </style>

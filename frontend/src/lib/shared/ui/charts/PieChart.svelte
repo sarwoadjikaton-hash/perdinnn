@@ -45,7 +45,7 @@
     }
 </script>
 
-<div class={embedded ? "flex flex-col h-full" : "bg-white p-5 rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col h-full"}>
+<div class={embedded ? "flex flex-col h-full" : "bg-white p-5 rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col h-full"}>
     {#if title}
         <div class="flex items-center justify-between {embedded ? 'mb-4' : 'mb-5'}">
             <div>

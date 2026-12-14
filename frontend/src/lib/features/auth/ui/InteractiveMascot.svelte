@@ -252,7 +252,7 @@
         <div class="mb-2 flex items-center gap-1.5">
             <button
                 type="button"
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/80 hover:bg-blue-600 text-white border border-white/20 backdrop-blur-md shadow-md transition-all transform hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-1"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/80 hover:bg-[#1B2856] text-white border border-white/20 backdrop-blur-md shadow-md transition-all transform hover:scale-105 active:scale-95 cursor-pointer flex items-center gap-1"
                 on:click={toggleMovementMode}
                 title="Ganti Mode Pergerakan Maskot"
             >

@@ -1,6 +1,6 @@
 <script>
     import { paginatedRecordsStore, paginatedMetadataStore, loadPaginatedRecords, updateRecord, updateMultipleRecords, isFetchingRecords } from '$lib/features/pengajuan/store';
-    import LottieLoader from '$lib/shared/ui/loader/LottieLoader.svelte';
+    import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
     import { userStore } from '$lib/features/auth/store';
     import { provincesStore, isPimpinanRecord, inferUangRepresentasi, formatParticipantCount, formatDalkotParticipantCount } from '$lib/shared/stores/master-data';
     import { findLuarNegeriRate, inferLuarNegeriGolongan, fetchCurrentUsdToIdrRate, getEffectiveUsdToIdrRate } from '$lib/shared/stores/sbm-luar-negeri';
@@ -759,16 +759,16 @@
 <svelte:window on:scroll|passive={handleWindowScroll} />
 
 <div class="space-y-6 pb-20">
-    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white px-6 py-5 rounded-xl border border-[#e6e3dc] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white px-6 py-5 rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div>
-            <p class="text-xs text-[#78716c]">Perjalanan dinas • Keuangan</p>
-            <h1 class="mt-1 text-2xl font-medium text-[#1c1917] tracking-[-0.015em]">Verifikasi &amp; rekap biaya</h1>
-            <p class="text-sm text-[#57534e] mt-1">Periksa rincian biaya perjalanan dinas, pilih sumber dana GUP/LS, lalu unduh rekap Excel</p>
+            <p class="text-xs text-[#6E7894]">Perjalanan dinas • Keuangan</p>
+            <h1 class="mt-1 text-2xl font-medium text-[#1B2856] tracking-[-0.015em]">Verifikasi &amp; rekap biaya</h1>
+            <p class="text-sm text-[#4A5575] mt-1">Periksa rincian biaya perjalanan dinas, pilih sumber dana GUP/LS, lalu unduh rekap Excel</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <a
                 href="/dashboard/keuangan/laporan"
-                class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6e3dc] bg-white px-3.5 text-xs font-medium text-[#1c1917] hover:bg-[#f2f0eb] transition-colors"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] hover:bg-[#EFE9DE] transition-colors"
             >
                 Laporan keuangan
             </a>
@@ -776,7 +776,7 @@
                 type="button"
                 disabled={isExportingExcel}
                 on:click={() => handleQuickExportExcel('single')}
-                class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6e3dc] bg-white hover:bg-[#f2f0eb] px-3.5 text-xs font-medium text-[#1c1917] transition-colors disabled:opacity-60"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-3.5 text-xs font-medium text-[#1B2856] transition-colors disabled:opacity-60"
             >
                 {isExportingExcel ? 'Menyiapkan...' : 'Excel (1 sheet)'}
             </button>
@@ -784,36 +784,36 @@
                 type="button"
                 disabled={isExportingExcel}
                 on:click={() => handleQuickExportExcel('split')}
-                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#14378c] hover:bg-[#0f2b70] px-3.5 text-xs font-medium text-white transition-colors disabled:opacity-60"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-3.5 text-xs font-medium text-white transition-colors disabled:opacity-60"
             >
                 Excel (2 sheet)
             </button>
         </div>
     </div>
 
-    <div class="bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#e6e3dc] p-4 mb-6 space-y-3.5">
+    <div class="bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE] p-4 mb-6 space-y-3.5">
         <!-- Filter Tipe Perjalanan Dinas -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#f2f0eb]">
-            <div class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#e6e3dc] bg-[#f2f0eb] p-0.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFE9DE]">
+            <div class="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#E4DCCE] bg-[#EFE9DE] p-0.5">
                 {#each typeFilterTabs as tab}
                     <button
                         type="button"
                         on:click={() => { typeFilter = tab.value; }}
                         class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer {typeFilter === tab.value
-                            ? 'bg-white text-[#14378c] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
-                            : 'text-[#57534e] hover:text-[#1c1917]'}"
+                            ? 'bg-white text-[#1B2856] shadow-[0_1px_2px_rgba(28,25,23,0.05)]'
+                            : 'text-[#4A5575] hover:text-[#1B2856]'}"
                     >
                         <span>{tab.label}</span>
                         {#if typeFilter === 'all' || typeFilter === tab.value}
-                            <span class="font-mono text-[11px] {typeFilter === tab.value ? 'text-[#14378c]' : 'text-[#78716c]'}">
+                            <span class="font-mono text-[11px] {typeFilter === tab.value ? 'text-[#1B2856]' : 'text-[#6E7894]'}">
                                 {tabCounts[tab.value] ?? 0}
                             </span>
                         {/if}
                     </button>
                 {/each}
             </div>
-            <span class="text-xs text-[#78716c]">
-                <strong class="font-mono font-medium text-[#1c1917]">{unifiedItems.length}</strong> perjalanan ditampilkan
+            <span class="text-xs text-[#6E7894]">
+                <strong class="font-mono font-medium text-[#1B2856]">{unifiedItems.length}</strong> perjalanan ditampilkan
             </span>
         </div>
 
@@ -828,10 +828,10 @@
     </div>
     {#if $userStore.role === 'super_admin' || $userStore.role === 'kasubag' || $userStore.role === 'tim_keuangan'}
 
-        <div class="bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#e6e3dc] overflow-hidden">
+        <div class="bg-white rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE] overflow-hidden">
             <div class="hidden lg:block overflow-x-auto w-full relative">
                 <table class="w-full text-left text-sm border-collapse min-w-[900px] relative">
-                    <thead class="bg-[#f8f7f4] border-b border-[#e6e3dc] text-xs font-medium text-[#57534e] sticky top-0 z-10">
+                    <thead class="bg-[#F7F3EB] border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575] sticky top-0 z-10">
                         <tr>
                             <th class="px-6 py-3.5 whitespace-nowrap w-[14%] font-medium">Kode</th>
                             <th class="px-6 py-3.5 whitespace-nowrap w-[28%] font-medium">Lokasi &amp; kegiatan</th>
@@ -843,18 +843,11 @@
                     <tbody class="divide-y divide-slate-100">
                         {#if unifiedItems.length === 0}
                             {#if $isFetchingRecords || isFetchingDalkot}
-                                {#each Array(5) as _}
-                                    <tr class="bg-white border-b border-slate-100 animate-pulse">
-                                        <td class="px-6 py-4 whitespace-nowrap"><div class="h-4 bg-slate-200 rounded w-20"></div></td>
-                                        <td class="px-6 py-4">
-                                            <div class="h-4 bg-slate-200 rounded w-48 mb-2"></div>
-                                            <div class="h-3 bg-slate-100 rounded w-32"></div>
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap"><div class="h-4 bg-slate-200 rounded w-32"></div></td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-right"><div class="h-6 bg-slate-200 rounded-lg w-24 ml-auto"></div></td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-center"><div class="h-5 bg-slate-200 rounded-full w-20 mx-auto"></div></td>
-                                    </tr>
-                                {/each}
+                                <tr>
+                                    <td colspan="5" class="p-0">
+                                        <SkeletonTable rows={6} />
+                                    </td>
+                                </tr>
                             {:else}
                                 <tr>
                                     <td colspan="5" class="p-12 text-center text-slate-500 bg-slate-50/50">
@@ -899,7 +892,7 @@
                                         <td class="px-6 py-3 whitespace-nowrap text-right">
                                             <div class="inline-flex items-center gap-1.5">
                                                 {#if record.budgetSource}
-                                                    <span class="inline-flex items-center rounded-md border border-blue-200 bg-white px-2 py-1 text-[10px] font-bold text-[#14378c]">
+                                                    <span class="inline-flex items-center rounded-md border border-blue-200 bg-white px-2 py-1 text-[10px] font-bold text-[#1B2856]">
                                                         {record.budgetSource}
                                                     </span>
                                                 {/if}
@@ -1034,7 +1027,7 @@
                                         <td class="px-6 py-3 whitespace-nowrap text-right">
                                             <div class="inline-flex items-center gap-1.5">
                                                 {#if dalkot.budgetSource}
-                                                    <span class="inline-flex items-center rounded-md border border-blue-200 bg-white px-2 py-1 text-[10px] font-bold text-[#14378c]">
+                                                    <span class="inline-flex items-center rounded-md border border-blue-200 bg-white px-2 py-1 text-[10px] font-bold text-[#1B2856]">
                                                         {dalkot.budgetSource}
                                                     </span>
                                                 {/if}
@@ -1059,7 +1052,7 @@
                                                         Uang Harian (Riil): <strong class="font-mono text-slate-900">{formatCurrency(dalkot.totalRiilAmount || 0)}</strong>
                                                         {#if dalkot.budgetSource}
                                                             <span class="mx-1.5 text-slate-300">•</span>
-                                                            Anggaran: <strong class="text-[#14378c]">{dalkot.budgetSource}</strong>
+                                                            Anggaran: <strong class="text-[#1B2856]">{dalkot.budgetSource}</strong>
                                                         {/if}
                                                     </div>
                                                     <div class="flex flex-wrap items-center gap-2">
@@ -1081,7 +1074,7 @@
                                                         {/if}
                                                         <button
                                                             type="button"
-                                                            class="bg-white border {dalkot.status === 'Sukses' ? 'border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'border-blue-200 text-[#14378c] hover:bg-blue-50'} px-3 py-1.5 rounded-md text-xs font-semibold transition-colors shadow-sm whitespace-nowrap cursor-pointer"
+                                                            class="bg-white border {dalkot.status === 'Sukses' ? 'border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'border-blue-200 text-[#1B2856] hover:bg-blue-50'} px-3 py-1.5 rounded-md text-xs font-semibold transition-colors shadow-sm whitespace-nowrap cursor-pointer"
                                                             on:click={(e) => { e.stopPropagation(); openDalkotVerifyModal(dalkot); }}
                                                         >
                                                             {dalkot.status === 'Sukses' ? 'Detail & Ubah Anggaran' : 'Review & Verifikasi'}
@@ -1126,11 +1119,8 @@
                         
                         {#if $isFetchingRecords && currentCursor}
                             <tr>
-                                <td colspan="5" class="p-4 text-center">
-                                    <div class="flex items-center justify-center gap-1">
-                                        <LottieLoader size="32px" />
-                                        <span class="text-sm text-slate-500">Memuat data selanjutnya...</span>
-                                    </div>
+                                <td colspan="5" class="p-0">
+                                    <SkeletonTable rows={2} compact={true} />
                                 </td>
                             </tr>
                         {/if}
@@ -1155,7 +1145,7 @@
                                             {typeBadge.label}
                                         </span>
                                         {#if record.budgetSource}
-                                            <span class="inline-flex items-center rounded border border-blue-200 bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#14378c]">{record.budgetSource}</span>
+                                            <span class="inline-flex items-center rounded border border-blue-200 bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#1B2856]">{record.budgetSource}</span>
                                         {/if}
                                     </div>
                                     <button class="p-1 rounded-md bg-white border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors focus:outline-none" aria-label="Toggle details">
@@ -1237,7 +1227,7 @@
                                     <span class="font-mono text-[13px] font-bold text-slate-800">{dalkot.businessId}</span>
                                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold border {typeBadge.class}">{typeBadge.label}</span>
                                     {#if dalkot.budgetSource}
-                                        <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-[#14378c]">{dalkot.budgetSource}</span>
+                                        <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-[#1B2856]">{dalkot.budgetSource}</span>
                                     {/if}
                                 </div>
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase border {dalkotBadge.class}">
@@ -1252,7 +1242,7 @@
                                         Cairkan Dana
                                     </button>
                                 {/if}
-                                <button type="button" class="bg-white border border-blue-200 text-[#14378c] px-3 py-1.5 rounded-lg text-xs font-semibold" on:click={() => openDalkotVerifyModal(dalkot)}>
+                                <button type="button" class="bg-white border border-blue-200 text-[#1B2856] px-3 py-1.5 rounded-lg text-xs font-semibold" on:click={() => openDalkotVerifyModal(dalkot)}>
                                     {dalkot.status === 'Sukses' ? 'Detail & Anggaran' : 'Review & Verifikasi'}
                                 </button>
                             </div>
@@ -1261,21 +1251,24 @@
                 {/each}
                 {#if unifiedItems.length === 0}
                     {#if $isFetchingRecords || isFetchingDalkot}
-                        {#each Array(4) as _}
-                            <div class="p-4 bg-white border-b border-slate-200 animate-pulse flex flex-col gap-3">
+                        {#each Array(4) as _, i}
+                            <div
+                                class="p-4 bg-white border-b border-[#EAE3D6] flex flex-col gap-3"
+                                style="opacity: {Math.max(0.5, 1 - i * 0.1)};"
+                            >
                                 <div class="flex justify-between items-start">
                                     <div class="flex items-center gap-2">
-                                        <div class="h-5 bg-slate-200 rounded w-24"></div>
-                                        <div class="h-4 bg-slate-200 rounded-full w-16"></div>
+                                        <div class="h-5 skeleton-shimmer rounded w-24"></div>
+                                        <div class="h-4 skeleton-shimmer rounded-full w-16"></div>
                                     </div>
-                                    <div class="h-6 bg-slate-200 rounded w-6"></div>
+                                    <div class="h-6 skeleton-shimmer rounded w-6"></div>
                                 </div>
-                                <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+                                <div class="h-4 skeleton-shimmer rounded w-3/4"></div>
                                 <div class="flex flex-col gap-2 mt-1">
-                                    <div class="h-3 bg-slate-200 rounded w-full"></div>
+                                    <div class="h-3 skeleton-shimmer rounded w-full"></div>
                                     <div class="flex justify-between items-center">
-                                        <div class="h-3 bg-slate-200 rounded w-1/2"></div>
-                                        <div class="h-3 bg-slate-200 rounded w-16"></div>
+                                        <div class="h-3 skeleton-shimmer rounded w-1/2"></div>
+                                        <div class="h-3 skeleton-shimmer rounded w-16"></div>
                                     </div>
                                 </div>
                             </div>
@@ -1390,7 +1383,7 @@
                             rows="4"
                             bind:value={remindMessage}
                             placeholder="Tulis pesan peringatan untuk pegawai..."
-                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition-colors"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-[#1B2856] focus:ring-4 focus:ring-blue-600/10 outline-none transition-colors"
                         ></textarea>
                         <p class="text-[11px] text-slate-400">
                             Notifikasi akan langsung muncul sebagai peringatan pada akun SIPERDIN pegawai tersebut.

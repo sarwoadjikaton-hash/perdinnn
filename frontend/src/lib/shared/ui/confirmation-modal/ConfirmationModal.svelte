@@ -36,6 +36,6 @@
     
     <DialogFooter class="border-t border-slate-100 pt-4 flex justify-end gap-2">
         <Button variant="outline" on:click={handleCancel}>{cancelText}</Button>
-        <Button class="{confirmButtonClass || (isDestructive ? 'bg-red-600 hover:bg-red-700' : 'bg-[#14378c] hover:bg-[#0f2b70]')} text-white" on:click={handleConfirm}>{confirmText}</Button>
+        <Button class="{confirmButtonClass || (isDestructive ? 'bg-red-600 hover:bg-red-700' : 'bg-[#1B2856] hover:bg-[#131D42]')} text-white" on:click={handleConfirm}>{confirmText}</Button>
     </DialogFooter>
 </Dialog>

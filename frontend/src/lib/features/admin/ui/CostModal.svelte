@@ -827,7 +827,7 @@
         <div class="flex gap-2 w-max">
             {#each costBreakdown as loc, idx}
                 <button
-                    class="px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border {selectedLocationIndex === idx ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'}"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors border {selectedLocationIndex === idx ? 'bg-[#1B2856] text-white border-[#1B2856] shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'}"
                     on:click={() => selectedLocationIndex = idx}
                 >
                     {toTitleCase(loc.province)}{loc.location ? ` (${toTitleCase(loc.location)})` : ''}
@@ -962,7 +962,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
                     <h4 class="text-xs md:text-sm font-semibold text-slate-800 flex items-center gap-1.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#14378c]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                         </svg>
                         Bukti Pembayaran Operasional Mobil
@@ -1305,7 +1305,7 @@
                     {#if !isReadOnly}
                         <button 
                             type="button" 
-                            class="text-[10px] md:text-xs font-bold  text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
+                            class="text-[10px] md:text-xs font-bold  text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
                             on:click={() => openSplitHotelModal()}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
@@ -1372,7 +1372,7 @@
                                     {#if !isReadOnly}
                                         <button
                                             type="button"
-                                            class="text-[10px] md:text-xs font-bold  text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
+                                            class="text-[10px] md:text-xs font-bold  text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1"
                                             on:click={() => openSplitHotelModal(true, costIdx)}
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
@@ -1453,7 +1453,7 @@
                                 type="button"
                                 disabled={isReadOnly}
                                 on:click={() => setRegionalTransportType('lumpsum')}
-                                class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {!isRegionalAtCost(detail) ? 'bg-white text-[#14378c] shadow-xs' : 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
+                                class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {!isRegionalAtCost(detail) ? 'bg-white text-[#1B2856] shadow-xs' : 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
                             >
                                 Lumpsum
                             </button>
@@ -1461,7 +1461,7 @@
                                 type="button"
                                 disabled={isReadOnly}
                                 on:click={() => setRegionalTransportType('at_cost')}
-                                class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {isRegionalAtCost(detail) ? 'bg-white text-[#14378c] shadow-xs' : 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
+                                class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer {isRegionalAtCost(detail) ? 'bg-white text-[#1B2856] shadow-xs' : 'text-slate-600 hover:text-slate-900'} disabled:cursor-not-allowed"
                             >
                                 At Cost
                             </button>
@@ -1473,7 +1473,7 @@
                                 <input type="file" class="hidden" on:change={(e) => handleSpecificFileSelect(e, 'transportFile')} />
                             </label>
                         {:else if isRegionalAtCost(detail) && !isReadOnly}
-                            <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#14378c] text-white text-[10px] font-bold  hover:bg-[#0f2b70] transition-colors shadow-sm" on:click={addRegionalCost}>
+                            <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#1B2856] text-white text-[10px] font-bold  hover:bg-[#131D42] transition-colors shadow-sm" on:click={addRegionalCost}>
                                 + Tambah Biaya
                             </button>
                         {/if}
@@ -1596,7 +1596,7 @@
                                 <span class="text-xs font-bold ">Tolak Pengajuan</span>
                             </Button>
                         {/if}
-                        <Button class="h-10 md:h-11 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-lg  px-6 flex-1 sm:flex-none justify-center items-center transition-colors rounded-xl" on:click={handleSave}>
+                        <Button class="h-10 md:h-11 bg-[#1B2856] hover:bg-[#131D42] active:bg-blue-800 text-white shadow-lg  px-6 flex-1 sm:flex-none justify-center items-center transition-colors rounded-xl" on:click={handleSave}>
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                             <span class="text-xs font-bold ">Simpan Perubahan</span>
                         </Button>
@@ -1634,7 +1634,7 @@
                 <div class="w-full max-w-lg flex flex-col bg-white rounded-2xl shadow-[0_8px_24px_rgba(28,25,23,0.10)] overflow-hidden border border-slate-100">
                     <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
                         <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                             Bagi Biaya Kamar (Split Bill)
@@ -1674,7 +1674,7 @@
                                             <div class="flex items-center h-5">
                                                 <input 
                                                     type="checkbox" 
-                                                    class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer transition-colors"
+                                                    class="w-4 h-4 rounded border-slate-300 text-[#1B2856] focus:ring-indigo-600 cursor-pointer transition-colors"
                                                     checked={splitHotelData.selectedEmpIds.includes(emp.id)}
                                                     on:change={() => toggleSplitEmp(emp.id)}
                                                 />
@@ -1699,7 +1699,7 @@
                                 <div class="text-sm text-slate-600 font-medium">{1 + splitHotelData.selectedEmpIds.length} Orang</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-xl font-bold text-indigo-700">
+                                <div class="text-xl font-bold text-[#1B2856]">
                                     {formatCurrency(1 + splitHotelData.selectedEmpIds.length > 0 ? (splitHotelData.totalBill / (1 + splitHotelData.selectedEmpIds.length)) : 0)}
                                 </div>
                             </div>
@@ -1708,7 +1708,7 @@
 
                     <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
                         <Button variant="outline" class="border-slate-200 text-slate-600 hover:bg-slate-100" on:click={() => showSplitHotelModal = false}>Batal</Button>
-                        <Button class="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md " on:click={applySplitHotel}>Terapkan Pembagian</Button>
+                        <Button class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-md " on:click={applySplitHotel}>Terapkan Pembagian</Button>
                     </div>
                 </div>
             </div>

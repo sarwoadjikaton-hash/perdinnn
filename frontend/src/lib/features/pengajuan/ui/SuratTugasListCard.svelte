@@ -397,7 +397,7 @@
     <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-2">
         <div>
             <h3 class="font-semibold text-slate-800 flex items-center gap-2">
-                <FileText size={17} class="text-[#14378c]" />
+                <FileText size={17} class="text-[#1B2856]" />
                 Daftar Surat Tugas &amp; Tujuan Perjalanan
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
@@ -405,7 +405,7 @@
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#14378c] border border-blue-200">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1B2856] border border-blue-200">
                 {entries.length} Surat Tugas
             </span>
         </div>
@@ -415,7 +415,7 @@
         {#if !readonly && pimpinanOfficer && entries.length === 1}
             <div class="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-xs text-slate-700">
-                    <p class="font-semibold text-[#14378c]">Saat ini menggunakan 1 ST Gabungan</p>
+                    <p class="font-semibold text-[#1B2856]">Saat ini menggunakan 1 ST Gabungan</p>
                     <p class="text-[11px] text-slate-600 mt-0.5">
                         Seluruh petugas beserta <strong>{pimpinanOfficer.name}</strong> memakai Surat Tugas yang sama. Klik jika perlu memisahkan ST Pimpinan &amp; ST Pendamping.
                     </p>
@@ -423,7 +423,7 @@
                 <button
                     type="button"
                     on:click={() => handleSplitPimpinanPendamping()}
-                    class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#14378c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f2b70] transition-colors shrink-0 cursor-pointer"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1B2856] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#131D42] transition-colors shrink-0 cursor-pointer"
                 >
                     <Split size={13} />
                     Pisahkan ST Pimpinan &amp; Pendamping
@@ -432,7 +432,7 @@
         {:else if !readonly && pimpinanOfficer && entries.length > 1}
             <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-xs text-slate-700">
-                    <p class="font-semibold text-[#14378c]">ST Pimpinan &amp; Pendamping Dipisah Otomatis</p>
+                    <p class="font-semibold text-[#1B2856]">ST Pimpinan &amp; Pendamping Dipisah Otomatis</p>
                     <p class="text-[11px] text-slate-600 mt-0.5">
                         Ada pendamping yang satu ST dengan Pimpinan? Klik nama pendamping pada kartu <strong>ST Pimpinan</strong> untuk memindahkannya, atau gabungkan semua menjadi 1 ST.
                     </p>
@@ -440,7 +440,7 @@
                 <button
                     type="button"
                     on:click={handleMergeAllToSingleSt}
-                    class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#14378c]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-50 transition-colors shrink-0 cursor-pointer"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1B2856]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-50 transition-colors shrink-0 cursor-pointer"
                 >
                     <Layers size={13} />
                     Gabung Jadi 1 ST
@@ -453,7 +453,7 @@
                 <div class="rounded-xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70">
                         <div class="flex items-center gap-2 flex-1 min-w-0">
-                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#14378c] text-[11px] font-bold text-white shrink-0">
+                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#1B2856] text-[11px] font-bold text-white shrink-0">
                                 {idx + 1}
                             </span>
                             <input
@@ -462,7 +462,7 @@
                                 disabled={readonly}
                                 placeholder={`Surat Tugas ${idx + 1}`}
                                 aria-label={`Label Surat Tugas ${idx + 1}`}
-                                class="text-sm font-semibold text-slate-800 bg-transparent border-b border-transparent focus:border-[#14378c] focus:outline-none px-1 py-0.5 min-w-[160px] flex-1"
+                                class="text-sm font-semibold text-slate-800 bg-transparent border-b border-transparent focus:border-[#1B2856] focus:outline-none px-1 py-0.5 min-w-[160px] flex-1"
                             />
                             {#if entry.roleScope === 'pimpinan'}
                                 <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white shrink-0">Pimpinan</span>
@@ -505,7 +505,7 @@
                                 on:blur={() => handleNumberBlur(idx)}
                                 disabled={readonly}
                                 placeholder="Cth: 45 atau 1/ 45 /UM.06.02/XII/2026"
-                                class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none disabled:opacity-60"
+                                class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none disabled:opacity-60"
                             />
                         </div>
 
@@ -518,7 +518,7 @@
                                 type="date"
                                 bind:value={entry.date}
                                 disabled={readonly}
-                                class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none disabled:opacity-60"
+                                class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none disabled:opacity-60"
                             />
                         </div>
                     </div>
@@ -533,7 +533,7 @@
                             bind:value={entry.purpose}
                             disabled={readonly}
                             placeholder={purposePlaceholder}
-                            class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#14378c] focus:outline-none disabled:opacity-60"
+                            class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none disabled:opacity-60"
                         />
                     </div>
 
@@ -557,7 +557,7 @@
                                 />
                             </label>
                             {#if entry.file}
-                                <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-[#14378c] max-w-full">
+                                <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-[#1B2856] max-w-full">
                                     <span class="truncate max-w-[220px]">{entry.file.name}</span>
                                     {#if !readonly}
                                         <button type="button" on:click={() => clearEntryFile(idx)} class="text-red-500 hover:text-red-700 cursor-pointer" aria-label="Hapus berkas ST">
@@ -584,7 +584,7 @@
                         <div class="pt-2 border-t border-slate-200/70 space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                                    <Users size={13} class="text-[#14378c]" />
+                                    <Users size={13} class="text-[#1B2856]" />
                                     Pegawai pada Surat Tugas ini ({entry.employeeIds.length})
                                 </span>
                                 {#if entry.roleScope === 'pimpinan' && !readonly}
@@ -607,8 +607,8 @@
                                             on:click={() => toggleOfficerForEntry(idx, oid)}
                                             class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors {readonly ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'} {selected
                                                 ? isPim
-                                                    ? 'bg-[#14378c] text-white border-[#14378c]'
-                                                    : 'bg-blue-50 text-[#14378c] border-[#14378c]/40'
+                                                    ? 'bg-[#1B2856] text-white border-[#1B2856]'
+                                                    : 'bg-blue-50 text-[#1B2856] border-[#1B2856]/40'
                                                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"
                                         >
                                             <span>{off.name}</span>
@@ -641,7 +641,7 @@
             <button
                 type="button"
                 on:click={addSuratTugas}
-                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-[#14378c]/40 bg-blue-50/40 text-[#14378c] text-sm font-semibold hover:bg-blue-50 hover:border-[#14378c] transition-colors cursor-pointer"
+                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-[#1B2856]/40 bg-blue-50/40 text-[#1B2856] text-sm font-semibold hover:bg-blue-50 hover:border-[#1B2856] transition-colors cursor-pointer"
             >
                 <Plus size={16} />
                 Tambah Surat Tugas Lain

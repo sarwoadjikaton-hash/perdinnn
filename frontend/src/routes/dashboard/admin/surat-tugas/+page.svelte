@@ -8,6 +8,7 @@
     import Button from '$lib/shared/ui/button/Button.svelte';
     import Input from '$lib/shared/ui/input/Input.svelte';
     import Label from '$lib/shared/ui/label/Label.svelte';
+    import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
 
     let isLoading = true;
     let isSaving = false;
@@ -268,7 +269,7 @@
             <Button variant="outline" on:click={handleResetDefault} class="text-xs">
                 Reset Standar
             </Button>
-            <Button on:click={handleSaveSettings} disabled={isSaving} class="bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center gap-2 text-xs">
+            <Button on:click={handleSaveSettings} disabled={isSaving} class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-sm flex items-center gap-2 text-xs">
                 {#if isSaving}
                     <span>Menyimpan...</span>
                 {:else}
@@ -282,7 +283,7 @@
     </div>
 
     <!-- Tata Naskah Format Info Banner (Calm Institutional Light Card) -->
-    <div class="rounded-xl border border-[#e6e3dc] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="max-w-3xl">
             <p class="text-xs font-medium text-slate-500">Format penomoran baku</p>
             <h2 class="mt-1 font-mono text-lg sm:text-xl font-semibold text-slate-900">NOMOR 1/ [No. Urut] /UM.06.02/[Bulan Romawi]/2026</h2>
@@ -371,7 +372,7 @@
                         id="st_isi_menimbang"
                         bind:value={form.st_isi_menimbang}
                         rows="3"
-                        class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-[#FF7A1A] focus:outline-none focus:ring-1 focus:ring-[#FF7A1A]"
                         placeholder="Contoh: di bidang keprotokolan dan pendampingan pimpinan"
                     ></textarea>
                     <p class="text-[11px] text-slate-500 mt-1">
@@ -435,7 +436,7 @@
                         id="st_dipa"
                         bind:value={form.st_dipa_pembebanan}
                         rows="2"
-                        class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 font-mono focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 font-mono focus:border-[#FF7A1A] focus:outline-none focus:ring-1 focus:ring-[#FF7A1A]"
                     ></textarea>
                 </div>
 
@@ -515,7 +516,7 @@
                         {/if}
                         <button
                             type="button"
-                            class="px-2.5 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-medium shadow-sm transition-colors"
+                            class="px-2.5 py-1.5 bg-white border border-slate-200 text-slate-700 hover:text-[#1B2856] rounded-lg text-xs font-medium shadow-sm transition-colors"
                             on:click={handleDownloadTemplateDocx}
                             title="Unduh File DOCX Asli"
                         >
@@ -523,7 +524,7 @@
                         </button>
                         <button
                             type="button"
-                            class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-colors"
+                            class="px-2.5 py-1.5 bg-[#1B2856] hover:bg-[#131D42] text-white rounded-lg text-xs font-medium shadow-sm transition-colors"
                             on:click={handleOpenPDFTab}
                             title="Buka Dokumen PDF di Tab Baru"
                         >
@@ -538,7 +539,7 @@
                         <span class="text-slate-500 font-medium w-16 flex-shrink-0">Pimpinan:</span>
                         <select
                             bind:value={selectedSamplePimpinan}
-                            class="flex-1 rounded-lg border-slate-200 bg-white py-1 px-2.5 text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-blue-500"
+                            class="flex-1 rounded-lg border-slate-200 bg-white py-1 px-2.5 text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-[#FF7A1A]"
                         >
                             {#each ($pimpinanStore || []) as p}
                                 <option value={p.nama}>{p.nama} ({p.jabatan})</option>
@@ -760,10 +761,8 @@
                     <!-- Mode 2: Real PDF Output from Gotenberg -->
                     <div class="p-4 bg-slate-100 flex flex-col items-center justify-center min-h-[500px]">
                         {#if isGeneratingPdf}
-                            <div class="flex flex-col items-center justify-center py-20 text-center space-y-3">
-                                <div class="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                                <p class="text-sm font-semibold text-slate-800">Menyusun Dokumen Surat Tugas...</p>
-                                <p class="text-xs text-slate-500 max-w-xs">Mengonversi template Surat Tugas.docx menjadi PDF resmi via Gotenberg Engine.</p>
+                            <div class="w-full py-4">
+                                <SkeletonPage variant="document" />
                             </div>
                         {:else if pdfGenerationError}
                             <div class="flex flex-col items-center justify-center py-16 text-center space-y-3 max-w-sm">
@@ -776,7 +775,7 @@
                                 <p class="text-xs text-slate-500">{pdfGenerationError}</p>
                                 <button
                                     type="button"
-                                    class="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
+                                    class="px-4 py-2 bg-[#1B2856] text-white text-xs font-semibold rounded-lg hover:bg-[#131D42] transition-colors shadow-sm"
                                     on:click={loadPdfPreview}
                                 >
                                     Coba Lagi
@@ -857,7 +856,7 @@
                                         <a
                                             href={`/api/v1/records/${r.id}/surat-tugas-stream`}
                                             target="_blank"
-                                            class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-medium shadow-sm transition-colors"
+                                            class="px-2 py-1 bg-[#1B2856] hover:bg-[#131D42] text-white rounded text-[11px] font-medium shadow-sm transition-colors"
                                             title="Unduh / Cetak Surat Tugas PDF"
                                         >
                                             PDF

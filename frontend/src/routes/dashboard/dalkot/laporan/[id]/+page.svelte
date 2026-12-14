@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
     import { page } from '$app/stores';
     import { goto } from '$app/navigation';
     import {
@@ -1805,11 +1806,7 @@
     </div>
 
     {#if loading}
-        <div
-            class="rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500"
-        >
-            Memuat data Laporan Dalam Kota...
-        </div>
+        <SkeletonPage variant="form" />
     {:else if loadError || !detail}
         <div class="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
             {loadError || 'Data perjalanan dinas Dalam Kota tidak ditemukan.'}
@@ -1831,7 +1828,7 @@
                     type="button"
                     on:click={() => (activeTab = 'rincian')}
                     class="flex-1 sm:flex-none px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer {activeTab === 'rincian'
-                        ? 'bg-white text-indigo-600 shadow-xs ring-1 ring-slate-200/80'
+                        ? 'bg-white text-[#1B2856] shadow-xs ring-1 ring-slate-200/80'
                         : 'text-slate-600 hover:text-slate-900'}"
                 >
                     Rincian Biaya
@@ -1855,7 +1852,7 @@
                         const live = getLiveDetailForPrint();
                         if (live) printRincianBiaya(live);
                     }}
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-100 transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-100 transition-colors cursor-pointer"
                 >
                     <ReceiptText size={13} />
                     Cetak Rincian Biaya
@@ -1871,7 +1868,7 @@
                             printDaftarPenerimaan(live, akunOverride);
                         }
                     }}
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#14378c] transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#1B2856] transition-colors cursor-pointer"
                 >
                     <FileText size={13} />
                     Daftar Penerimaan
@@ -2003,7 +2000,7 @@
                             </div>
                             {#if detail.assignmentLetters && detail.assignmentLetters.length > 1}
                                 <div class="pt-2 border-t border-slate-200">
-                                    <span class="text-[11px] font-bold text-[#14378c]">
+                                    <span class="text-[11px] font-bold text-[#1B2856]">
                                         Memiliki {detail.assignmentLetters.length} Kelompok Surat Tugas dari Pengajuan
                                     </span>
                                 </div>
@@ -2058,9 +2055,9 @@
                                         <div class="flex items-center gap-3 min-w-0">
                                             <div
                                                 class="w-10 h-10 rounded-full font-bold flex items-center justify-center border shadow-xs shrink-0 {isOffSelf
-                                                    ? 'bg-blue-600 text-white border-blue-600'
+                                                    ? 'bg-[#1B2856] text-white border-[#1B2856]'
                                                     : officer.isPimpinan
-                                                        ? 'bg-[#14378c] text-white border-[#14378c]'
+                                                        ? 'bg-[#1B2856] text-white border-[#1B2856]'
                                                         : 'bg-slate-100 text-slate-600 border-slate-200'}"
                                             >
                                                 {getInitials(officer.name)}
@@ -2072,17 +2069,17 @@
                                                 <div class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
                                                     <span
                                                         class="px-2 py-0.5 rounded text-[10px] font-semibold border {officer.isPimpinan
-                                                            ? 'bg-blue-50 text-[#14378c] border-blue-200'
+                                                            ? 'bg-blue-50 text-[#1B2856] border-blue-200'
                                                             : 'bg-slate-50 text-slate-600 border-slate-200'}"
                                                     >
                                                         {officer.isPimpinan ? 'Pimpinan' : 'Staf / Pendamping'}
                                                     </span>
                                                     {#if isOffSelf}
-                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white shadow-xs">
+                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#1B2856] text-white shadow-xs">
                                                             Akun Saya
                                                         </span>
                                                     {:else if showPendampingHelperBadge}
-                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-[#1B2856] border border-indigo-200">
                                                             Dapat dilengkapi pendamping
                                                         </span>
                                                     {:else if !canEditDocs}
@@ -2182,7 +2179,7 @@
                                                             type="button"
                                                             disabled={docState.saving}
                                                             on:click={() => saveEmployeeDocs(officer)}
-                                                            class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shrink-0 disabled:opacity-50"
+                                                            class="px-2.5 py-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] text-white text-[11px] font-semibold shrink-0 disabled:opacity-50"
                                                         >
                                                             {docState.saving ? '...' : 'Simpan ST'}
                                                         </button>
@@ -2330,7 +2327,7 @@
                     {#if hasStakeholderWithoutPimpinan && canEdit}
                         <div class="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="text-xs text-slate-700 space-y-0.5">
-                                <p class="font-bold text-[#14378c]">
+                                <p class="font-bold text-[#1B2856]">
                                     Perjalanan ini mendampingi {stakeholderPimpinanName}
                                 </p>
                                 <p>
@@ -2341,7 +2338,7 @@
                                 type="button"
                                 disabled={modifyingPimpinan}
                                 on:click={attachPimpinanToDalkot}
-                                class="bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 py-2 shrink-0"
+                                class="bg-[#1B2856] hover:bg-[#131D42] text-white text-xs px-4 py-2 shrink-0"
                             >
                                 {modifyingPimpinan ? 'Menambahkan...' : '+ Tambahkan Form Pimpinan'}
                             </Button>
@@ -2363,7 +2360,7 @@
                                 <button
                                     type="button"
                                     on:click={() => detail && printLaporanDalkot(detail, activeReportScope)}
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-50 transition-colors cursor-pointer"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-50 transition-colors cursor-pointer"
                                 >
                                     Cetak {activeReportScope === 'pimpinan' ? 'Laporan Pimpinan' : 'Laporan Staf'}
                                 </button>
@@ -2373,7 +2370,7 @@
                                     type="button"
                                     on:click={() => switchReportScope('pimpinan')}
                                     class="flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors cursor-pointer {activeReportScope === 'pimpinan'
-                                        ? 'border-[#14378c] bg-white shadow-xs'
+                                        ? 'border-[#1B2856] bg-white shadow-xs'
                                         : 'border-slate-200 bg-white/70 hover:border-slate-300'}"
                                 >
                                     <div class="min-w-0">
@@ -2394,7 +2391,7 @@
                                         type="button"
                                         on:click={() => switchReportScope('staff')}
                                         class="flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors cursor-pointer {activeReportScope === 'staff'
-                                            ? 'border-[#14378c] bg-white shadow-xs'
+                                            ? 'border-[#1B2856] bg-white shadow-xs'
                                             : 'border-slate-200 bg-white/70 hover:border-slate-300'}"
                                     >
                                         <div class="min-w-0">
@@ -2522,7 +2519,7 @@
                         {#if detail.documentFilename || detail.documentOriginalName}
                             <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 mt-3">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <FileText size={18} class="text-[#14378c] shrink-0" />
+                                    <FileText size={18} class="text-[#1B2856] shrink-0" />
                                     <div class="min-w-0">
                                         <p class="text-sm font-semibold text-slate-800 truncate">
                                             {detail.documentOriginalName || detail.documentFilename}
@@ -2546,7 +2543,7 @@
                                                     detail?.documentUrl ||
                                                     `/uploads/dalkot/${detail?.documentFilename}`
                                             })}
-                                        class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-50 cursor-pointer"
+                                        class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-50 cursor-pointer"
                                     >
                                         Pratinjau
                                     </button>
@@ -2602,7 +2599,7 @@
                         <Button
                             size="lg"
                             disabled={saving}
-                            class="bg-[#14378c] hover:bg-[#0f2b70] text-white px-7 w-full sm:w-auto"
+                            class="bg-[#1B2856] hover:bg-[#131D42] text-white px-7 w-full sm:w-auto"
                             on:click={submitLaporan}
                         >
                             {saving
@@ -2624,12 +2621,12 @@
                         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
-                                    <Settings2 size={15} class="text-[#14378c]" />
+                                    <Settings2 size={15} class="text-[#1B2856]" />
                                     <h4 class="text-xs sm:text-sm font-bold text-slate-800">
                                         Nama / Kode Akun Daftar Penerimaan Dalam Kota
                                     </h4>
                                 </div>
-                                <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-[#14378c]">
+                                <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-[#1B2856]">
                                     Khusus Admin / Tim Keuangan
                                 </span>
                             </div>
@@ -2647,13 +2644,13 @@
                                         bind:value={dalkotAkunInput}
                                         disabled={savingDalkotAkun}
                                         placeholder="Contoh: 026.2158.EBA.994.002.I.524113"
-                                        class="w-full h-9 rounded-lg border border-slate-300 bg-white pl-16 pr-3 text-xs sm:text-sm font-mono text-slate-800 focus:border-[#14378c] focus:outline-none disabled:opacity-60"
+                                        class="w-full h-9 rounded-lg border border-slate-300 bg-white pl-16 pr-3 text-xs sm:text-sm font-mono text-slate-800 focus:border-[#1B2856] focus:outline-none disabled:opacity-60"
                                     />
                                 </div>
                                 <Button
                                     type="submit"
                                     disabled={savingDalkotAkun}
-                                    class="h-9 bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 shrink-0"
+                                    class="h-9 bg-[#1B2856] hover:bg-[#131D42] text-white text-xs px-4 shrink-0"
                                 >
                                     {savingDalkotAkun ? 'Menyimpan...' : 'Simpan Akun'}
                                 </Button>
@@ -2667,7 +2664,7 @@
                     {#if hasStakeholderWithoutPimpinan && canEdit}
                         <div class="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="text-xs text-slate-700 space-y-0.5">
-                                <p class="font-bold text-[#14378c]">
+                                <p class="font-bold text-[#1B2856]">
                                     Perjalanan ini mendampingi {stakeholderPimpinanName}
                                 </p>
                                 <p>
@@ -2678,7 +2675,7 @@
                                 type="button"
                                 disabled={modifyingPimpinan}
                                 on:click={attachPimpinanToDalkot}
-                                class="bg-[#14378c] hover:bg-[#0f2b70] text-white text-xs px-4 py-2 shrink-0"
+                                class="bg-[#1B2856] hover:bg-[#131D42] text-white text-xs px-4 py-2 shrink-0"
                             >
                                 {modifyingPimpinan ? 'Menambahkan...' : '+ Tambahkan Rincian Biaya Pimpinan'}
                             </Button>
@@ -2734,13 +2731,13 @@
                         {#if showPimpinanSectionHeader}
                             <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
                                 <div class="flex items-center gap-2">
-                                    <span class="h-5 w-1 rounded-full bg-[#14378c]"></span>
+                                    <span class="h-5 w-1 rounded-full bg-[#1B2856]"></span>
                                     <h3 class="text-sm font-bold text-slate-900">
                                         Rincian Biaya Pimpinan ({pimpinanOfficers.length})
                                     </h3>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-[11px] font-semibold text-[#14378c] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                                    <span class="text-[11px] font-semibold text-[#1B2856] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
                                         Terpisah dari Staf + Uang Representasi
                                     </span>
                                     {#if canEdit && staffOfficers.length > 0}
@@ -2783,8 +2780,8 @@
                                     : 'rounded-xl'} {isOffReadOnly
                                     ? 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
                                     : officer.isPimpinan
-                                        ? 'bg-[#14378c] hover:bg-[#0f2b70] text-white'
-                                        : 'bg-indigo-600 hover:bg-indigo-700 text-white'}"
+                                        ? 'bg-[#1B2856] hover:bg-[#131D42] text-white'
+                                        : 'bg-[#1B2856] hover:bg-[#131D42] text-white'}"
                                 on:click={() => toggleOfficerCard(officerKey)}
                             >
                                 <div class="flex items-center gap-2.5 min-w-0">
@@ -2795,7 +2792,7 @@
                                         </span>
                                     {/if}
                                     {#if isOffSelf}
-                                        <span class="inline-flex items-center rounded-md {isOffReadOnly ? 'bg-blue-600 text-white' : 'bg-white/20 text-white'} px-2 py-0.5 text-[10px] font-bold shrink-0">
+                                        <span class="inline-flex items-center rounded-md {isOffReadOnly ? 'bg-[#1B2856] text-white' : 'bg-white/20 text-white'} px-2 py-0.5 text-[10px] font-bold shrink-0">
                                             Akun Saya
                                         </span>
                                     {:else if isOffReadOnly}
@@ -2828,7 +2825,7 @@
                                                 Lokasi &amp; Pelaksana
                                             </span>
                                             <div class="flex flex-wrap items-center gap-2">
-                                                <span class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs">
+                                                <span class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#1B2856] text-white shadow-xs">
                                                     DKI Jakarta · {detail.location || '-'}
                                                 </span>
                                                 <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-200 text-slate-700">
@@ -2846,7 +2843,7 @@
                                                     const live = getLiveDetailForPrint();
                                                     if (live) printRincianBiaya(live, [officerKey]);
                                                 }}
-                                                class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#14378c] hover:bg-blue-50 transition-colors cursor-pointer"
+                                                class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-50 transition-colors cursor-pointer"
                                             >
                                                 <ReceiptText size={13} />
                                                 Cetak Rincian Biaya
@@ -2998,7 +2995,7 @@
                                                 {#if !isOffReadOnly}
                                                     <button
                                                         type="button"
-                                                        class="text-[10px] md:text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
+                                                        class="text-[10px] md:text-xs font-bold text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
                                                         on:click={() => openSplitHotelModal(officerKey)}
                                                     >
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -3112,7 +3109,7 @@
                                                             {#if !isOffReadOnly}
                                                                 <button
                                                                     type="button"
-                                                                    class="text-[10px] md:text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
+                                                                    class="text-[10px] md:text-xs font-bold text-[#1B2856] bg-indigo-50 hover:bg-indigo-100 hover:text-[#1B2856] px-2 py-1 rounded-md border border-indigo-200 transition-colors flex items-center gap-1 cursor-pointer"
                                                                     on:click={() => openSplitHotelModal(officerKey, true, extIdx)}
                                                                 >
                                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -3239,7 +3236,7 @@
                                                     <button
                                                         type="button"
                                                         on:click={() => addOfficerAdditionalCost(officerKey)}
-                                                        class="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#14378c] hover:bg-blue-100 cursor-pointer"
+                                                        class="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#1B2856] hover:bg-blue-100 cursor-pointer"
                                                     >
                                                         + Tambah Biaya
                                                     </button>
@@ -3387,7 +3384,7 @@
                         </div>
                     {/each}
 
-                    <div class="rounded-xl bg-[#14378c] p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="rounded-xl bg-[#1B2856] p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <span class="block text-[10px] font-bold text-blue-200 uppercase tracking-wider">
                                 Total Keseluruhan Biaya Dalam Kota
@@ -3429,7 +3426,7 @@
                             <Button
                                 size="lg"
                                 disabled={saving}
-                                class="bg-[#14378c] hover:bg-[#0f2b70] text-white px-7 w-full sm:w-auto"
+                                class="bg-[#1B2856] hover:bg-[#131D42] text-white px-7 w-full sm:w-auto"
                                 on:click={() => saveRincian(false)}
                             >
                                 {saving ? 'Menyimpan...' : 'Simpan Rincian Biaya'}
@@ -3461,7 +3458,7 @@
     <div class="flex flex-col bg-white">
         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
             <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
                 Bagi Biaya Kamar
@@ -3519,7 +3516,7 @@
                                 <div class="flex items-center h-5">
                                     <input
                                         type="checkbox"
-                                        class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer transition-colors"
+                                        class="w-4 h-4 rounded border-slate-300 text-[#1B2856] focus:ring-indigo-600 cursor-pointer transition-colors"
                                         checked={splitHotelData.selectedOfficerKeys.includes(empKey)}
                                         on:change={() => toggleSplitOfficer(empKey)}
                                     />
@@ -3546,7 +3543,7 @@
                     </div>
                 </div>
                 <div class="text-right">
-                    <div class="text-xl font-bold text-indigo-700 font-mono">
+                    <div class="text-xl font-bold text-[#1B2856] font-mono">
                         {formatRupiah(
                             splitHotelData.selectedOfficerKeys.length > 0
                                 ? Math.round(splitHotelData.totalBill / splitHotelData.selectedOfficerKeys.length)
@@ -3565,7 +3562,7 @@
             >
                 Batal
             </Button>
-            <Button class="bg-[#14378c] hover:bg-[#0f2b70] text-white" on:click={applySplitHotel}>
+            <Button class="bg-[#1B2856] hover:bg-[#131D42] text-white" on:click={applySplitHotel}>
                 Terapkan Pembagian
             </Button>
         </div>

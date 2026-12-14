@@ -16,6 +16,7 @@
     } from 'lucide-svelte';
     import { api } from '$lib/shared/api';
     import { userStore } from '$lib/features/auth/store';
+    import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
     import type {
         DalkotCategory,
         DalkotListResponse,
@@ -242,7 +243,7 @@
 <svelte:window on:keydown={handleWindowKeydown} />
 
 <main class="space-y-6 pb-20">
-    <section class="rounded-xl border border-[#e6e3dc] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-medium text-slate-500">Perjalanan Dinas Dalam Kota</p>
@@ -255,29 +256,29 @@
     </section>
 
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Pengajuan</p>
             <p class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{summary.totalRecords}</p>
             <p class="mt-1 text-xs text-slate-400">Data Dalkot tercatat</p>
         </article>
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Petugas Ditugaskan</p>
             <p class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{summary.totalOfficers}</p>
             <p class="mt-1 text-xs text-slate-400">Petugas unik per pengajuan</p>
         </article>
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Transport (SPJ)</p>
             <p class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{formatRupiah(summary.totalSPJAmount)}</p>
             <p class="mt-1 text-xs text-slate-400">Tarif transport Rp 170.000 / orang</p>
         </article>
-        <article class="rounded-xl border border-[#e6e3dc] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+        <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
             <p class="text-xs font-medium text-slate-500">Total Uang Harian (Riil)</p>
             <p class="mt-2 font-mono text-2xl font-semibold text-slate-900 tabular-nums">{formatRupiah(summary.totalRiilAmount)}</p>
             <p class="mt-1 text-xs text-slate-400">Tarif uang harian Rp 210.000 / orang</p>
         </article>
     </section>
 
-    <section class="rounded-xl border border-[#e6e3dc] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 p-5 xl:flex-row xl:items-end xl:justify-between">
             <div>
                 <h2 class="text-base font-semibold text-slate-900">Filter Daftar Dalkot</h2>
@@ -287,26 +288,26 @@
             <div class="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 xl:w-auto xl:grid-cols-6">
                 <div class="relative sm:col-span-2 xl:col-span-1">
                     <Search size={15} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input bind:value={searchQuery} type="search" placeholder="Cari" class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 outline-none focus:border-[#14378c]" />
+                    <input bind:value={searchQuery} type="search" placeholder="Cari" class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 outline-none focus:border-[#1B2856]" />
                 </div>
-                <select bind:value={categoryFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#14378c]">
+                <select bind:value={categoryFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1B2856]">
                     <option value="">Semua Kategori</option>
                     {#each categoryOptions as category}
                         <option value={category}>{category}</option>
                     {/each}
                 </select>
-                <select bind:value={statusFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#14378c]">
+                <select bind:value={statusFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1B2856]">
                     {#each statusOptions as opt}
                         <option value={opt.value}>{opt.label}</option>
                     {/each}
                 </select>
-                <select bind:value={monthFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#14378c]">
+                <select bind:value={monthFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1B2856]">
                     <option value="">Semua Bulan</option>
                     {#each monthOptions as month}
                         <option value={month[0]}>{month[1]}</option>
                     {/each}
                 </select>
-                <select bind:value={yearFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#14378c]">
+                <select bind:value={yearFilter} class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1B2856]">
                     <option value="">Semua Tahun</option>
                     {#each availableYears as year}
                         <option value={year}>{year}</option>
@@ -323,7 +324,7 @@
         <section class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{loadError}</section>
     {/if}
 
-    <section class="overflow-hidden rounded-xl border border-[#e6e3dc] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="overflow-hidden rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-3 border-b border-slate-100 p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
                 <h2 class="text-base font-semibold text-slate-900">Tabel Dalam Kota</h2>
@@ -349,7 +350,9 @@
                 <tbody class="bg-white divide-y divide-slate-100">
                     {#if loading}
                         <tr>
-                            <td colspan="8" class="px-6 py-14 text-center text-slate-500">Memuat daftar Dalkot...</td>
+                            <td colspan="8" class="p-0">
+                                <SkeletonTable rows={6} />
+                            </td>
                         </tr>
                     {:else if filteredRows.length === 0}
                         <tr>
@@ -365,7 +368,7 @@
                                 <td class="px-4 py-3.5 align-middle">
                                     <button
                                         type="button"
-                                        class={`inline-flex min-w-[88px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium leading-none transition-colors ${expandedIds.has(row.id) ? 'border-[#14378c] bg-[#14378c] text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'}`}
+                                        class={`inline-flex min-w-[88px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium leading-none transition-colors ${expandedIds.has(row.id) ? 'border-[#1B2856] bg-[#1B2856] text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'}`}
                                         title={`${expandedIds.has(row.id) ? 'Tutup' : 'Buka'} rincian petugas ${row.businessId}`}
                                         aria-label={`${expandedIds.has(row.id) ? 'Tutup' : 'Buka'} rincian petugas ${row.businessId}`}
                                         aria-expanded={expandedIds.has(row.id)}
@@ -393,7 +396,7 @@
                                         </span>
                                         {#if row.budgetSource}
                                             <div class="flex items-center gap-1">
-                                                <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-[#14378c]">{row.budgetSource}</span>
+                                                <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-[#1B2856]">{row.budgetSource}</span>
                                                 {#if row.paymentStatus === 'Paid'}
                                                     <span class="inline-flex items-center rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">Lunas</span>
                                                 {/if}
@@ -406,7 +409,7 @@
                                         {#if isVerifier}
                                             <a
                                                 href={`/dashboard/admin/perdin?type=dalkot&search=${encodeURIComponent(row.businessId)}`}
-                                                class="inline-flex h-8 items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-[11px] font-semibold text-[#14378c] transition-colors hover:bg-blue-100"
+                                                class="inline-flex h-8 items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-[11px] font-semibold text-[#1B2856] transition-colors hover:bg-blue-100"
                                                 title="Verifikasi & pilih anggaran GUP/LS di Verifikasi & Rekap Biaya"
                                             >
                                                 <Check size={13} /> Verifikasi
@@ -414,7 +417,7 @@
                                         {/if}
                                         <button
                                             type="button"
-                                            class="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#14378c]"
+                                            class="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#1B2856]"
                                             title="Cetak Rincian Biaya Perjalanan Dinas"
                                             aria-label={`Cetak rincian biaya ${row.businessId}`}
                                             on:click={() => printRincianBiaya(row)}
@@ -423,7 +426,7 @@
                                         </button>
                                         <button
                                             type="button"
-                                            class="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#14378c]"
+                                            class="inline-grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#1B2856]"
                                             title="Cetak Daftar Penerimaan"
                                             aria-label={`Cetak daftar penerimaan ${row.businessId}`}
                                             on:click={() => printDaftarPenerimaan(row)}
@@ -488,7 +491,7 @@
                                                                                 <div class="inline-flex items-center gap-1">
                                                                                     <button
                                                                                         type="button"
-                                                                                        class="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#14378c] cursor-pointer"
+                                                                                        class="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#1B2856] cursor-pointer"
                                                                                         title={`Cetak Rincian Biaya ${officer.name}`}
                                                                                         aria-label={`Cetak Rincian Biaya ${officer.name}`}
                                                                                         on:click={() => printRincianBiaya(row, [String(officer.employeeId || officer.name || officer.id)])}
@@ -547,7 +550,7 @@
                                                                                 <div class="inline-flex items-center gap-1">
                                                                                     <button
                                                                                         type="button"
-                                                                                        class="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#14378c] cursor-pointer"
+                                                                                        class="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#1B2856] cursor-pointer"
                                                                                         title={`Cetak Rincian Biaya ${officer.name}`}
                                                                                         aria-label={`Cetak Rincian Biaya ${officer.name}`}
                                                                                         on:click={() => printRincianBiaya(row, [String(officer.employeeId || officer.name || officer.id)])}
@@ -590,7 +593,7 @@
         <button type="button" class="absolute inset-0 bg-slate-950/65 " aria-label="Tutup detail Dalkot" on:click={closeDetailModal}></button>
 
         <div class="relative z-10 max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-[20px] border border-[#dbe5ef] bg-white shadow-[0_28px_70px_rgba(3,20,38,0.35)]" role="dialog" aria-modal="true" aria-labelledby="dalkot-detail-title" tabindex="-1">
-            <header class="flex items-start justify-between gap-5 bg-[#14378c] px-6 py-5 text-white">
+            <header class="flex items-start justify-between gap-5 bg-[#1B2856] px-6 py-5 text-white">
                 <div>
                     <p class="text-[10px] font-semibold  text-blue-200">Detail pengajuan Dalkot</p>
                     <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -665,7 +668,7 @@
                                         <div class="rounded-lg border border-blue-100 bg-blue-50/40 p-3 text-xs space-y-1">
                                             <div class="flex flex-wrap items-center justify-between gap-2">
                                                 <span class="font-bold text-slate-800">{st.label || `Surat Tugas ${idx + 1}`}</span>
-                                                <span class="font-mono text-[11px] text-[#14378c]">{st.number || '-'}</span>
+                                                <span class="font-mono text-[11px] text-[#1B2856]">{st.number || '-'}</span>
                                             </div>
                                             <p class="text-slate-700"><strong>Tujuan:</strong> {st.purpose || '-'}</p>
                                             {#if st.date}
@@ -709,7 +712,7 @@
             <footer class="flex flex-col-reverse gap-2.5 border-t border-[#e5edf5] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" class="rounded-[9px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer" on:click={() => printTravelReport(selectedDetail)}>Cetak Laporan</button>
-                    <button type="button" class="rounded-[9px] border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-[#14378c] transition hover:bg-blue-100 cursor-pointer" on:click={() => printRincianBiaya(selectedDetail)}>Cetak Rincian Biaya</button>
+                    <button type="button" class="rounded-[9px] border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-[#1B2856] transition hover:bg-blue-100 cursor-pointer" on:click={() => printRincianBiaya(selectedDetail)}>Cetak Rincian Biaya</button>
                     <button type="button" class="rounded-[9px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer" on:click={() => printDaftarPenerimaan(selectedDetail)}>Cetak Daftar Penerimaan</button>
                     <button type="button" class="rounded-[9px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer" on:click={() => printDpr(selectedDetail)}>Cetak DPR</button>
                 </div>
@@ -717,12 +720,12 @@
                     {#if isVerifier}
                         <a
                             href={`/dashboard/admin/perdin?type=dalkot&search=${encodeURIComponent(selectedDetail.businessId)}`}
-                            class="inline-flex items-center justify-center gap-1.5 rounded-[9px] border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-[#14378c] transition hover:bg-blue-100"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-[9px] border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-[#1B2856] transition hover:bg-blue-100"
                         >
                             <Check size={14} /> Verifikasi &amp; Anggaran
                         </a>
                     {/if}
-                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-[9px] bg-[#14378c] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0f2b70] cursor-pointer" on:click={() => goto(`/dashboard/dalkot/pengajuan?id=${encodeURIComponent(selectedDetail.id)}`)}>
+                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-[9px] bg-[#1B2856] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#131D42] cursor-pointer" on:click={() => goto(`/dashboard/dalkot/pengajuan?id=${encodeURIComponent(selectedDetail.id)}`)}>
                         <Pencil size={14} /> Ubah Pengajuan
                     </button>
                     <button type="button" class="rounded-[9px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer" on:click={closeDetailModal}>Tutup</button>

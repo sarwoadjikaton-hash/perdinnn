@@ -1,12 +1,19 @@
 <script>
     import { page } from '$app/stores';
     import { beforeNavigate } from '$app/navigation';
+    import { tick } from 'svelte';
     import { userStore } from '$lib/features/auth/store';
-    import { fade, fly } from 'svelte/transition';
-    import { cubicOut } from 'svelte/easing';
+    import { mobileStackCommand } from '$lib/shared/stores/mobile-nav';
+    import { fade } from 'svelte/transition';
 
     /** @type {null | 'pengajuan' | 'operasional' | 'administrasi'} */
     let activeSheet = null;
+    /** @type {null | { id: string; title: string; subtitle: string; icon: string; items: Array<{ label: string; href: string; icon: string; exact?: boolean; role: string | string[] }> }} */
+    let pushedGroup = null;
+    /** Keep last pushed group mounted briefly during pop animation */
+    let displayedGroup = null;
+    /** @type {ReturnType<typeof setTimeout> | null} */
+    let popTimer = null;
 
     $: activeRoute = $page.url?.pathname || '/dashboard';
     $: activeSearch = $page.url?.search || '';
@@ -22,7 +29,8 @@
         calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
         layers: 'M12 3l8.5 4.5L12 12 3.5 7.5 12 3zm0 9l8.5-4.5M12 12l-8.5-4.5M20.5 12L12 16.5 3.5 12m17 4.5L12 21l-8.5-4.5',
         admin: 'M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75',
-        plus: 'M12 5v14m7-7H5',
+        plane: 'M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z',
+        close: 'M6 18L18 6M6 6l12 12',
         mapPin: 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z',
         map: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
         globe: 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918',
@@ -42,10 +50,10 @@
             icon: icons.mapPin,
             exact: true,
             role: allRoles,
-            tx: '-92px',
-            ty: '-70px',
+            tx: '-96px',
+            ty: '-76px',
             openDelay: '0ms',
-            closeDelay: '45ms'
+            closeDelay: '40ms'
         },
         {
             label: 'Luar Kota',
@@ -54,8 +62,8 @@
             exact: true,
             role: allRoles,
             tx: '0px',
-            ty: '-100px',
-            openDelay: '45ms',
+            ty: '-108px',
+            openDelay: '40ms',
             closeDelay: '0ms'
         },
         {
@@ -64,16 +72,19 @@
             icon: icons.globe,
             exact: true,
             role: allRoles,
-            tx: '92px',
-            ty: '-70px',
-            openDelay: '90ms',
-            closeDelay: '45ms'
+            tx: '96px',
+            ty: '-76px',
+            openDelay: '80ms',
+            closeDelay: '40ms'
         }
     ];
 
     const operasionalGroups = [
         {
+            id: 'dalkot',
             title: 'Dinas Dalam Kota',
+            subtitle: 'Daftar kegiatan, laporan berkas, dan rekap Dalkot',
+            icon: icons.mapPin,
             items: [
                 { label: 'Daftar Dalkot', href: '/dashboard/dalkot', icon: icons.mapPin, exact: true, role: allRoles },
                 { label: 'Laporan & Berkas', href: '/dashboard/dalkot/laporan', icon: icons.receipt, role: allRoles },
@@ -81,21 +92,30 @@
             ]
         },
         {
+            id: 'luar-kota',
             title: 'Dinas Luar Kota',
+            subtitle: 'Daftar pengajuan dan laporan perjalanan luar kota',
+            icon: icons.map,
             items: [
                 { label: 'Daftar Luar Kota', href: '/dashboard/pengajuan', icon: icons.map, exact: true, role: allRoles },
                 { label: 'Laporan & Berkas', href: '/dashboard/laporan', icon: icons.receipt, role: allRoles }
             ]
         },
         {
+            id: 'luar-negeri',
             title: 'Dinas Luar Negeri',
+            subtitle: 'Daftar perjalanan dan laporan dinas luar negeri',
+            icon: icons.globe,
             items: [
                 { label: 'Daftar Luar Negeri', href: '/dashboard/luar-negeri', icon: icons.globe, exact: true, role: allRoles },
                 { label: 'Laporan & Berkas', href: '/dashboard/luar-negeri/laporan', icon: icons.receipt, role: allRoles }
             ]
         },
         {
-            title: 'Verifikasi & Keuangan Perjadin',
+            id: 'keuangan',
+            title: 'Verifikasi & Keuangan',
+            subtitle: 'Verifikasi biaya, sumber dana, dan ekspor Excel',
+            icon: icons.cash,
             items: [
                 { label: 'Verifikasi & Rekap Biaya', href: '/dashboard/admin/perdin', icon: icons.cash, role: financeRoles },
                 { label: 'Sumber Dana Perjadin', href: '/dashboard/keuangan/sumber-dana', icon: icons.cash, role: financeRoles },
@@ -103,7 +123,10 @@
             ]
         },
         {
+            id: 'gup',
             title: 'Belanja Operasional (GUP & LS)',
+            subtitle: 'Pengajuan GUP, LS bulanan, dan rekapitulasi',
+            icon: icons.receipt,
             items: [
                 { label: 'Pengajuan GUP', href: '/dashboard/gup', icon: icons.receipt, exact: true, role: financeRoles },
                 { label: 'LS Bulanan', href: '/dashboard/gup/ls', icon: icons.cash, role: financeRoles },
@@ -114,7 +137,10 @@
 
     const adminGroups = [
         {
+            id: 'tata-naskah',
             title: 'Tata Naskah & Pengaturan',
+            subtitle: 'Pimpinan, surat tugas, penandatanganan, dan akun',
+            icon: icons.penSign,
             items: [
                 { label: 'Pimpinan & Pendamping', href: '/dashboard/admin/pimpinan', icon: icons.users, role: allRoles },
                 { label: 'Surat Tugas (Tata Naskah)', href: '/dashboard/admin/surat-tugas', icon: icons.penSign, role: allRoles },
@@ -123,7 +149,10 @@
             ]
         },
         {
+            id: 'bantuan',
             title: 'Bantuan',
+            subtitle: 'Tanya cepat data perjalanan & anggaran',
+            icon: icons.chatbot,
             items: [
                 { label: 'Asisten Data', href: '/dashboard/chatbot', icon: icons.chatbot, role: allRoles }
             ]
@@ -162,6 +191,11 @@
         return normalizedCurrent.startsWith(`${targetPath}/`);
     }
 
+    /** @param {{ items: Array<{ href: string; exact?: boolean; role: string | string[] }> }} group */
+    function isGroupActive(group, currentPath, currentSearch) {
+        return group.items.some((item) => hasAccess(item.role) && isItemActive(item, currentPath, currentSearch));
+    }
+
     $: isBerandaRoute = activeRoute === '/dashboard' || activeRoute === '/dashboard/';
     $: isAgendaRoute = activeRoute.startsWith('/dashboard/agenda-pimpinan');
     $: isPengajuanCreateRoute =
@@ -179,201 +213,408 @@
     $: berandaActive = !activeSheet && isBerandaRoute;
     $: agendaActive = !activeSheet && isAgendaRoute;
     $: pengajuanOpen = activeSheet === 'pengajuan';
+    $: pengajuanActive = pengajuanOpen || (!activeSheet && isPengajuanCreateRoute);
     $: operasionalActive = activeSheet === 'operasional' || (!activeSheet && isOperasionalRoute);
     $: adminActive = activeSheet === 'administrasi' || (!activeSheet && isAdminRoute);
 
+    $: activeTabIndex = pengajuanActive
+        ? 2
+        : operasionalActive
+          ? 3
+          : adminActive
+            ? 4
+            : agendaActive
+              ? 1
+              : 0;
+
+    $: visibleOperasionalGroups = operasionalGroups
+        .map((g) => ({ ...g, visibleItems: g.items.filter((i) => hasAccess(i.role)) }))
+        .filter((g) => g.visibleItems.length > 0);
+
+    $: visibleAdminGroups = adminGroups
+        .map((g) => ({ ...g, visibleItems: g.items.filter((i) => hasAccess(i.role)) }))
+        .filter((g) => g.visibleItems.length > 0);
+
+    $: currentStackGroups =
+        activeSheet === 'operasional'
+            ? visibleOperasionalGroups
+            : activeSheet === 'administrasi'
+              ? visibleAdminGroups
+              : [];
+
+    $: stackRootTitle =
+        activeSheet === 'operasional'
+            ? hasFinanceAccess
+                ? 'Perdin & GUP'
+                : 'Perjalanan'
+            : 'Administrasi';
+
+    $: isStackScreenOpen = activeSheet === 'operasional' || activeSheet === 'administrasi';
+
+    let lastHandledCommandNonce = 0;
+
+    $: if ($mobileStackCommand && $mobileStackCommand.nonce !== lastHandledCommandNonce) {
+        lastHandledCommandNonce = $mobileStackCommand.nonce;
+        openStackFromCommand($mobileStackCommand.sheet, $mobileStackCommand.groupId ?? null);
+    }
+
+    /**
+     * @param {'operasional' | 'administrasi'} sheet
+     * @param {string | null} groupId
+     */
+    function openStackFromCommand(sheet, groupId) {
+        if (popTimer) {
+            clearTimeout(popTimer);
+            popTimer = null;
+        }
+        activeSheet = sheet;
+        const sourceGroups = sheet === 'operasional' ? visibleOperasionalGroups : visibleAdminGroups;
+        const targetGroup = groupId ? sourceGroups.find((g) => g.id === groupId) : null;
+        if (targetGroup && targetGroup.visibleItems.length > 1) {
+            const hydrated = {
+                id: targetGroup.id,
+                title: targetGroup.title,
+                subtitle: targetGroup.subtitle,
+                icon: targetGroup.icon,
+                items: targetGroup.visibleItems
+            };
+            displayedGroup = hydrated;
+            pushedGroup = hydrated;
+        } else {
+            displayedGroup = null;
+            pushedGroup = null;
+        }
+    }
+
     /** @param {'pengajuan' | 'operasional' | 'administrasi'} sheet */
     function toggleSheet(sheet) {
-        activeSheet = activeSheet === sheet ? null : sheet;
+        if (popTimer) {
+            clearTimeout(popTimer);
+            popTimer = null;
+        }
+        if (activeSheet === sheet) {
+            closeSheet();
+            return;
+        }
+        pushedGroup = null;
+        displayedGroup = null;
+        activeSheet = sheet;
+    }
+
+    /** @param {typeof operasionalGroups[number] & { visibleItems: typeof operasionalGroups[number]['items'] }} group */
+    async function pushGroup(group) {
+        if (popTimer) {
+            clearTimeout(popTimer);
+            popTimer = null;
+        }
+        const nextGroup = {
+            id: group.id,
+            title: group.title,
+            subtitle: group.subtitle,
+            icon: group.icon,
+            items: group.visibleItems
+        };
+        displayedGroup = nextGroup;
+        await tick();
+        requestAnimationFrame(() => {
+            if (displayedGroup === nextGroup) {
+                pushedGroup = nextGroup;
+            }
+        });
+    }
+
+    function popGroup() {
+        pushedGroup = null;
+        if (popTimer) clearTimeout(popTimer);
+        popTimer = setTimeout(() => {
+            displayedGroup = null;
+            popTimer = null;
+        }, 300);
     }
 
     function closeSheet() {
+        if (popTimer) {
+            clearTimeout(popTimer);
+            popTimer = null;
+        }
         activeSheet = null;
+        pushedGroup = null;
+        displayedGroup = null;
     }
 
     /** @param {KeyboardEvent} e */
     function handleKeydown(e) {
         if (e.key === 'Escape' && activeSheet) {
-            closeSheet();
+            if (pushedGroup) {
+                popGroup();
+            } else {
+                closeSheet();
+            }
         }
     }
 
     beforeNavigate(() => {
-        activeSheet = null;
+        closeSheet();
     });
 </script>
 
 <svelte:window on:keydown={handleKeydown} />
 
-{#if activeSheet}
-    <!-- Backdrop -->
+{#if pengajuanOpen}
+    <!-- Backdrop for Center Pengajuan Radial Bloom Menu -->
     <button
         type="button"
-        aria-label="Tutup menu"
-        class="fixed inset-0 z-40 md:hidden print:hidden {activeSheet === 'pengajuan' ? 'bg-[#1c1917]/20' : 'bg-[#1c1917]/35'}"
+        aria-label="Tutup menu pengajuan"
+        class="fixed inset-0 z-40 md:hidden print:hidden bg-[#1B2856]/25 backdrop-blur-[1.5px]"
         on:click={closeSheet}
         transition:fade={{ duration: 150 }}
     ></button>
+{/if}
 
-    {#if activeSheet !== 'pengajuan'}
-        <!-- Floating Sheet Panel for Perdin & GUP / Administrasi -->
+{#if isStackScreenOpen}
+    <!-- Native iOS Settings-Style Stack Navigation sitting cleanly below the persistent Dashboard Top Navbar -->
+    <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={stackRootTitle}
+        class="fixed inset-x-0 top-[calc(57px+env(safe-area-inset-top))] bottom-0 z-40 md:hidden print:hidden bg-[#F7F3EB] overflow-hidden"
+        transition:fade={{ duration: 160 }}
+    >
+        <!-- LEVEL 1: Root Stack Screen (slides gently left with parallax when Level 2 pushes in) -->
         <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeSheet === 'operasional' ? 'Menu Perjalanan Dinas dan Belanja Operasional' : 'Menu Administrasi'}
-            class="fixed inset-x-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-50 md:hidden print:hidden mx-auto w-[calc(100%-1.5rem)] max-w-[420px] rounded-[20px] border border-[#e6e3dc] bg-[#fdfcfa] shadow-[0_12px_32px_rgba(28,25,23,0.14),0_2px_8px_rgba(28,25,23,0.06)] flex flex-col max-h-[70dvh] overflow-hidden"
-            in:fly={{ y: 16, duration: 200, easing: cubicOut }}
-            out:fade={{ duration: 130 }}
+            class="ios-stack-root absolute inset-0 flex flex-col pb-[calc(6rem+env(safe-area-inset-bottom))]"
+            class:is-pushed={Boolean(pushedGroup)}
         >
-            <!-- Sheet Header -->
-            <div class="flex items-start justify-between gap-3 border-b border-[#e6e3dc] px-5 pt-4 pb-3.5 shrink-0">
-                <div class="min-w-0">
-                    <h2 class="text-[15px] font-semibold text-[#1c1917] leading-snug">
-                        {#if activeSheet === 'operasional'}
-                            {hasFinanceAccess ? 'Perjadin & Belanja Operasional' : 'Daftar & Laporan Perjalanan'}
-                        {:else}
-                            Administrasi
-                        {/if}
-                    </h2>
-                    <p class="mt-0.5 text-[12px] text-[#78716c]">
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6">
+                <!-- iOS Back Row right below Navbar -->
+                <div class="mb-3">
+                    <button
+                        type="button"
+                        on:click={closeSheet}
+                        class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span>Kembali</span>
+                    </button>
+                </div>
+
+                <!-- iOS Large Title -->
+                <div class="mb-5">
+                    <h1 class="text-[26px] font-semibold tracking-tight text-[#1B2856] leading-tight">
+                        {stackRootTitle}
+                    </h1>
+                    <p class="mt-1 text-[13px] text-[#6E7894]">
                         {#if activeSheet === 'operasional'}
                             {hasFinanceAccess
-                                ? 'Daftar perjalanan, laporan berkas, verifikasi biaya, dan GUP/LS'
-                                : 'Daftar perjalanan dinas serta laporan berkas'}
+                                ? 'Pilih kategori perjalanan dinas atau belanja operasional'
+                                : 'Pilih kategori perjalanan dinas untuk melihat daftar dan laporan'}
                         {:else}
-                            Pengaturan tata naskah, data pimpinan, dan bantuan
+                            Pilih menu pengaturan tata naskah, data pimpinan, dan bantuan
                         {/if}
                     </p>
                 </div>
-                <button
-                    type="button"
-                    on:click={closeSheet}
-                    aria-label="Tutup panel menu"
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#78716c] hover:bg-[#f2f0eb] hover:text-[#1c1917] transition-colors"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
 
-            <!-- Sheet Scrollable Content -->
-            <div class="overflow-y-auto px-4 pt-4 pb-5 space-y-5">
-                {#if activeSheet === 'operasional'}
-                    {#each operasionalGroups as group}
-                        {@const visibleItems = group.items.filter((item) => hasAccess(item.role))}
-                        {#if visibleItems.length > 0}
-                            <div>
-                                <p class="px-1 mb-2 text-[12px] font-medium text-[#78716c]">
-                                    {group.title}
-                                </p>
-                                <div class="rounded-[12px] border border-[#e6e3dc] bg-white p-1 space-y-0.5">
-                                    {#each visibleItems as item}
-                                        {@const active = isItemActive(item, activeRoute, activeSearch)}
-                                        <a
-                                            href={item.href}
-                                            on:click={closeSheet}
-                                            class="flex h-11 items-center justify-between gap-3 rounded-[8px] px-3 transition-colors {active
-                                                ? 'bg-[#eef2fa] text-[#14378c] font-medium'
-                                                : 'text-[#1c1917] hover:bg-[#f2f0eb]/70'}"
-                                        >
-                                            <span class="flex min-w-0 items-center gap-3">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-[18px] w-[18px] shrink-0 {active ? 'text-[#14378c]' : 'text-[#78716c]'}"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke="currentColor"
-                                                    stroke-width="1.5"
-                                                >
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
-                                                </svg>
-                                                <span class="truncate text-[14px]">{item.label}</span>
-                                            </span>
-                                            {#if active}
-                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#14378c]"></span>
-                                            {:else}
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#78716c]/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                                </svg>
-                                            {/if}
-                                        </a>
-                                    {/each}
+                <!-- iOS Grouped White Card List -->
+                <div class="overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_1px_3px_rgba(27,40,86,0.04)] divide-y divide-[#EFE9DE]">
+                    {#each currentStackGroups as group}
+                        {@const groupActive = isGroupActive(group, activeRoute, activeSearch)}
+                        {@const isSingleDirect = group.visibleItems.length === 1}
+                        {#if isSingleDirect}
+                            <a
+                                href={group.visibleItems[0].href}
+                                on:click={closeSheet}
+                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EFE9DE]/70"
+                            >
+                                <div class="flex min-w-0 items-center gap-3.5">
+                                    <span
+                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
+                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
+                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
+                                        </svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-[15px] font-medium text-[#1B2856] leading-snug">
+                                            {group.visibleItems[0].label}
+                                        </p>
+                                        <p class="truncate text-[12px] text-[#6E7894] leading-snug">
+                                            {group.subtitle}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
+                                {#if groupActive}
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#C85300]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                {:else}
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                {/if}
+                            </a>
+                        {:else}
+                            <button
+                                type="button"
+                                on:click={() => pushGroup(group)}
+                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EFE9DE]/70 cursor-pointer"
+                            >
+                                <div class="flex min-w-0 items-center gap-3.5">
+                                    <span
+                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
+                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
+                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
+                                        </svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <p class="truncate text-[15px] font-medium text-[#1B2856] leading-snug">
+                                                {group.title}
+                                            </p>
+                                            {#if groupActive}
+                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A1A]"></span>
+                                            {/if}
+                                        </div>
+                                        <p class="truncate text-[12px] text-[#6E7894] leading-snug">
+                                            {group.subtitle}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex shrink-0 items-center gap-1.5">
+                                    <span class="font-mono text-[12px] text-[#6E7894] tabular-nums">
+                                        {group.visibleItems.length}
+                                    </span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </div>
+                            </button>
                         {/if}
                     {/each}
-                {:else if activeSheet === 'administrasi'}
-                    {#each adminGroups as group}
-                        {@const visibleItems = group.items.filter((item) => hasAccess(item.role))}
-                        {#if visibleItems.length > 0}
-                            <div>
-                                <p class="px-1 mb-2 text-[12px] font-medium text-[#78716c]">
-                                    {group.title}
-                                </p>
-                                <div class="rounded-[12px] border border-[#e6e3dc] bg-white p-1 space-y-0.5">
-                                    {#each visibleItems as item}
-                                        {@const active = isItemActive(item, activeRoute, activeSearch)}
-                                        <a
-                                            href={item.href}
-                                            on:click={closeSheet}
-                                            class="flex h-11 items-center justify-between gap-3 rounded-[8px] px-3 transition-colors {active
-                                                ? 'bg-[#eef2fa] text-[#14378c] font-medium'
-                                                : 'text-[#1c1917] hover:bg-[#f2f0eb]/70'}"
-                                        >
-                                            <span class="flex min-w-0 items-center gap-3">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-[18px] w-[18px] shrink-0 {active ? 'text-[#14378c]' : 'text-[#78716c]'}"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke="currentColor"
-                                                    stroke-width="1.5"
-                                                >
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
-                                                </svg>
-                                                <span class="truncate text-[14px]">{item.label}</span>
-                                            </span>
-                                            {#if active}
-                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#14378c]"></span>
-                                            {:else}
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#78716c]/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                                </svg>
-                                            {/if}
-                                        </a>
-                                    {/each}
-                                </div>
-                            </div>
-                        {/if}
-                    {/each}
-                {/if}
+                </div>
             </div>
         </div>
-    {/if}
+
+        <!-- LEVEL 2: Pushed Deeper Stack Screen (slides in from 100% right → 0, pops back 0 → 100% right) -->
+        {#if displayedGroup}
+            <div
+                class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F7F3EB] pb-[calc(6rem+env(safe-area-inset-bottom))]"
+                class:is-open={Boolean(pushedGroup)}
+            >
+                <!-- Deeper Stack Screen Content -->
+                <div class="flex-1 overflow-y-auto px-4 pt-3 pb-6">
+                    <!-- iOS Back Row right below Navbar -->
+                    <div class="mb-3">
+                        <button
+                            type="button"
+                            on:click={popGroup}
+                            class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            <span>{stackRootTitle}</span>
+                        </button>
+                    </div>
+
+                    <div class="mb-5">
+                        <h2 class="text-[24px] font-semibold tracking-tight text-[#1B2856] leading-tight">
+                            {displayedGroup.title}
+                        </h2>
+                        <p class="mt-1 text-[13px] text-[#6E7894]">
+                            {displayedGroup.subtitle}
+                        </p>
+                    </div>
+
+                    <div class="overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_1px_3px_rgba(27,40,86,0.04)] divide-y divide-[#EFE9DE]">
+                        {#each displayedGroup.items as item}
+                            {@const active = isItemActive(item, activeRoute, activeSearch)}
+                            <a
+                                href={item.href}
+                                on:click={closeSheet}
+                                class="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-[#EFE9DE]/70 {active
+                                    ? 'bg-[#FCF9F4]'
+                                    : ''}"
+                            >
+                                <span class="flex min-w-0 items-center gap-3.5">
+                                    <span
+                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {active
+                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
+                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            class="h-[18px] w-[18px]"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            stroke-width="1.6"
+                                        >
+                                            <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
+                                        </svg>
+                                    </span>
+                                    <span class="truncate text-[15px] {active ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]'}">
+                                        {item.label}
+                                    </span>
+                                </span>
+
+                                {#if active}
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-[#C85300]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                {:else}
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                {/if}
+                            </a>
+                        {/each}
+                    </div>
+                </div>
+            </div>
+        {/if}
+    </div>
 {/if}
 
-<!-- iPhone-Style Floating Pill Bottom Navigation Bar (Mobile Only) -->
+<!-- Transparent Floating Pill Bottom Navigation Bar with iOS Sliding Indicator (Mobile Only) -->
 <nav
     aria-label="Navigasi bawah"
     class="pointer-events-none fixed inset-x-0 bottom-0 z-50 md:hidden print:hidden px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
 >
     <div
-        class="pointer-events-auto mx-auto grid h-[62px] w-full max-w-[388px] grid-cols-[1fr_1fr_56px_1fr_1fr] items-center rounded-full border border-[#e6e3dc] bg-[#fdfcfa]/92 px-2 backdrop-blur-xl shadow-[0_10px_28px_rgba(28,25,23,0.12),0_2px_6px_rgba(28,25,23,0.05)]"
+        class="glass-nav-bar pointer-events-auto relative mx-auto grid h-[64px] w-full max-w-[396px] grid-cols-5 items-center rounded-full p-1.5"
+        style="--active-idx: {activeTabIndex};"
     >
+        <!-- Sliding iOS Active Capsule Indicator -->
+        <div aria-hidden="true" class="glass-nav-slider"></div>
+
         <!-- 1. Beranda -->
         <a
             href="/dashboard"
             on:click={closeSheet}
             aria-current={berandaActive ? 'page' : undefined}
-            class="flex h-12 flex-col items-center justify-center gap-1 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] {berandaActive
-                ? 'bg-[#eef2fa] text-[#14378c]'
-                : 'text-[#78716c] hover:text-[#1c1917]'}"
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] {berandaActive
+                ? 'text-[#1B2856]'
+                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width={berandaActive ? '1.85' : '1.5'}>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[18px] w-[18px] {berandaActive ? 'text-[#C85300]' : ''}"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width={berandaActive ? '1.9' : '1.55'}
+            >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.home} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {berandaActive ? 'font-semibold text-[#14378c]' : 'font-medium text-[#57534e]'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {berandaActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
                 Beranda
             </span>
         </a>
@@ -383,20 +624,27 @@
             href="/dashboard/agenda-pimpinan"
             on:click={closeSheet}
             aria-current={agendaActive ? 'page' : undefined}
-            class="flex h-12 flex-col items-center justify-center gap-1 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] {agendaActive
-                ? 'bg-[#eef2fa] text-[#14378c]'
-                : 'text-[#78716c] hover:text-[#1c1917]'}"
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] {agendaActive
+                ? 'text-[#1B2856]'
+                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width={agendaActive ? '1.85' : '1.5'}>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[18px] w-[18px] {agendaActive ? 'text-[#C85300]' : ''}"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width={agendaActive ? '1.9' : '1.55'}
+            >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.calendar} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {agendaActive ? 'font-semibold text-[#14378c]' : 'font-medium text-[#57534e]'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {agendaActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
                 Agenda
             </span>
         </a>
 
-        <!-- 3. Center Circular Pengajuan Button (+ rotates to ×) + Radial Arc Bloom/Fold Items -->
-        <div class="relative flex items-center justify-center">
+        <!-- 3. Center Pengajuan (Airplane Icon) + Curved Radial Bloom/Fold Options -->
+        <div class="relative z-20 flex h-full items-center justify-center">
             <!-- Radial Arc Options (always mounted so they bloom out FROM button & fold back INTO button) -->
             <div
                 aria-hidden={!pengajuanOpen}
@@ -409,27 +657,27 @@
                             href={item.href}
                             tabindex={pengajuanOpen ? 0 : -1}
                             on:click={closeSheet}
-                            class="pengajuan-arc-item group absolute left-0 top-0 flex w-[82px] flex-col items-center {pengajuanOpen ? 'is-open' : ''}"
+                            class="pengajuan-arc-item group absolute left-0 top-0 flex w-[84px] flex-col items-center {pengajuanOpen ? 'is-open' : ''}"
                             style="--tx: {item.tx}; --ty: {item.ty}; --open-delay: {item.openDelay}; --close-delay: {item.closeDelay};"
                         >
                             <span
-                                class="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_8px_20px_rgba(20,55,140,0.26),0_2px_6px_rgba(28,25,23,0.10)] ring-2 ring-[#fdfcfa] transition-colors {active
-                                    ? 'bg-white text-[#14378c]'
-                                    : 'bg-[#14378c] text-white group-hover:bg-[#0f2b70]'}"
+                                class="glass-arc-chip flex h-12 w-12 items-center justify-center rounded-full transition-colors {active
+                                    ? 'is-active text-[#1B2856]'
+                                    : 'text-[#F7F3EB]'}"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    class="h-5 w-5"
+                                    class="h-[18px] w-[18px]"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
-                                    stroke-width="1.6"
+                                    stroke-width="1.75"
                                 >
                                     <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
                                 </svg>
                             </span>
                             <span
-                                class="mt-1.5 whitespace-nowrap rounded-full border border-[#e6e3dc] bg-[#fdfcfa] px-2.5 py-0.5 text-[11px] font-medium text-[#1c1917] shadow-[0_2px_8px_rgba(28,25,23,0.08)]"
+                                class="glass-arc-label mt-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[#1B2856]"
                             >
                                 {item.label}
                             </span>
@@ -444,20 +692,35 @@
                 aria-expanded={pengajuanOpen}
                 aria-haspopup="menu"
                 aria-label={pengajuanOpen ? 'Tutup menu pengajuan' : 'Buat pengajuan perjalanan dinas'}
-                class="relative z-20 flex h-11 w-11 items-center justify-center rounded-full text-white transition-[background-color,transform] duration-200 active:scale-[0.93] cursor-pointer shadow-[0_4px_12px_rgba(20,55,140,0.28)] {pengajuanOpen || isPengajuanCreateRoute
-                    ? 'bg-[#0f2b70]'
-                    : 'bg-[#14378c] hover:bg-[#0f2b70]'}"
+                class="relative z-20 flex h-full w-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {pengajuanActive
+                    ? 'text-[#1B2856]'
+                    : 'text-[#1B2856]/80 hover:text-[#1B2856]'}"
             >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-5 w-5 transition-transform duration-200 {pengajuanOpen ? 'rotate-45' : 'rotate-0'}"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                >
-                    <path stroke-linecap="round" stroke-linejoin="round" d={icons.plus} />
-                </svg>
+                <span class="relative flex h-[18px] w-[18px] items-center justify-center">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="absolute h-[18px] w-[18px] transition-[opacity,transform] duration-200 {pengajuanActive ? 'text-[#C85300]' : 'text-[#1B2856]'} {pengajuanOpen ? 'scale-50 opacity-0 -rotate-45' : 'scale-100 opacity-100 rotate-0'}"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width={pengajuanActive ? '1.9' : '1.6'}
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d={icons.plane} />
+                    </svg>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="absolute h-[18px] w-[18px] text-[#C85300] transition-[opacity,transform] duration-200 {pengajuanOpen ? 'scale-100 opacity-100 rotate-0' : 'scale-50 opacity-0 rotate-45'}"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d={icons.close} />
+                    </svg>
+                </span>
+                <span class="whitespace-nowrap text-[10px] leading-none {pengajuanActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/80'}">
+                    Pengajuan
+                </span>
             </button>
         </div>
 
@@ -467,14 +730,21 @@
             on:click={() => toggleSheet('operasional')}
             aria-expanded={activeSheet === 'operasional'}
             aria-haspopup="dialog"
-            class="flex h-12 flex-col items-center justify-center gap-1 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] cursor-pointer {operasionalActive
-                ? 'bg-[#eef2fa] text-[#14378c]'
-                : 'text-[#78716c] hover:text-[#1c1917]'}"
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {operasionalActive
+                ? 'text-[#1B2856]'
+                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width={operasionalActive ? '1.85' : '1.5'}>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[18px] w-[18px] {operasionalActive ? 'text-[#C85300]' : ''}"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width={operasionalActive ? '1.9' : '1.55'}
+            >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.layers} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {operasionalActive ? 'font-semibold text-[#14378c]' : 'font-medium text-[#57534e]'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {operasionalActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
                 {hasFinanceAccess ? 'Perdin & GUP' : 'Perjalanan'}
             </span>
         </button>
@@ -485,14 +755,21 @@
             on:click={() => toggleSheet('administrasi')}
             aria-expanded={activeSheet === 'administrasi'}
             aria-haspopup="dialog"
-            class="flex h-12 flex-col items-center justify-center gap-1 rounded-full transition-[color,background-color,transform] duration-150 active:scale-[0.95] cursor-pointer {adminActive
-                ? 'bg-[#eef2fa] text-[#14378c]'
-                : 'text-[#78716c] hover:text-[#1c1917]'}"
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {adminActive
+                ? 'text-[#1B2856]'
+                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width={adminActive ? '1.85' : '1.5'}>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[18px] w-[18px] {adminActive ? 'text-[#C85300]' : ''}"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width={adminActive ? '1.9' : '1.55'}
+            >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.admin} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {adminActive ? 'font-semibold text-[#14378c]' : 'font-medium text-[#57534e]'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {adminActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
                 Administrasi
             </span>
         </button>
@@ -500,13 +777,98 @@
 </nav>
 
 <style>
+    /* Transparent Cream Frosted Glass Floating Pill */
+    .glass-nav-bar {
+        background: rgba(247, 243, 235, 0.34);
+        backdrop-filter: blur(20px) saturate(175%);
+        -webkit-backdrop-filter: blur(20px) saturate(175%);
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.80),
+            inset 0 -1px 1px rgba(27, 40, 86, 0.06),
+            0 10px 26px -6px rgba(27, 40, 86, 0.18),
+            0 2px 6px rgba(27, 40, 86, 0.06);
+    }
+
+    /* iOS Sliding Active Pill Indicator (GPU transform only) */
+    .glass-nav-slider {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 6px;
+        width: calc((100% - 12px) / 5);
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(228, 220, 206, 0.85);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.96),
+            0 2px 8px rgba(27, 40, 86, 0.10);
+        transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
+        transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: transform;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* iOS Settings Stack Nav Push / Pop Parallax */
+    .ios-stack-root {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition:
+            transform 300ms cubic-bezier(0.32, 0.72, 0, 1),
+            opacity 260ms cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: transform, opacity;
+    }
+
+    .ios-stack-root.is-pushed {
+        transform: translate3d(-26%, 0, 0);
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    .ios-stack-pushed {
+        transform: translate3d(100%, 0, 0);
+        box-shadow: -10px 0 28px rgba(27, 40, 86, 0.12);
+        transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: transform;
+    }
+
+    .ios-stack-pushed.is-open {
+        transform: translate3d(0, 0, 0);
+    }
+
+    /* Pengajuan Center Radial Bloom / Fold Animation (Navy + Orange + Cream) */
+    .glass-arc-chip {
+        background: #1B2856;
+        border: 2px solid #F7F3EB;
+        box-shadow:
+            0 8px 20px -4px rgba(27, 40, 86, 0.34),
+            0 2px 6px rgba(27, 40, 86, 0.14);
+    }
+
+    .glass-arc-chip.is-active {
+        background: #FF7A1A;
+        border-color: #F7F3EB;
+        box-shadow:
+            0 8px 20px -4px rgba(255, 122, 26, 0.38),
+            0 2px 6px rgba(27, 40, 86, 0.12);
+    }
+
+    .glass-arc-label {
+        background: rgba(247, 243, 235, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid #E4DCCE;
+        box-shadow: 0 3px 10px rgba(27, 40, 86, 0.12);
+    }
+
     .pengajuan-arc-item {
         opacity: 0;
         pointer-events: none;
         transform: translate(-50%, -50%) scale(0.32);
         transition:
-            transform 230ms cubic-bezier(0.4, 0, 0.2, 1) var(--close-delay, 0ms),
-            opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) var(--close-delay, 0ms);
+            transform 220ms cubic-bezier(0.32, 0.72, 0, 1) var(--close-delay, 0ms),
+            opacity 170ms cubic-bezier(0.32, 0.72, 0, 1) var(--close-delay, 0ms);
         will-change: transform, opacity;
     }
 
@@ -515,13 +877,22 @@
         pointer-events: auto;
         transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(1);
         transition:
-            transform 280ms cubic-bezier(0.22, 1, 0.36, 1) var(--open-delay, 0ms),
-            opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--open-delay, 0ms);
+            transform 280ms cubic-bezier(0.32, 0.72, 0, 1) var(--open-delay, 0ms),
+            opacity 200ms cubic-bezier(0.32, 0.72, 0, 1) var(--open-delay, 0ms);
     }
 
     .pengajuan-arc-item.is-open:active {
         transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(0.94);
         transition-duration: 120ms;
         transition-delay: 0ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glass-nav-slider,
+        .ios-stack-root,
+        .ios-stack-pushed,
+        .pengajuan-arc-item {
+            transition-duration: 0ms;
+        }
     }
 </style>

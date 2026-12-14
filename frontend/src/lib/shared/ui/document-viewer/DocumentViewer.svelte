@@ -1,7 +1,7 @@
 <script>
     import { onMount, onDestroy, untrack } from 'svelte';
     import Button from '$lib/shared/ui/button/Button.svelte';
-    import LottieLoader from '../loader/LottieLoader.svelte';
+    import SkeletonPage from '../loader/SkeletonPage.svelte';
     import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
     import { getBlobUrl } from '$lib/shared/utils/utils';
 
@@ -448,11 +448,8 @@
     <!-- Content -->
     <div class="flex-1 overflow-hidden relative flex justify-center items-center bg-slate-200/50 touch-none">
         {#if loading}
-            <div class="absolute inset-0 flex items-center justify-center bg-white/80 z-20 ">
-                <div class="flex flex-col items-center gap-1">
-                    <LottieLoader size="60px" />
-                    <span class="text-sm font-semibold text-slate-600 animate-pulse tracking-wide mt-4">Memproses Dokumen...</span>
-                </div>
+            <div class="absolute inset-0 flex items-center justify-center bg-[#F7F3EB]/90 z-20 p-4 overflow-y-auto">
+                <SkeletonPage variant="document" />
             </div>
         {/if}
 
