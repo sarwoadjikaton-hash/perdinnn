@@ -179,7 +179,7 @@
     <title>Agenda Pimpinan - SIPERDIN Kemnaker RI</title>
 </svelte:head>
 
-<div class="w-full space-y-5 pb-12">
+<div class="w-full space-y-5">
     <!-- Top Header Banner -->
     <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

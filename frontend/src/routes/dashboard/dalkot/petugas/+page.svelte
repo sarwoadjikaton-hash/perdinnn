@@ -2,7 +2,7 @@
     <title>Petugas Protokol | SIPERDIN</title>
 </svelte:head>
 
-<div class="w-full space-y-6 pb-20">
+<div class="w-full space-y-6">
     <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
         <p class="text-sm font-semibold text-blue-600">Modul Dalkot</p>
 

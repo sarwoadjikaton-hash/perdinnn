@@ -67,7 +67,7 @@ func JWTMiddleware(cfg *config.Config, repo user.Repository) echo.MiddlewareFunc
 			// Store user info in context
 			c.Set("user_id", claims["user_id"])
 			c.Set("role", claims["role"])
-			c.Set("email", claims["email"])
+			c.Set("email", user.Email)
 
 			return next(c)
 		}

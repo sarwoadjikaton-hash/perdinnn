@@ -202,27 +202,36 @@
             </div>
         </div>
     {:else}
-        <!-- Default: Responsive Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {#each Array(count) as _}
-                <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 space-y-3.5">
-                    <div class="flex items-center gap-3">
-                        <div class="skeleton-shimmer h-10 w-10 rounded-lg shrink-0"></div>
-                        <div class="flex-1 space-y-2">
-                            <div class="skeleton-shimmer h-3.5 w-3/4 rounded"></div>
-                            <div class="skeleton-shimmer h-2.5 w-1/2 rounded"></div>
+        <!-- Structured Skeleton List Card (Header Strip + Avatar Rows + Action Pill) -->
+        <div class="overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_1px_3px_rgba(27,40,86,0.04)]">
+            <div class="flex items-center gap-3 border-b border-[#EFE9DE] px-5 py-3.5">
+                <div class="skeleton-shimmer h-5 w-5 shrink-0 rounded-full"></div>
+                <div class="skeleton-shimmer h-2.5 w-28 rounded-full"></div>
+                <div class="skeleton-shimmer hidden sm:block h-2.5 w-24 rounded-full opacity-75"></div>
+                <div class="skeleton-shimmer hidden md:block h-2.5 w-20 rounded-full opacity-55"></div>
+            </div>
+            <div class="divide-y divide-[#EFE9DE]">
+                {#each Array(Math.min(count, 6)) as _, i}
+                    <div class="flex items-center gap-4 px-5 py-4">
+                        <div class="skeleton-shimmer h-11 w-11 shrink-0 rounded-xl"></div>
+                        <div class="min-w-0 flex-1 space-y-2">
+                            <div
+                                class="skeleton-shimmer h-3 rounded-full"
+                                style="width: {i % 3 === 0 ? '62%' : i % 3 === 1 ? '54%' : '70%'};"
+                            ></div>
+                            <div
+                                class="skeleton-shimmer h-2.5 rounded-full opacity-80"
+                                style="width: {i % 2 === 0 ? '42%' : '48%'};"
+                            ></div>
+                            <div
+                                class="skeleton-shimmer h-2 rounded-full opacity-60"
+                                style="width: {i % 2 === 0 ? '26%' : '34%'};"
+                            ></div>
                         </div>
+                        <div class="skeleton-shimmer h-5 w-14 sm:w-16 shrink-0 rounded-md"></div>
                     </div>
-                    <div class="space-y-2 pt-1">
-                        <div class="skeleton-shimmer h-3 w-full rounded"></div>
-                        <div class="skeleton-shimmer h-3 w-5/6 rounded"></div>
-                    </div>
-                    <div class="flex justify-between pt-2 border-t border-[#EFE9DE]">
-                        <div class="skeleton-shimmer h-3 w-24 rounded"></div>
-                        <div class="skeleton-shimmer h-3 w-16 rounded"></div>
-                    </div>
-                </div>
-            {/each}
+                {/each}
+            </div>
         </div>
     {/if}
 </div>

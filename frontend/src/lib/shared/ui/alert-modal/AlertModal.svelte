@@ -1,14 +1,10 @@
 <script>
     import Dialog from '$lib/shared/ui/dialog/Dialog.svelte';
-    import DialogHeader from '$lib/shared/ui/dialog/DialogHeader.svelte';
-    import DialogTitle from '$lib/shared/ui/dialog/DialogTitle.svelte';
-    import DialogFooter from '$lib/shared/ui/dialog/DialogFooter.svelte';
-    import Button from '$lib/shared/ui/button/Button.svelte';
 
     export let open = false;
     export let title = 'Pemberitahuan';
     export let description = '';
-    export let buttonText = 'OK';
+    export let buttonText = 'Mengerti';
     export let onClose = () => {};
 
     function handleClose() {
@@ -17,13 +13,31 @@
     }
 </script>
 
-<Dialog bind:open on:close={handleClose}>
-    <DialogHeader class="border-b border-slate-100 pb-4">
-        <DialogTitle class="text-xl text-slate-900">{title}</DialogTitle>
-        <p class="text-sm text-slate-500 mt-2">{description}</p>
-    </DialogHeader>
-    
-    <DialogFooter class="border-t border-slate-100 pt-4 flex justify-end">
-        <Button class="bg-[#1B2856] hover:bg-[#131D42] text-white shadow-lg min-w-[80px]" on:click={handleClose}>{buttonText}</Button>
-    </DialogFooter>
+<Dialog bind:open hideCloseButton={true} class="max-w-[360px] p-6" on:close={handleClose}>
+    <div class="flex flex-col items-center text-center">
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1E6] text-[#C85300]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+        </div>
+
+        <h3 class="text-[17px] font-semibold tracking-[-0.01em] text-[#1B2856] leading-snug">
+            {title}
+        </h3>
+        {#if description}
+            <p class="mt-1.5 text-[13px] text-[#6E7894] leading-relaxed">
+                {description}
+            </p>
+        {/if}
+
+        <div class="mt-6 w-full">
+            <button
+                type="button"
+                on:click={handleClose}
+                class="flex h-11 w-full items-center justify-center rounded-xl bg-[#1B2856] px-4 text-[14px] font-semibold text-[#F7F3EB] hover:bg-[#131D42] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer"
+            >
+                {buttonText}
+            </button>
+        </div>
+    </div>
 </Dialog>

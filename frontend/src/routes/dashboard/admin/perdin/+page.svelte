@@ -758,7 +758,7 @@
 
 <svelte:window on:scroll|passive={handleWindowScroll} />
 
-<div class="space-y-6 pb-20">
+<div class="space-y-6">
     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white px-6 py-5 rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div>
             <p class="text-xs text-[#6E7894]">Perjalanan dinas • Keuangan</p>

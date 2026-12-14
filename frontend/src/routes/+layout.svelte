@@ -66,9 +66,9 @@
 				: 'md:ml-[76px] md:w-[calc(100%-76px)]'
 			: '');
 	$: contentContainerClass =
-		($userStore.loggedIn && !isBlankPage
-			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-8 '
-			: '') + 'min-h-full';
+		$userStore.loggedIn && !isBlankPage
+			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-6'
+			: '';
 </script>
 
 {#if showLoader && !MAINTENANCE_MODE}
@@ -128,7 +128,7 @@
 	</div>
 {:else}
 	<div
-		class="min-h-screen w-full max-w-full overflow-x-clip flex font-sans antialiased text-[#1B2856] bg-[#F7F3EB]"
+		class="min-h-[100dvh] w-full max-w-full overflow-x-clip flex font-sans antialiased text-[#1B2856] bg-[#F7F3EB]"
 	>
 		{#if $userStore.loggedIn && !isBlankPage}
 			<Sidebar bind:isSidebarOpen={desktopSidebarOpen} />
@@ -138,7 +138,7 @@
 			<!-- Main Content Area (Native Browser Hardware-Accelerated Scroll) -->
 			<main class="flex-1 w-full min-w-0 max-w-full relative">
 				<div class={contentContainerClass}>
-					<div class="min-h-full min-w-0 max-w-full">
+					<div class="min-w-0 max-w-full">
 						<slot />
 					</div>
 				</div>

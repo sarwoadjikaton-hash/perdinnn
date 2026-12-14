@@ -129,14 +129,21 @@
   * {
     @apply border-border;
   }
-  html, body {
+  html {
+    background-color: #F7F3EB;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+  body {
     @apply bg-background text-foreground font-sans;
     font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: #F7F3EB;
     color: #1B2856;
     width: 100%;
     max-width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: clip;
     overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;

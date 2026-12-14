@@ -481,7 +481,7 @@
 </script>
 
 
-<div class="space-y-6 pb-20 relative">
+<div class="space-y-6 relative">
     {#if isFetchingStats}
         <div class="absolute inset-0 z-40 bg-[#F7F3EB]">
             <SkeletonPage variant="dashboard" />

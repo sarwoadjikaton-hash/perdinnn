@@ -860,7 +860,7 @@
     <title>Pengajuan GUP | SIPERDIN</title>
 </svelte:head>
 
-<main class="space-y-6 pb-20">
+<main class="space-y-6">
     <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
@@ -964,7 +964,7 @@
         {/if}
 
         <div class="bg-white overflow-hidden relative flex flex-col">
-    <div class="overflow-x-auto w-full relative min-h-[380px]">
+    <div class="overflow-x-auto w-full relative">
         <table class="w-full min-w-[980px] text-sm text-left relative border-collapse">
             <thead
                 class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]"
@@ -1628,14 +1628,32 @@
 {/if}
 
 {#if deleteOpen && selectedRow}
-    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4">
-        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-[0_8px_24px_rgba(28,25,23,0.10)]">
-            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-700"><Trash2 size={22} /></div>
-            <h2 class="text-xl font-bold text-slate-900">Hapus data GUP?</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-500">Data “{selectedRow.paymentDescription}” dan dokumen pendukungnya akan dihapus permanen.</p>
-            <div class="mt-6 flex justify-end gap-3">
-                <button type="button" on:click={() => (deleteOpen = false)} disabled={saving} class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
-                <button type="button" on:click={deleteGup} disabled={saving} class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50">{saving ? 'Menghapus...' : 'Hapus'}</button>
+    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-[#1B2856]/45 backdrop-blur-[2px] p-4">
+        <div class="w-full max-w-[360px] rounded-2xl border border-[#E4DCCE] bg-white p-6 text-center shadow-[0_20px_50px_rgba(27,40,86,0.18)]">
+            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <Trash2 size={20} />
+            </div>
+            <h2 class="text-[17px] font-semibold tracking-[-0.01em] text-[#1B2856] leading-snug">Hapus data GUP?</h2>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-[#6E7894]">
+                Data “{selectedRow.paymentDescription}” dan dokumen pendukungnya tidak dapat dikembalikan.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <button
+                    type="button"
+                    on:click={() => (deleteOpen = false)}
+                    disabled={saving}
+                    class="flex h-11 items-center justify-center rounded-xl border border-[#E4DCCE] bg-white px-4 text-[14px] font-medium text-[#1B2856] hover:bg-[#EFE9DE] transition-colors cursor-pointer"
+                >
+                    Batal
+                </button>
+                <button
+                    type="button"
+                    on:click={deleteGup}
+                    disabled={saving}
+                    class="flex h-11 items-center justify-center rounded-xl bg-red-600 px-4 text-[14px] font-semibold text-white hover:bg-red-700 disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                    {saving ? 'Menghapus...' : 'Hapus'}
+                </button>
             </div>
         </div>
     </div>

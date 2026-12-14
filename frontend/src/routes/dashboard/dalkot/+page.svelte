@@ -242,7 +242,7 @@
 
 <svelte:window on:keydown={handleWindowKeydown} />
 
-<main class="space-y-6 pb-20">
+<main class="space-y-6">
     <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="max-w-2xl">

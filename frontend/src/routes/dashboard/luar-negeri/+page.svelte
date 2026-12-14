@@ -215,7 +215,7 @@
 
 <svelte:window on:scroll|passive={handleWindowScroll} />
 
-<div class="space-y-5 pb-20 w-full">
+<div class="space-y-5 w-full">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white px-6 py-5 rounded-xl shadow-xs border border-slate-200">
         <div>
             <p class="text-xs font-medium text-slate-500">Dinas Luar Negeri</p>
@@ -236,7 +236,7 @@
     </div>
 
     <div class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
-        <div class="overflow-x-auto w-full relative min-h-[400px]">
+        <div class="overflow-x-auto w-full relative">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
                 <thead class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]">
                     <tr>

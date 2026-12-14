@@ -224,7 +224,7 @@
     <title>Rekap Bulanan SPJ Dalkot | SIPERDIN</title>
 </svelte:head>
 
-<main class="space-y-6 pb-20">
+<main class="space-y-6">
     <!-- Header -->
     <section class="bg-white border border-[#E4DCCE] border-l-[3px] border-l-[#1B2856] rounded-xl px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">

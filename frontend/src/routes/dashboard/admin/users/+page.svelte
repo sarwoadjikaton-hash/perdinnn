@@ -14,6 +14,7 @@
     
     // UI Components
     import ChangePasswordModal from '$lib/features/auth/ui/ChangePasswordModal.svelte';
+    import PasswordGuidance from '$lib/features/auth/ui/PasswordGuidance.svelte';
     import Button from '$lib/shared/ui/button/Button.svelte';
     import Input from '$lib/shared/ui/input/Input.svelte';
     import Label from '$lib/shared/ui/label/Label.svelte';
@@ -33,6 +34,7 @@
 
     let searchQuery = '';
     let isModalOpen = false;
+    let showPasswordInput = false;
     let isConfirmOpen = false;
     /** @type {number | string | null} */
     let editingId = null; // null for add mode, number for edit mode
@@ -198,7 +200,7 @@
     }
 </script>
 
-<div class="space-y-6 pb-20">
+<div class="space-y-6">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white px-6 py-5 rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div>
             <p class="text-xs font-medium text-slate-500">Administrasi</p>
@@ -459,8 +461,37 @@
                 <Input type="text" placeholder="Contoh: budi" bind:value={formData.email} />
             </div>
             <div class="space-y-2">
-                <Label>Kata Sandi {#if editingId}(Kosongkan jika tidak diubah){:else}<span class="text-red-500">*</span>{/if}</Label>
-                <Input type="text" placeholder="Minimal 6 karakter" bind:value={formData.password} />
+                <Label for="admin-user-password">Kata Sandi {#if editingId}(Kosongkan jika tidak diubah){:else}<span class="text-red-500">*</span>{/if}</Label>
+                <div class="relative flex items-center">
+                    <input
+                        id="admin-user-password"
+                        type={showPasswordInput ? 'text' : 'password'}
+                        placeholder="Minimal 8 karakter"
+                        autocomplete="new-password"
+                        bind:value={formData.password}
+                        class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white pl-3.5 pr-11 text-sm font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                    />
+                    <button
+                        type="button"
+                        on:click={() => (showPasswordInput = !showPasswordInput)}
+                        aria-label={showPasswordInput ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+                        class="absolute right-2 flex h-7 w-7 items-center justify-center rounded-lg text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors cursor-pointer"
+                    >
+                        {#if showPasswordInput}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        {:else}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        {/if}
+                    </button>
+                </div>
+                {#if !editingId || formData.password}
+                    <PasswordGuidance password={formData.password} />
+                {/if}
             </div>
             <div class="space-y-2">
                 <Label>Peran (Hak Akses) <span class="text-red-500">*</span></Label>

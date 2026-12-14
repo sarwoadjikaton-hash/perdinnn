@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { api } from '$lib/shared/api';
     import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
+    import { ConfirmationModal } from '$lib/shared/ui/confirmation-modal';
     import type { User, TelegramAdminAccount, TelegramPendingReport, TelegramActivationResult } from '$lib/shared/api/types';
 
     let currentUser: User | null = null;
@@ -74,24 +75,40 @@
         catch { error = 'Tidak dapat menyalin otomatis. Salin ID yang terlihat secara manual.'; }
     }
 
-    async function sendReminder(row: TelegramPendingReport) {
-        if (!confirm(`Kirim pengingat Telegram untuk ${row.employeeName}, SPJ ${row.spd || '(tanpa nomor)'}?`)) return;
-        working = true; error = ''; notice = '';
-        try {
-            const result = await api.sendTelegramReminder(row.recordId);
-            notice = result.message;
-        } catch (e) { error = e instanceof Error ? e.message : 'Gagal mengirim pengingat Telegram.'; }
-        finally { working = false; }
+    let confirmModalOpen = false;
+    let confirmModalTitle = '';
+    let confirmModalDescription = '';
+    let confirmModalConfirmText = 'Kirim';
+    let confirmModalAction: () => void = () => {};
+
+    function sendReminder(row: TelegramPendingReport) {
+        confirmModalTitle = 'Kirim pengingat Telegram?';
+        confirmModalDescription = `Kirim pengingat ke ${row.employeeName} untuk SPJ ${row.spd || '(tanpa nomor)'}.`;
+        confirmModalConfirmText = 'Kirim';
+        confirmModalAction = async () => {
+            working = true; error = ''; notice = '';
+            try {
+                const result = await api.sendTelegramReminder(row.recordId);
+                notice = result.message;
+            } catch (e) { error = e instanceof Error ? e.message : 'Gagal mengirim pengingat Telegram.'; }
+            finally { working = false; }
+        };
+        confirmModalOpen = true;
     }
 
-    async function sendWebReminder(row: TelegramPendingReport) {
-        if (!confirm(`Kirim peringatan ke akun SIPERDIN milik ${row.employeeName} untuk SPJ ${row.spd || '(tanpa nomor)'}?`)) return;
-        working = true; error = ''; notice = '';
-        try {
-            const result = await api.sendReportReminder(row.recordId);
-            notice = result.message;
-        } catch (e) { error = e instanceof Error ? e.message : 'Gagal mengirim peringatan ke akun staff.'; }
-        finally { working = false; }
+    function sendWebReminder(row: TelegramPendingReport) {
+        confirmModalTitle = 'Kirim peringatan akun?';
+        confirmModalDescription = `Kirim peringatan ke akun SIPERDIN milik ${row.employeeName} untuk SPJ ${row.spd || '(tanpa nomor)'}.`;
+        confirmModalConfirmText = 'Kirim';
+        confirmModalAction = async () => {
+            working = true; error = ''; notice = '';
+            try {
+                const result = await api.sendReportReminder(row.recordId);
+                notice = result.message;
+            } catch (e) { error = e instanceof Error ? e.message : 'Gagal mengirim peringatan ke akun staff.'; }
+            finally { working = false; }
+        };
+        confirmModalOpen = true;
     }
 
     function date(value?: string | null) {
@@ -194,3 +211,12 @@
         </section>
     {/if}
 </div>
+
+<ConfirmationModal
+    bind:open={confirmModalOpen}
+    title={confirmModalTitle}
+    description={confirmModalDescription}
+    confirmText={confirmModalConfirmText}
+    variant="warning"
+    onConfirm={confirmModalAction}
+/>

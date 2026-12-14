@@ -574,7 +574,7 @@
     <title>Pengajuan Dinas Luar Negeri | SIPERDIN</title>
 </svelte:head>
 
-<div class="w-full space-y-6 pb-20">
+<div class="w-full space-y-6">
     <!-- Top Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">

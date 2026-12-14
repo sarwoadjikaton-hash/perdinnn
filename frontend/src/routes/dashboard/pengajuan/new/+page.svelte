@@ -478,7 +478,7 @@
     });
 </script>
 
-<div class="w-full space-y-8 pb-20">
+<div class="w-full space-y-8">
     {#if !selectedType}
         <!-- Back Button -->
         <div class="w-full mb-4">

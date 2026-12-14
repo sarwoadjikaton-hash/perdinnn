@@ -2237,7 +2237,7 @@
 	}
 </script>
 
-<div class="w-full pb-20 space-y-6">
+<div class="w-full space-y-6">
 	<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 		<div>
 			<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">

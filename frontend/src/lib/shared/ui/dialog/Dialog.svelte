@@ -33,12 +33,12 @@
 
 {#if open}
   <div use:portal>
-    <div class="fixed inset-0 z-[100] bg-slate-900/90" role="button" tabindex="0" on:click={close} on:keydown={(e) => e.key === 'Escape' && close()}></div>
-    <div class="fixed left-[50%] top-[50%] z-[100] grid w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] md:w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-4 md:p-6 shadow-lg duration-200 rounded-xl md:rounded-2xl bg-white max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] md:max-h-[90dvh] overflow-y-auto overflow-x-hidden {className}">
+    <div class="fixed inset-0 z-[100] bg-[#1B2856]/45 backdrop-blur-[2px]" role="button" tabindex="0" on:click={close} on:keydown={(e) => e.key === 'Escape' && close()}></div>
+    <div class="fixed left-[50%] top-[50%] z-[100] grid w-[calc(100%-2rem)] sm:w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-[#E4DCCE] bg-white p-5 md:p-6 shadow-[0_20px_50px_rgba(27,40,86,0.18)] duration-200 rounded-2xl max-h-[calc(100dvh-2rem)] md:max-h-[90dvh] overflow-y-auto overflow-x-hidden {className}">
       <slot />
       {#if !hideCloseButton}
-      <button class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground bg-slate-100/90 hover:bg-slate-200" on:click={close}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+      <button type="button" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-[#6E7894] transition-colors hover:bg-[#EFE9DE] hover:text-[#1B2856] focus:outline-none cursor-pointer" on:click={close}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
         <span class="sr-only">Tutup</span>
       </button>
       {/if}

@@ -14,6 +14,7 @@
     import { api } from '$lib/shared/api';
     import { toast } from '$lib/shared/stores/toast';
     import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
+    import { ConfirmationModal } from '$lib/shared/ui/confirmation-modal';
     import type {
         FinanceAllocation,
         FinanceDashboard,
@@ -218,20 +219,27 @@
         }
     }
 
-    async function deleteSource(source: FinanceSource) {
-        const ok = window.confirm(`Hapus sumber dana ${source.code} - ${source.name}?`);
-        if (!ok) return;
+    let confirmModalOpen = false;
+    let confirmModalTitle = '';
+    let confirmModalDescription = '';
+    let confirmModalAction: () => void = () => {};
 
-        try {
-            await api.deleteFinanceSource(source.id);
-            toast.success('Sumber dana berhasil dihapus.');
-            if (viewingSource?.id === source.id) {
-                closeViewSource();
+    function deleteSource(source: FinanceSource) {
+        confirmModalTitle = 'Hapus sumber dana?';
+        confirmModalDescription = `Sumber dana ${source.code} - ${source.name} akan dihapus dan tidak dapat dikembalikan.`;
+        confirmModalAction = async () => {
+            try {
+                await api.deleteFinanceSource(source.id);
+                toast.success('Sumber dana berhasil dihapus.');
+                if (viewingSource?.id === source.id) {
+                    closeViewSource();
+                }
+                await loadData();
+            } catch (error) {
+                toast.error(error instanceof Error ? error.message : 'Sumber dana gagal dihapus.');
             }
-            await loadData();
-        } catch (error) {
-            toast.error(error instanceof Error ? error.message : 'Sumber dana gagal dihapus.');
-        }
+        };
+        confirmModalOpen = true;
     }
 
     function openAllocation(type: 'GUP' | 'LS') {
@@ -284,19 +292,19 @@
         }
     }
 
-    async function deleteAllocation(allocation: FinanceAllocation) {
-        const ok = window.confirm(
-            `Hapus alokasi ${allocation.allocationType} sebesar ${formatRupiah(allocation.amount)}?`
-        );
-        if (!ok) return;
-
-        try {
-            await api.deleteFinanceAllocation(allocation.id);
-            toast.success('Alokasi berhasil dihapus dan saldo dikembalikan.');
-            await loadData();
-        } catch (error) {
-            toast.error(error instanceof Error ? error.message : 'Alokasi gagal dihapus.');
-        }
+    function deleteAllocation(allocation: FinanceAllocation) {
+        confirmModalTitle = 'Hapus alokasi dana?';
+        confirmModalDescription = `Alokasi ${allocation.allocationType} sebesar ${formatRupiah(allocation.amount)} akan dihapus dan saldonya dikembalikan.`;
+        confirmModalAction = async () => {
+            try {
+                await api.deleteFinanceAllocation(allocation.id);
+                toast.success('Alokasi berhasil dihapus dan saldo dikembalikan.');
+                await loadData();
+            } catch (error) {
+                toast.error(error instanceof Error ? error.message : 'Alokasi gagal dihapus.');
+            }
+        };
+        confirmModalOpen = true;
     }
 </script>
 
@@ -304,7 +312,7 @@
     <title>Sumber Dana | SIPERDIN</title>
 </svelte:head>
 
-<main class="space-y-6 pb-20">
+<main class="space-y-6">
     <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
@@ -767,3 +775,12 @@
         </div>
     </div>
 {/if}
+
+<ConfirmationModal
+    bind:open={confirmModalOpen}
+    title={confirmModalTitle}
+    description={confirmModalDescription}
+    confirmText="Hapus"
+    variant="destructive"
+    onConfirm={confirmModalAction}
+/>

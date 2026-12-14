@@ -121,7 +121,7 @@
     <title>Laporan &amp; Berkas Dalam Kota | SIPERDIN</title>
 </svelte:head>
 
-<div class="space-y-5 pb-20 w-full">
+<div class="space-y-5 w-full">
     <div
         class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE]"
     >
@@ -220,7 +220,7 @@
     <div
         class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col"
     >
-        <div class="overflow-x-auto w-full relative min-h-[380px]">
+        <div class="overflow-x-auto w-full relative">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
                 <thead
                     class="bg-[#F7F3EB] sticky top-0 z-10 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]"

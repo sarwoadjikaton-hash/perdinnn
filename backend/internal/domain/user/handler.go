@@ -1,6 +1,7 @@
 package user
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -165,6 +166,9 @@ func (h *Handler) UpdateUser(c echo.Context) error {
 
 	// Pass new password (if any) separately
 	if err := h.svc.UpdateUser(existingUser, req.Password); err != nil {
+		if errors.Is(err, ErrUsernameAlreadyUsed) {
+			return echo.NewHTTPError(http.StatusConflict, "Nama pengguna sudah digunakan akun lain. Silakan pilih nama pengguna lain.")
+		}
 		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
 
@@ -173,6 +177,7 @@ func (h *Handler) UpdateUser(c echo.Context) error {
 
 type UpdateMyProfileRequest struct {
 	Name     string `json:"name"`
+	Email    string `json:"email"`
 	NIP      string `json:"nip"`
 	NomorHP  string `json:"nomorHp"`
 	Pangkat  string `json:"pangkat"`
@@ -201,12 +206,25 @@ func (h *Handler) UpdateMyProfile(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "Nama lengkap wajib diisi")
 	}
 
+	req.Email = strings.TrimSpace(req.Email)
+	if req.Email != "" {
+		if strings.ContainsAny(req.Email, " \t\n\r") {
+			return echo.NewHTTPError(http.StatusBadRequest, "Nama pengguna tidak boleh mengandung spasi")
+		}
+		if len(req.Email) < 3 {
+			return echo.NewHTTPError(http.StatusBadRequest, "Nama pengguna minimal 3 karakter")
+		}
+	}
+
 	existingUser, err := h.svc.GetUserByID(id)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusNotFound, "Pengguna tidak ditemukan")
 	}
 
 	existingUser.Name = req.Name
+	if req.Email != "" {
+		existingUser.Email = req.Email
+	}
 	existingUser.NIP = strings.TrimSpace(req.NIP)
 	existingUser.NomorHP = strings.TrimSpace(req.NomorHP)
 	existingUser.Pangkat = strings.TrimSpace(req.Pangkat)
@@ -214,6 +232,9 @@ func (h *Handler) UpdateMyProfile(c echo.Context) error {
 	existingUser.Jabatan = strings.TrimSpace(req.Jabatan)
 
 	if err := h.svc.UpdateUser(existingUser, ""); err != nil {
+		if errors.Is(err, ErrUsernameAlreadyUsed) {
+			return echo.NewHTTPError(http.StatusConflict, "Nama pengguna sudah digunakan akun lain. Silakan pilih nama pengguna lain.")
+		}
 		return echo.NewHTTPError(http.StatusInternalServerError, "Gagal memperbarui profil: "+err.Error())
 	}
 

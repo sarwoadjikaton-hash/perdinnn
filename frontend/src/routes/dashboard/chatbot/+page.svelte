@@ -139,7 +139,7 @@
 </svelte:head>
 
 <div class="w-full">
-    <section class="flex h-[calc(100vh-7.5rem)] w-full flex-col overflow-hidden rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="flex h-[calc(100dvh-13.5rem)] md:h-[calc(100dvh-7.5rem)] w-full flex-col overflow-hidden rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <header class="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 md:px-6">
             <div>
                 <p class="text-xs font-medium text-slate-500">Tanya data anggaran</p>

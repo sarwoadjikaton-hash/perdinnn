@@ -264,7 +264,7 @@
     <title>Rekapitulasi Dalkot | SIPERDIN</title>
 </svelte:head>
 
-<main class="space-y-6 pb-20">
+<main class="space-y-6">
     <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
             <p class="text-xs text-[#6E7894]">Dinas dalam kota • Rekap pembayaran</p>

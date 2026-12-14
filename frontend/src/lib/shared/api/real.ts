@@ -974,6 +974,7 @@ async deleteFinanceAllocation(id: string): Promise<void> {
 
     async updateMyProfile(data: {
         name: string;
+        email?: string;
         nip?: string;
         nomorHp?: string;
         pangkat?: string;

@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -11,6 +12,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/kemnaker/perjadin-backend/internal/models"
 )
+
+var ErrUsernameAlreadyUsed = errors.New("nama pengguna sudah digunakan akun lain")
 
 type Repository interface {
 	CreateUser(user *models.User) error
@@ -187,6 +190,9 @@ func (r *repository) CreateUser(user *models.User) error {
 		toNullString(user.TelegramID),
 	).Scan(&createdAt, &updatedAt)
 	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "duplicate key") || strings.Contains(err.Error(), "23505") {
+			return ErrUsernameAlreadyUsed
+		}
 		return err
 	}
 
@@ -228,6 +234,21 @@ func (r *repository) GetUserByID(id uuid.UUID) (*models.User, error) {
 
 func (r *repository) UpdateUser(user *models.User) error {
 	ctx := context.Background()
+	cleanEmail := strings.TrimSpace(user.Email)
+	user.Email = cleanEmail
+
+	var exists bool
+	if err := r.d.QueryRowContext(ctx, `
+		SELECT EXISTS(
+			SELECT 1 FROM users
+			WHERE LOWER(email) = LOWER($1)
+			  AND id <> $2
+			  AND deleted_at IS NULL
+		)
+	`, cleanEmail, user.ID).Scan(&exists); err == nil && exists {
+		return ErrUsernameAlreadyUsed
+	}
+
 	cleanTel := strings.ToUpper(strings.TrimSpace(user.TelegramID))
 	user.TelegramID = cleanTel
 
@@ -269,6 +290,9 @@ func (r *repository) UpdateUser(user *models.User) error {
 		toNullString(user.TelegramID),
 	).Scan(&updatedAt)
 	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "duplicate key") || strings.Contains(err.Error(), "23505") {
+			return ErrUsernameAlreadyUsed
+		}
 		return err
 	}
 
