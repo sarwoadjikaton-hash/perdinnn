@@ -9,6 +9,8 @@
 
 	import GlobalLoader from '$lib/shared/ui/loader/GlobalLoader.svelte';
 	import Toaster from '$lib/shared/ui/toast/Toaster.svelte';
+	import PwaSplash from '$lib/shared/ui/pwa/PwaSplash.svelte';
+	import PullToRefresh from '$lib/shared/ui/pwa/PullToRefresh.svelte';
 
 	// Layout Components
 	import Sidebar from '$lib/shared/ui/layout/Sidebar.svelte';
@@ -70,6 +72,9 @@
 			? 'w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 md:pt-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-6'
 			: '';
 </script>
+
+<PwaSplash disabled={activeRoute.startsWith('/print')} />
+<PullToRefresh disabled={activeRoute.startsWith('/print')} />
 
 {#if showLoader && !MAINTENANCE_MODE}
 	<GlobalLoader />
