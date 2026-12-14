@@ -11,6 +11,7 @@
     import LottieLoader from '$lib/shared/ui/loader/LottieLoader.svelte';
     import CostEstimateCard from '$lib/features/pengajuan/ui/CostEstimateCard.svelte';
     import ConfirmationModal from '$lib/shared/ui/confirmation-modal/ConfirmationModal.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
     
     import { api } from '$lib/shared/api';
     import { updateRecord, deleteRecord, addRecord } from '$lib/features/pengajuan/store';
@@ -511,15 +512,17 @@
                                         {/if}
                                     </div>
 
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        <div class="space-y-1.5">
-                                            <Label class="text-slate-600 text-xs">Tanggal Mulai *</Label>
-                                            <Input type="date" bind:value={loc.startDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} />
-                                        </div>
-                                        <div class="space-y-1.5">
-                                            <Label class="text-slate-600 text-xs">Tanggal Selesai *</Label>
-                                            <Input type="date" bind:value={loc.endDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} />
-                                        </div>
+                                    <div class="space-y-1.5">
+                                        <Label class="text-slate-600 text-xs">Jadwal Perjalanan *</Label>
+                                        <TravelDatePicker
+                                            mode="range"
+                                            variant="split"
+                                            startLabel="Berangkat"
+                                            endLabel="Pulang"
+                                            bind:startDate={loc.startDate}
+                                            bind:endDate={loc.endDate}
+                                            disabled={!isEditing}
+                                        />
                                     </div>
                                 </div>
                             {/each}

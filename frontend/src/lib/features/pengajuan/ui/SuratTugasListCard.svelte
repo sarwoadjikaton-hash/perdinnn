@@ -3,6 +3,7 @@
     import type { SuratTugasEntry } from '$lib/shared/api/types';
     import { toast } from '$lib/shared/stores/toast';
     import { formatSuratTugasKemnaker } from '$lib/shared/utils/utils';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 
     export let entries: SuratTugasEntry[] = [];
     export let officers: Array<{ id: string; name: string; role?: string; jabatan?: string }> = [];
@@ -513,12 +514,13 @@
                             <label for={`st-date-${entry.id}`} class="block text-xs font-semibold text-slate-600">
                                 Tanggal Surat Tugas (Opsional)
                             </label>
-                            <input
+                            <TravelDatePicker
                                 id={`st-date-${entry.id}`}
-                                type="date"
+                                mode="single"
+                                label="Tanggal Surat Tugas"
+                                placeholder="Pilih tanggal surat tugas"
                                 bind:value={entry.date}
                                 disabled={readonly}
-                                class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none disabled:opacity-60"
                             />
                         </div>
                     </div>

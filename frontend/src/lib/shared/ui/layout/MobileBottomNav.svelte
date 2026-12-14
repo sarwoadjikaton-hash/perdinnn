@@ -1,9 +1,9 @@
 <script>
     import { page } from '$app/stores';
     import { beforeNavigate } from '$app/navigation';
-    import { tick } from 'svelte';
+    import { onDestroy, tick } from 'svelte';
     import { userStore } from '$lib/features/auth/store';
-    import { mobileStackCommand } from '$lib/shared/stores/mobile-nav';
+    import { mobileStackCommand, activeMobileStackTitle } from '$lib/shared/stores/mobile-nav';
     import { fade } from 'svelte/transition';
 
     /** @type {null | 'pengajuan' | 'operasional' | 'administrasi'} */
@@ -251,6 +251,22 @@
 
     $: isStackScreenOpen = activeSheet === 'operasional' || activeSheet === 'administrasi';
 
+    // Keep persistent mobile top navbar title synced with open stack/sheet menu
+    $: {
+        if (activeSheet === 'pengajuan') {
+            activeMobileStackTitle.set('Pengajuan Perjalanan');
+        } else if (isStackScreenOpen) {
+            activeMobileStackTitle.set(pushedGroup ? pushedGroup.title : stackRootTitle);
+        } else {
+            activeMobileStackTitle.set(null);
+        }
+    }
+
+    onDestroy(() => {
+        if (popTimer) clearTimeout(popTimer);
+        activeMobileStackTitle.set(null);
+    });
+
     let lastHandledCommandNonce = 0;
 
     $: if ($mobileStackCommand && $mobileStackCommand.nonce !== lastHandledCommandNonce) {
@@ -385,40 +401,9 @@
             class="ios-stack-root absolute inset-0 flex flex-col"
             class:is-pushed={Boolean(pushedGroup)}
         >
-            <!-- Scrollable Content -->
-            <div class="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
-                <!-- iOS Back Row right below Navbar -->
-                <div class="mb-3">
-                    <button
-                        type="button"
-                        on:click={closeSheet}
-                        class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#1F3FBF] hover:text-[#111827] active:opacity-70 transition-colors cursor-pointer"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>Kembali</span>
-                    </button>
-                </div>
-
-                <!-- iOS Large Title -->
-                <div class="mb-5">
-                    <h1 class="text-[26px] font-semibold tracking-tight text-[#111827] leading-tight">
-                        {stackRootTitle}
-                    </h1>
-                    <p class="mt-1 text-[13px] text-[#64748B]">
-                        {#if activeSheet === 'operasional'}
-                            {hasFinanceAccess
-                                ? 'Pilih kategori perjalanan dinas atau belanja operasional'
-                                : 'Pilih kategori perjalanan dinas untuk melihat daftar dan laporan'}
-                        {:else}
-                            Pilih menu pengaturan tata naskah, data pimpinan, dan bantuan
-                        {/if}
-                    </p>
-                </div>
-
-                <!-- iOS Grouped White Card List -->
-                <div class="overflow-hidden rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] divide-y divide-[#EAEDF2]">
+            <!-- Scrollable Content (Cardless flat list; title already shown in top navbar) -->
+            <div class="flex-1 overflow-y-auto pt-1 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
+                <div class="divide-y divide-[#DDE1EA]/80">
                     {#each currentStackGroups as group}
                         {@const groupActive = isGroupActive(group, activeRoute, activeSearch)}
                         {@const isSingleDirect = group.visibleItems.length === 1}
@@ -426,13 +411,13 @@
                             <a
                                 href={group.visibleItems[0].href}
                                 on:click={closeSheet}
-                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EAEDF2]/70"
+                                class="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors active:bg-[#EAEDF2]"
                             >
                                 <div class="flex min-w-0 items-center gap-3.5">
                                     <span
-                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {groupActive
                                             ? 'bg-[#FFC83D] text-[#111827]'
-                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
+                                            : 'bg-white text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
@@ -442,7 +427,7 @@
                                         <p class="truncate text-[15px] font-medium text-[#111827] leading-snug">
                                             {group.visibleItems[0].label}
                                         </p>
-                                        <p class="truncate text-[12px] text-[#64748B] leading-snug">
+                                        <p class="truncate text-[12px] text-[#64748B] leading-snug mt-0.5">
                                             {group.subtitle}
                                         </p>
                                     </div>
@@ -461,13 +446,13 @@
                             <button
                                 type="button"
                                 on:click={() => pushGroup(group)}
-                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EAEDF2]/70 cursor-pointer"
+                                class="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors active:bg-[#EAEDF2] cursor-pointer"
                             >
                                 <div class="flex min-w-0 items-center gap-3.5">
                                     <span
-                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {groupActive
                                             ? 'bg-[#FFC83D] text-[#111827]'
-                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
+                                            : 'bg-white text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
@@ -482,7 +467,7 @@
                                                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFC83D]"></span>
                                             {/if}
                                         </div>
-                                        <p class="truncate text-[12px] text-[#64748B] leading-snug">
+                                        <p class="truncate text-[12px] text-[#64748B] leading-snug mt-0.5">
                                             {group.subtitle}
                                         </p>
                                     </div>
@@ -508,10 +493,10 @@
                 class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F4F5F7]"
                 class:is-open={Boolean(pushedGroup)}
             >
-                <!-- Deeper Stack Screen Content -->
-                <div class="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
-                    <!-- iOS Back Row right below Navbar -->
-                    <div class="mb-3">
+                <!-- Deeper Stack Screen Content (Cardless flat list; submenu title shown in top navbar) -->
+                <div class="flex-1 overflow-y-auto pt-2 pb-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
+                    <!-- Compact Back Row to Parent Stack Category -->
+                    <div class="px-4 pb-2 border-b border-[#DDE1EA]/80">
                         <button
                             type="button"
                             on:click={popGroup}
@@ -524,30 +509,21 @@
                         </button>
                     </div>
 
-                    <div class="mb-5">
-                        <h2 class="text-[24px] font-semibold tracking-tight text-[#111827] leading-tight">
-                            {displayedGroup.title}
-                        </h2>
-                        <p class="mt-1 text-[13px] text-[#64748B]">
-                            {displayedGroup.subtitle}
-                        </p>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] divide-y divide-[#EAEDF2]">
+                    <div class="divide-y divide-[#DDE1EA]/80">
                         {#each displayedGroup.items as item}
                             {@const active = isItemActive(item, activeRoute, activeSearch)}
                             <a
                                 href={item.href}
                                 on:click={closeSheet}
-                                class="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-[#EAEDF2]/70 {active
-                                    ? 'bg-[#FFFFFF]'
+                                class="flex min-h-[58px] w-full items-center justify-between gap-3 px-4 py-3.5 transition-colors active:bg-[#EAEDF2] {active
+                                    ? 'bg-white/60'
                                     : ''}"
                             >
                                 <span class="flex min-w-0 items-center gap-3.5">
                                     <span
-                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {active
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {active
                                             ? 'bg-[#FFC83D] text-[#111827]'
-                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
+                                            : 'bg-white text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -586,10 +562,10 @@
 <!-- Transparent Floating Pill Bottom Navigation Bar with iOS Sliding Indicator (Mobile Only) -->
 <nav
     aria-label="Navigasi bawah"
-    class="pointer-events-none fixed inset-x-0 bottom-0 z-50 md:hidden print:hidden px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-50 md:hidden print:hidden px-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
 >
     <div
-        class="glass-nav-bar pointer-events-auto relative mx-auto grid h-[64px] w-full max-w-[396px] grid-cols-5 items-center rounded-full p-1.5"
+        class="glass-nav-bar pointer-events-auto relative mx-auto grid h-[64px] w-full max-w-[420px] grid-cols-5 items-center rounded-full p-1.5"
         style="--active-idx: {activeTabIndex};"
     >
         <!-- Sliding iOS Active Capsule Indicator -->
@@ -724,13 +700,14 @@
             </button>
         </div>
 
-        <!-- 4. Perdin & GUP (or Perjalanan for staff) -->
+        <!-- 4. Perjadin (Perdin & GUP / Perjalanan) -->
         <button
             type="button"
             on:click={() => toggleSheet('operasional')}
             aria-expanded={activeSheet === 'operasional'}
             aria-haspopup="dialog"
-            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {operasionalActive
+            aria-label={hasFinanceAccess ? 'Perdin & GUP' : 'Perjalanan Dinas'}
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-1 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {operasionalActive
                 ? 'text-[#111827]'
                 : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
@@ -745,7 +722,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.layers} />
             </svg>
             <span class="whitespace-nowrap text-[10px] leading-none {operasionalActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
-                {hasFinanceAccess ? 'Perdin & GUP' : 'Perjalanan'}
+                Perjadin
             </span>
         </button>
 
@@ -755,7 +732,8 @@
             on:click={() => toggleSheet('administrasi')}
             aria-expanded={activeSheet === 'administrasi'}
             aria-haspopup="dialog"
-            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {adminActive
+            aria-label="Administrasi"
+            class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-1 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {adminActive
                 ? 'text-[#111827]'
                 : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
@@ -770,7 +748,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.admin} />
             </svg>
             <span class="whitespace-nowrap text-[10px] leading-none {adminActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
-                Administrasi
+                Admin
             </span>
         </button>
     </div>
@@ -790,19 +768,19 @@
             0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
-    /* iOS Sliding Active Pill Indicator (GPU transform only) */
+    /* iOS Sliding Active Pill Indicator (GPU transform only, airy frosted glass) */
     .glass-nav-slider {
         position: absolute;
-        top: 6px;
-        bottom: 6px;
-        left: 6px;
-        width: calc((100% - 12px) / 5);
+        top: 5px;
+        bottom: 5px;
+        left: 5px;
+        width: calc((100% - 10px) / 5);
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.86);
-        border: 1px solid rgba(221, 225, 234, 0.85);
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(31, 63, 191, 0.10);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.96),
-            0 2px 8px rgba(15, 23, 42, 0.10);
+            inset 0 1px 0 rgba(255, 255, 255, 0.92),
+            0 2px 8px rgba(15, 23, 42, 0.08);
         transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
         transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
         will-change: transform;

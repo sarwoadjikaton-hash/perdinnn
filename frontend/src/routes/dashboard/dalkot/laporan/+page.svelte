@@ -15,6 +15,7 @@
     import { formatDalkotParticipantCount } from '$lib/shared/stores/master-data';
     import EmptyState from '$lib/features/laporan/ui/EmptyState.svelte';
     import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 
     let rows: DalkotRecord[] = [];
     let loading = true;
@@ -191,20 +192,16 @@
                 <option value="Pending">Belum Lapor / Draft</option>
                 <option value="Completed">Laporan Lengkap</option>
             </select>
-            <div class="grid grid-cols-2 gap-2">
-                <input
-                    type="date"
-                    bind:value={startDate}
-                    aria-label="Tanggal mulai"
-                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#1F3FBF] focus:outline-none"
-                />
-                <input
-                    type="date"
-                    bind:value={endDate}
-                    aria-label="Tanggal selesai"
-                    class="h-10 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 focus:border-[#1F3FBF] focus:outline-none"
-                />
-            </div>
+            <TravelDatePicker
+                mode="range"
+                variant="filter"
+                showPresets={true}
+                startLabel="Dari"
+                endLabel="Sampai"
+                placeholder="Rentang tanggal"
+                bind:startDate
+                bind:endDate
+            />
             <select
                 bind:value={sortOption}
                 aria-label="Urutkan"

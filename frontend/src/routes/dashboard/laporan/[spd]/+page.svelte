@@ -12,6 +12,7 @@
 		return cleanName;
 	}
 	import { page } from '$app/stores';
+	import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 	import {
 		recordsStore,
 		addRecord,
@@ -2811,15 +2812,18 @@
 											<span class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal Surat Tugas</span>
 											{#if canEditDocs}
 												<div class="flex items-center gap-2">
-													<input
-														type="date"
+													<TravelDatePicker
+														mode="single"
+														compact={true}
+														label="Tanggal Surat Tugas"
+														placeholder="Pilih tanggal ST"
 														value={docState.suratTugasDate}
 														on:change={(e) =>
 															updateEmpDocField(emp.id, {
-																suratTugasDate: e.currentTarget.value,
+																suratTugasDate: e.detail.value,
 																dirty: true
 															})}
-														class="text-xs font-semibold text-slate-800 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-100 focus:border-blue-400 outline-none flex-1 min-w-0"
+														class="flex-1 min-w-0"
 													/>
 													{#if docState.dirty}
 														<button
@@ -5367,11 +5371,13 @@
 																<Label class="text-[11px] font-semibold text-slate-600">
 																	Tanggal SPM
 																</Label>
-																<input
-																	type="date"
+																<TravelDatePicker
+																	mode="single"
+																	compact={true}
+																	label="Tanggal SPM"
+																	placeholder="Pilih tanggal SPM"
 																	disabled={isMetaReadOnly}
 																	bind:value={financeMetaByRecord[empId].spmDate}
-																	class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-xs font-medium text-slate-900 focus:bg-white focus:border-[#1F3FBF] outline-none disabled:opacity-60"
 																/>
 															</div>
 															<div class="space-y-1">

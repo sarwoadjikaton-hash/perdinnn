@@ -4,6 +4,7 @@
     import Input from '$lib/shared/ui/input/Input.svelte';
     import Select from '$lib/shared/ui/select/Select.svelte';
     import Textarea from '$lib/shared/ui/textarea/Textarea.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
     import { toTitleCase } from '$lib/shared/utils/utils';
     import regenciesData from '$lib/shared/assets/regencies.json';
 
@@ -149,15 +150,17 @@
                         {/if}
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-1">
-                            <Label class="text-slate-500 text-[10px]  font-bold">Tanggal Mulai *</Label>
-                            <Input type="date" bind:value={loc.startDate} class="h-9 text-xs bg-white {readonly ? 'opacity-70' : ''}" disabled={readonly} />
-                        </div>
-                        <div class="space-y-1">
-                            <Label class="text-slate-500 text-[10px]  font-bold">Tanggal Selesai *</Label>
-                            <Input type="date" bind:value={loc.endDate} min={loc.startDate || ''} class="h-9 text-xs bg-white {readonly ? 'opacity-70' : ''}" disabled={readonly} />
-                        </div>
+                    <div class="space-y-1.5">
+                        <Label class="text-slate-500 text-xs font-medium">Jadwal Perjalanan *</Label>
+                        <TravelDatePicker
+                            mode="range"
+                            variant="split"
+                            startLabel="Berangkat"
+                            endLabel="Pulang"
+                            bind:startDate={loc.startDate}
+                            bind:endDate={loc.endDate}
+                            disabled={readonly}
+                        />
                     </div>
                 </div>
             {/each}

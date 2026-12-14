@@ -19,6 +19,7 @@
     import { userStore } from '$lib/features/auth/store';
     import { toast } from '$lib/shared/stores/toast';
     import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 
     const monthOptions = [
         { value: 0, label: 'Semua Bulan' },
@@ -969,10 +970,11 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal SPM</label>
-                            <input
-                                type="date"
+                            <TravelDatePicker
+                                mode="single"
+                                label="Tanggal SPM"
+                                placeholder="Pilih tanggal SPM"
                                 bind:value={metaForm.spmDate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#1F3FBF]"
                             />
                         </div>
                         <div>
@@ -995,10 +997,11 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Setor Pengembalian</label>
-                            <input
-                                type="date"
+                            <TravelDatePicker
+                                mode="single"
+                                label="Tanggal Setor Pengembalian"
+                                placeholder="Pilih tanggal setor"
                                 bind:value={metaForm.refundDate}
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#1F3FBF]"
                             />
                         </div>
                         <div>

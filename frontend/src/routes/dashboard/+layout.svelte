@@ -4,7 +4,7 @@
     import { onMount, onDestroy } from 'svelte';
     import { browser } from '$app/environment';
     import { page, navigating } from '$app/stores';
-    import { openMobileStack } from '$lib/shared/stores/mobile-nav';
+    import { openMobileStack, activeMobileStackTitle } from '$lib/shared/stores/mobile-nav';
     import ChangePasswordModal from '$lib/features/auth/ui/ChangePasswordModal.svelte';
     import EditProfileModal from '$lib/features/auth/ui/EditProfileModal.svelte';
     import NotificationBell from '$lib/shared/ui/layout/NotificationBell.svelte';
@@ -160,24 +160,26 @@
         $userStore.role === 'protokol' ? 'Protokol' : 'Staf';
 
     $: currentSectionLabel = (() => {
-        const path = $page.url?.pathname || '/dashboard';
-        if (path === '/dashboard' || path === '/dashboard/') return 'Beranda';
+        const path = ($page.url?.pathname || '/dashboard').replace(/\/+$/, '') || '/dashboard';
+        if (path === '/dashboard') return 'Beranda';
         if (path.startsWith('/dashboard/agenda-pimpinan')) return 'Agenda Pimpinan';
-        if (
-            path.startsWith('/dashboard/pengajuan/new') ||
-            path.startsWith('/dashboard/dalkot/pengajuan') ||
-            path.startsWith('/dashboard/luar-negeri/pengajuan')
-        ) return 'Pengajuan Perjalanan';
-        if (path.startsWith('/dashboard/pengajuan')) return 'Dinas Luar Kota';
+        if (path.startsWith('/dashboard/dalkot/pengajuan')) return 'Pengajuan Dalam Kota';
+        if (path.startsWith('/dashboard/luar-negeri/pengajuan')) return 'Pengajuan Luar Negeri';
+        if (path.startsWith('/dashboard/pengajuan/new')) return 'Pengajuan Luar Kota';
+        if (path.startsWith('/dashboard/pengajuan/import')) return 'Impor Excel Perjadin';
+        if (path.startsWith('/dashboard/pengajuan')) return 'Daftar Luar Kota';
         if (path.startsWith('/dashboard/admin/perdin')) return 'Verifikasi & Rekap Biaya';
         if (path.startsWith('/dashboard/luar-negeri/laporan')) return 'Laporan & Berkas Luar Negeri';
-        if (path.startsWith('/dashboard/luar-negeri')) return 'Dinas Luar Negeri';
-        if (path.startsWith('/dashboard/laporan')) return 'Laporan & Berkas Perjadin';
-        if (path.startsWith('/dashboard/keuangan/laporan')) return 'Laporan Keuangan (.xlsx)';
-        if (path.startsWith('/dashboard/keuangan/sumber-dana')) return 'Sumber Dana';
-        if (path.startsWith('/dashboard/gup')) return 'Keuangan GUP & LS';
+        if (path.startsWith('/dashboard/luar-negeri')) return 'Daftar Luar Negeri';
+        if (path.startsWith('/dashboard/laporan')) return 'Laporan & Berkas Luar Kota';
+        if (path.startsWith('/dashboard/keuangan/laporan')) return 'Laporan Perjadin (.xlsx)';
+        if (path.startsWith('/dashboard/keuangan/sumber-dana')) return 'Sumber Dana Perjadin';
+        if (path.startsWith('/dashboard/gup/ls')) return 'LS Bulanan';
+        if (path.startsWith('/dashboard/gup/laporan')) return 'Rekapitulasi GUP';
+        if (path.startsWith('/dashboard/gup')) return 'Pengajuan GUP';
+        if (path.startsWith('/dashboard/dalkot/rekap')) return 'Rekapitulasi Dalkot';
         if (path.startsWith('/dashboard/dalkot/laporan')) return 'Laporan & Berkas Dalam Kota';
-        if (path.startsWith('/dashboard/dalkot')) return 'Dinas Dalam Kota';
+        if (path.startsWith('/dashboard/dalkot')) return 'Daftar Dalkot';
         if (path.startsWith('/dashboard/telegram')) return 'Manajemen Telegram';
         if (path.startsWith('/dashboard/chatbot')) return 'Asisten Data';
         if (path.startsWith('/dashboard/admin/pimpinan')) return 'Pimpinan & Pendamping';
@@ -186,6 +188,10 @@
         if (path.startsWith('/dashboard/admin/surat-tugas')) return 'Surat Tugas';
         return 'Beranda';
     })();
+
+    $: mobileNavbarTitle = isForbidden
+        ? 'Akses Ditolak'
+        : ($activeMobileStackTitle || currentSectionLabel);
 
     let unsubscribeUser;
     let isPasswordModalVisible = false;
@@ -277,7 +283,7 @@
             </a>
             <div class="min-w-0">
                 <p class="truncate text-[14px] font-semibold text-[#111827] leading-tight">
-                    {isForbidden ? 'Akses Ditolak' : currentSectionLabel}
+                    {mobileNavbarTitle}
                 </p>
                 <p class="truncate text-[11px] text-[#64748B] leading-tight mt-0.5">
                     SIPERDIN

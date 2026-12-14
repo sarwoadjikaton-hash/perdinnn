@@ -25,6 +25,8 @@
     import TimelineCalendar from '$lib/features/dashboard/ui/timeline/TimelineCalendar.svelte';
     import PieChart from '$lib/shared/ui/charts/PieChart.svelte';
     import SpendingTrendCard from '$lib/features/dashboard/ui/SpendingTrendCard.svelte';
+    import TravelRouteMapCard from '$lib/features/dashboard/ui/TravelRouteMapCard.svelte';
+    import QuickVerificationCard from '$lib/features/dashboard/ui/QuickVerificationCard.svelte';
     
     export let data;
 
@@ -399,6 +401,59 @@
     $: isFinanceOrAdmin = $userStore.role === 'super_admin' || $userStore.role === 'tim_keuangan' || $userStore.role === 'kasubag';
     $: if ($userStore?.loggedIn && isFinanceOrAdmin && filterYear && loadedFinanceYear !== filterYear) {
         loadFinanceSummary(filterYear);
+    }
+
+    function recordMatchesCurrentUser(rec) {
+        const myId = $userStore?.id;
+        const myEmail = String($userStore?.email || '').toLowerCase();
+        const myName = String($userStore?.name || '').toLowerCase().trim();
+        const list = Array.isArray(rec?.employeesList) && rec.employeesList.length > 0 ? rec.employeesList : [rec];
+        return list.some((r) => {
+            const recEmail = String(r?.email || r?.employee?.email || '').toLowerCase();
+            const recName = String(r?.employee?.name || '').toLowerCase().trim();
+            return (
+                (myId && (String(r?.employeeId) === String(myId) || String(r?.creatorId) === String(myId))) ||
+                (myEmail && recEmail === myEmail) ||
+                (myName && recName === myName)
+            );
+        });
+    }
+
+    function dalkotMatchesCurrentUser(row) {
+        const myId = $userStore?.id;
+        const myName = String($userStore?.name || '').toLowerCase().trim();
+        const officers = Array.isArray(row?.officers) ? row.officers : [];
+        if (officers.length === 0) return true;
+        return officers.some((o) => {
+            const oName = String(o?.name || '').toLowerCase().trim();
+            return (myId && o?.employeeId && String(o.employeeId) === String(myId)) || (myName && oName === myName);
+        });
+    }
+
+    $: mapLuarKotaGroups = isFinanceOrAdmin
+        ? luarKotaGroups
+        : luarKotaGroups.filter(recordMatchesCurrentUser);
+    $: mapLuarNegeriGroups = isFinanceOrAdmin
+        ? luarNegeriGroups
+        : luarNegeriGroups.filter(recordMatchesCurrentUser);
+    $: mapDalkotRows = isFinanceOrAdmin
+        ? dalkotRows
+        : dalkotRows.filter(dalkotMatchesCurrentUser);
+
+    async function handleQuickVerified() {
+        await Promise.all([
+            loadDalkotDashboard(),
+            api
+                .getDashboardSummary()
+                .then((res) => {
+                    if (res) dashboardSummaryStore.set(res);
+                })
+                .catch(() => {})
+        ]);
+        if (isFinanceOrAdmin && filterYear) {
+            loadedFinanceYear = null;
+            loadFinanceSummary(filterYear);
+        }
     }
 
     $: paguTotalFunds = Number(financeSummary?.totalFunds || 0);
@@ -1029,6 +1084,25 @@
         </div>
     {/if}
 
+    <!-- 2.3 Quick Direct Verification Card (Admin, Tim Keuangan & Kasubag) -->
+    {#if isFinanceOrAdmin}
+        <QuickVerificationCard
+            {luarKotaGroups}
+            {luarNegeriGroups}
+            {dalkotRows}
+            userRole={$userStore.role || ''}
+            on:verified={handleQuickVerified}
+        />
+    {:else}
+        <!-- Staff Dashboard: Full-Width Interactive Travel History Map Card (Click Pin for Details) -->
+        <TravelRouteMapCard
+            luarKotaGroups={mapLuarKotaGroups}
+            luarNegeriGroups={mapLuarNegeriGroups}
+            dalkotRows={mapDalkotRows}
+            isAdmin={false}
+        />
+    {/if}
+
     <!-- 2.5 Paired Charts Row: Status Pengajuan/Laporan (4 cols) + Analisis & Tren (8 cols) -->
     {#if isFinanceOrAdmin && (hasChartData || hasSpendingAnalytics || dalkotRows.length > 0)}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -1091,7 +1165,8 @@
         </div>
     {/if}
 
-    <!-- 3. Unified Aktivitas Terbaru (Tab Luar Kota | Luar Negeri | Dalam Kota) -->
+    <!-- 3. Unified Aktivitas Terbaru (Admin & Finance Only — Removed from Staff Dashboard) -->
+    {#if isFinanceOrAdmin}
     <section class="rounded-xl border border-[#DDE1EA] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden">
         <div class="flex flex-col gap-3 px-4 sm:px-5 py-4 border-b border-[#EAEDF2]">
             <div class="flex items-start justify-between gap-3">
@@ -1334,6 +1409,15 @@
             </div>
         {/if}
     </section>
+
+    <!-- 3.5 Admin Dashboard: Full-Width Interactive Travel History Map Card at the Bottom -->
+    <TravelRouteMapCard
+        luarKotaGroups={mapLuarKotaGroups}
+        luarNegeriGroups={mapLuarNegeriGroups}
+        dalkotRows={mapDalkotRows}
+        isAdmin={true}
+    />
+    {/if}
 
         <!-- 4. Timeline Calendar (Protokol User) -->
         {#if !isFinanceOrAdmin}

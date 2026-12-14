@@ -5,6 +5,7 @@
 
     import { api } from '$lib/shared/api';
     import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
     import type { SuratTugasEntry } from '$lib/shared/api/types';
     import { userStore } from '$lib/features/auth/store';
     import { addRecord } from '$lib/features/pengajuan/store';
@@ -614,30 +615,18 @@
                         <h3 class="font-semibold text-slate-800">Informasi Pelaksanaan &amp; Surat Tugas</h3>
                     </div>
                     <div class="p-6 space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="space-y-1.5">
-                                <label for="lnStartDate" class="block text-sm font-medium text-slate-700">Tanggal Mulai *</label>
-                                <input
-                                    id="lnStartDate"
-                                    bind:value={form.startDate}
-                                    type="date"
-                                    required
-                                    disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
-                                />
-                            </div>
-                            <div class="space-y-1.5">
-                                <label for="lnEndDate" class="block text-sm font-medium text-slate-700">Tanggal Selesai *</label>
-                                <input
-                                    id="lnEndDate"
-                                    bind:value={form.endDate}
-                                    min={form.startDate || ''}
-                                    type="date"
-                                    required
-                                    disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
-                                />
-                            </div>
+                        <div class="space-y-1.5">
+                            <label for="lnDateRange" class="block text-sm font-medium text-slate-700">Jadwal Perjalanan *</label>
+                            <TravelDatePicker
+                                id="lnDateRange"
+                                mode="range"
+                                variant="split"
+                                startLabel="Berangkat"
+                                endLabel="Pulang"
+                                bind:startDate={form.startDate}
+                                bind:endDate={form.endDate}
+                                disabled={saving}
+                            />
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

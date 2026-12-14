@@ -11,6 +11,7 @@
     } from 'lucide-svelte';
     import { api } from '$lib/shared/api';
     import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
     import type {
         DalkotCategory,
         DalkotMasterData,
@@ -655,13 +656,14 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
                                 <label for="serviceDate" class="block text-sm font-medium text-slate-700">Tanggal Pelaksanaan Dinas *</label>
-                                <input
+                                <TravelDatePicker
                                     id="serviceDate"
+                                    mode="single"
+                                    label="Tanggal Pelaksanaan Dinas"
+                                    placeholder="Pilih tanggal pelaksanaan"
                                     bind:value={form.serviceDate}
-                                    type="date"
-                                    required
+                                    required={true}
                                     disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                             <div class="space-y-1.5">

@@ -20,6 +20,7 @@
     import { userStore } from '$lib/features/auth/store';
     import SkeletonTable from '$lib/shared/ui/loader/SkeletonTable.svelte';
     import { toast } from '$lib/shared/stores/toast';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 
     type AccountCodeOption = {
         id: string;
@@ -1456,12 +1457,14 @@
                         >
                             Tanggal Kwitansi
                         </label>
-                        <input
+                        <TravelDatePicker
                             id="receiptDate"
-                            type="date"
+                            mode="single"
+                            label="Tanggal Kwitansi"
+                            placeholder="Pilih tanggal kwitansi"
                             bind:value={form.receiptDate}
-                            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800"
                             disabled={saving}
+                            class="h-[46px] rounded-xl"
                         />
                     </div>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import SkeletonPage from '$lib/shared/ui/loader/SkeletonPage.svelte';
+    import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
     import { page } from '$app/stores';
     import { goto } from '$app/navigation';
     import {
@@ -2164,15 +2165,18 @@
                                             <span class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal Surat Tugas</span>
                                             {#if canEditDocs}
                                                 <div class="flex items-center gap-2">
-                                                    <input
-                                                        type="date"
+                                                    <TravelDatePicker
+                                                        mode="single"
+                                                        compact={true}
+                                                        label="Tanggal Surat Tugas"
+                                                        placeholder="Pilih tanggal ST"
                                                         value={docState.suratTugasDate}
                                                         on:change={(e) =>
                                                             updateOfficerDocField(officerKey, {
-                                                                suratTugasDate: e.currentTarget.value,
+                                                                suratTugasDate: e.detail.value,
                                                                 dirty: true
                                                             })}
-                                                        class="text-xs font-semibold text-slate-800 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-100 focus:border-blue-400 outline-none flex-1 min-w-0"
+                                                        class="flex-1 min-w-0"
                                                     />
                                                     {#if docState.dirty}
                                                         <button

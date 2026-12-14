@@ -1,6 +1,7 @@
 <script>
 	import Input from '$lib/shared/ui/input/Input.svelte';
 	import Select from '$lib/shared/ui/select/Select.svelte';
+	import TravelDatePicker from '$lib/shared/ui/date-picker/TravelDatePicker.svelte';
 
 	export let searchQuery = '';
 	export let typeFilter = 'all';
@@ -77,53 +78,18 @@
 			</div>
 		</div>
 
-	<!-- Date Filters -->
+	<!-- Date Range Filter (Traveloka-Style) -->
 	<div class="w-full sm:w-auto">
-		<div
-			class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-[#475569] bg-white px-2.5 py-2 sm:py-1 sm:h-9 rounded-lg border border-[#DDE1EA]"
-		>
-			<div class="flex items-center justify-between sm:justify-start gap-2">
-				<span class="font-medium text-[11px] text-[#64748B]">Tanggal</span>
-				{#if startDate || endDate}
-					<button
-						type="button"
-						class="sm:hidden text-[11px] text-red-600 hover:text-red-700 font-medium"
-						on:click={() => {
-							startDate = '';
-							endDate = '';
-						}}
-					>
-						Reset
-					</button>
-				{/if}
-			</div>
-			<div class="grid grid-cols-[1fr_auto_1fr] sm:flex items-center gap-1.5">
-				<input
-					type="date"
-					bind:value={startDate}
-					aria-label="Tanggal mulai"
-					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#DDE1EA] rounded-md px-2 focus:ring-2 focus:ring-[#1F3FBF]/10 focus:border-[#1F3FBF] text-[#111827] outline-none bg-[#F4F5F7]"
-				/>
-				<span class="text-[#64748B] text-center">–</span>
-				<input
-					type="date"
-					bind:value={endDate}
-					aria-label="Tanggal selesai"
-					class="h-8 sm:h-7 w-full min-w-0 text-xs border border-[#DDE1EA] rounded-md px-2 focus:ring-2 focus:ring-[#1F3FBF]/10 focus:border-[#1F3FBF] text-[#111827] outline-none bg-[#F4F5F7]"
-				/>
-			</div>
-			{#if startDate || endDate}
-				<button
-					type="button"
-					class="hidden sm:inline-block ml-1 text-xs text-red-600 hover:text-red-700 font-medium hover:underline transition-colors"
-					on:click={() => {
-						startDate = '';
-						endDate = '';
-					}}
-				>
-					Atur ulang
-				</button>
-			{/if}
-		</div>
+		<TravelDatePicker
+			mode="range"
+			variant="filter"
+			compact={true}
+			showPresets={true}
+			startLabel="Dari"
+			endLabel="Sampai"
+			placeholder="Rentang tanggal"
+			bind:startDate
+			bind:endDate
+		/>
 	</div>
 </div>
