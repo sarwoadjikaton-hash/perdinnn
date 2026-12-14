@@ -482,7 +482,7 @@
     {#if !selectedType}
         <!-- Back Button -->
         <div class="w-full mb-4">
-            <a href="/dashboard/pengajuan" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FF7A1A] transition-colors shadow-xs">
+            <a href="/dashboard/pengajuan" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F3FBF] transition-colors shadow-xs">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -499,40 +499,40 @@
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 w-full max-w-5xl px-0 md:px-4">
                 <!-- Card Dalam Kota -->
-                <a href="/dashboard/dalkot/pengajuan" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1B2856] hover:shadow-md  transition-colors duration-200">
+                <a href="/dashboard/dalkot/pengajuan" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1F3FBF] hover:shadow-md  transition-colors duration-200">
                     <div class="h-16 w-16 bg-emerald-50 border border-emerald-100 rounded-full flex items-center justify-center mb-5 group-hover:bg-emerald-100 transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#1B2856]">Dalam Kota</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#111827]">Dalam Kota</h3>
                     <p class="text-xs md:text-sm text-slate-500 text-center leading-relaxed">
                         Perjalanan dinas dalam kota (Dalkot) untuk kategori uang harian, transport, atau keduanya.
                     </p>
                 </a>
 
                 <!-- Card Luar Kota -->
-                <a href="?type=luar_kota" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1B2856] hover:shadow-md  transition-colors duration-200">
+                <a href="?type=luar_kota" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1F3FBF] hover:shadow-md  transition-colors duration-200">
                     <div class="h-16 w-16 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center mb-5 group-hover:bg-blue-100 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#1B2856]">Luar Kota</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#111827]">Luar Kota</h3>
                     <p class="text-xs md:text-sm text-slate-500 text-center leading-relaxed">
                         Perjalanan dinas ke luar kota/kabupaten atau lintas provinsi di dalam negeri.
                     </p>
                 </a>
 
                 <!-- Card Luar Negeri -->
-                <a href="/dashboard/luar-negeri/pengajuan" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1B2856] hover:shadow-md  transition-colors duration-200">
+                <a href="/dashboard/luar-negeri/pengajuan" class="group relative flex flex-col items-center p-6 md:p-7 bg-white rounded-xl border border-slate-200 hover:border-[#1F3FBF] hover:shadow-md  transition-colors duration-200">
                     <div class="h-16 w-16 bg-indigo-50 border border-indigo-100 rounded-full flex items-center justify-center mb-5 group-hover:bg-indigo-100 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#1B2856]">Luar Negeri</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#111827]">Luar Negeri</h3>
                     <p class="text-xs md:text-sm text-slate-500 text-center leading-relaxed">
                         Perjalanan dinas ke luar negeri untuk tugas negara, konferensi internasional, atau kunjungan kerja.
                     </p>
@@ -542,14 +542,14 @@
     {:else}
         <!-- Back Button & Form -->
         <div class="flex items-center mb-6 gap-3">
-            <a href="/dashboard/pengajuan/new" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FF7A1A] transition-colors shadow-xs">
+            <a href="/dashboard/pengajuan/new" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1F3FBF] transition-colors shadow-xs">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 Kembali ke Pilihan
             </a>
             <div class="h-8 w-px bg-slate-200"></div>
-            <span class="text-sm font-semibold text-[#1B2856] bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
+            <span class="text-sm font-semibold text-[#111827] bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
                 {getLabel(selectedType)}
             </span>
         </div>
@@ -598,8 +598,8 @@
                 {#if selectedPimpinanOfficer}
                     <div class="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-slate-700 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-[#1B2856]">Perjalanan Dengan Pimpinan</span>
-                            <span class="rounded-full bg-[#1B2856] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
+                            <span class="font-bold text-[#111827]">Perjalanan Dengan Pimpinan</span>
+                            <span class="rounded-full bg-[#1F3FBF] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
                         </div>
                         <p class="leading-relaxed">
                             <strong>{selectedPimpinanOfficer.name}</strong> dapat dibuatkan <strong>Laporan Pimpinan</strong> dan <strong>Rincian Biaya + Uang Representasi</strong> terpisah dari staf.
@@ -609,7 +609,7 @@
                                 type="checkbox"
                                 bind:checked={includePimpinanInSpj}
                                 disabled={isReadOnly}
-                                class="h-4 w-4 rounded border-slate-300 text-[#1B2856] focus:ring-[#1B2856]"
+                                class="h-4 w-4 rounded border-slate-300 text-[#111827] focus:ring-[#1F3FBF]"
                             />
                             <span>Sertakan Pimpinan dalam pengajuan &amp; SPJ ini</span>
                         </label>
@@ -640,7 +640,7 @@
                     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-semibold  text-slate-500">Ringkasan Perjalanan</span>
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#1B2856] border border-indigo-200">Luar Negeri</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#111827] border border-indigo-200">Luar Negeri</span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-slate-500">Durasi Perjalanan</span>

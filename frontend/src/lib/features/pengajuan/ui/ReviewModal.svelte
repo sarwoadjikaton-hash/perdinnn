@@ -427,7 +427,7 @@
                     </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                    <span class="font-mono text-[#1B2856] bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 text-xs sm:text-sm">{baseRecord.spd}</span>
+                    <span class="font-mono text-[#111827] bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 text-xs sm:text-sm">{baseRecord.spd}</span>
                     <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold capitalize tracking-wide bg-slate-100 text-slate-600 border border-slate-200">
                         {baseRecord.type ? baseRecord.type.replace(/_/g, ' ') : 'Dalam Kota'}
                     </span>
@@ -470,7 +470,7 @@
                                         {#if isLuarNegeri}
                                             <div class="space-y-1.5">
                                                 <Label class="text-slate-600 text-xs">Negara Tujuan *</Label>
-                                                <Select bind:value={loc.province} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'}>
+                                                <Select bind:value={loc.province} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'}>
                                                     <option value="" disabled>Pilih Negara Tujuan</option>
                                                     {#each SBM_LUAR_NEGERI_REGIONS as reg}
                                                         <optgroup label={reg.region}>
@@ -483,12 +483,12 @@
                                             </div>
                                             <div class="space-y-1.5">
                                                 <Label class="text-slate-600 text-xs">Kota / Lokasi Dinas</Label>
-                                                <Input bind:value={loc.location} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'} placeholder="Contoh: Tokyo / Jenewa" />
+                                                <Input bind:value={loc.location} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} placeholder="Contoh: Tokyo / Jenewa" />
                                             </div>
                                         {:else}
                                             <div class="space-y-1.5">
                                                 <Label class="text-slate-600 text-xs">Provinsi *</Label>
-                                                <Select bind:value={loc.province} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'} on:change={() => loc.location = ''}>
+                                                <Select bind:value={loc.province} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} on:change={() => loc.location = ''}>
                                                     <option value="" disabled>Pilih Provinsi</option>
                                                     {#each provinces as prov}
                                                         <option value={toTitleCase(prov.name)}>{toTitleCase(prov.name)}</option>
@@ -498,14 +498,14 @@
                                             <div class="space-y-1.5">
                                                 <Label class="text-slate-600 text-xs">Lokasi Dinas (Kab/Kota)</Label>
                                                 {#if isEditing && loc.province && getRegencies(loc.province).length > 0}
-                                                    <Select bind:value={loc.location} class="h-10 text-sm bg-white border-blue-200 focus:border-[#FF7A1A]" disabled={!isEditing}>
+                                                    <Select bind:value={loc.location} class="h-10 text-sm bg-white border-blue-200 focus:border-[#1F3FBF]" disabled={!isEditing}>
                                                         <option value="" disabled selected>Pilih Kab/Kota</option>
                                                         {#each getRegencies(loc.province) as regency}
                                                             <option value={toTitleCase(regency)}>{toTitleCase(regency)}</option>
                                                         {/each}
                                                     </Select>
                                                 {:else}
-                                                    <Input value={toTitleCase(loc.location)} on:input={(e) => loc.location = e.target.value} disabled={!isEditing || !loc.province} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'} placeholder={!loc.province ? 'Pilih provinsi terlebih dahulu' : 'Contoh: Surabaya'} />
+                                                    <Input value={toTitleCase(loc.location)} on:input={(e) => loc.location = e.target.value} disabled={!isEditing || !loc.province} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} placeholder={!loc.province ? 'Pilih provinsi terlebih dahulu' : 'Contoh: Surabaya'} />
                                                 {/if}
                                             </div>
                                         {/if}
@@ -514,11 +514,11 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div class="space-y-1.5">
                                             <Label class="text-slate-600 text-xs">Tanggal Mulai *</Label>
-                                            <Input type="date" bind:value={loc.startDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'} />
+                                            <Input type="date" bind:value={loc.startDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} />
                                         </div>
                                         <div class="space-y-1.5">
                                             <Label class="text-slate-600 text-xs">Tanggal Selesai *</Label>
-                                            <Input type="date" bind:value={loc.endDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#FF7A1A]'} />
+                                            <Input type="date" bind:value={loc.endDate} disabled={!isEditing} class={!isEditing ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : 'bg-white border-blue-200 focus:border-[#1F3FBF]'} />
                                         </div>
                                     </div>
                                 </div>
@@ -526,7 +526,7 @@
 
                             {#if isEditing}
                                 <div class="flex justify-center pt-2">
-                                    <Button variant="outline" size="sm" class="text-[#1B2856] border-indigo-200 hover:bg-indigo-50 flex items-center gap-1.5 h-8" on:click={addLocation}>
+                                    <Button variant="outline" size="sm" class="text-[#111827] border-indigo-200 hover:bg-indigo-50 flex items-center gap-1.5 h-8" on:click={addLocation}>
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                         </svg>
@@ -652,7 +652,7 @@
                                 <Input 
                                     bind:value={formData.suratTugasNumber} 
                                     disabled={!isEditing && !isEditable} 
-                                    class={(!isEditing && !isEditable) ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : (isEditing ? 'bg-white border-blue-200 focus:border-[#FF7A1A]' : 'bg-emerald-50/30 border-emerald-200 focus:border-emerald-500')} 
+                                    class={(!isEditing && !isEditable) ? 'bg-slate-50 border-slate-200 text-slate-700 font-medium opacity-100 cursor-default' : (isEditing ? 'bg-white border-blue-200 focus:border-[#1F3FBF]' : 'bg-emerald-50/30 border-emerald-200 focus:border-emerald-500')} 
                                     placeholder="Cth: 1/B/2026/01" 
                                 />
                                 {#if !isEditing && isEditable}
@@ -694,14 +694,14 @@
                             {#if hasMultiSuratTugas}
                                 <div class="pt-3 border-t border-slate-100 space-y-2">
                                     <div class="flex items-center justify-between">
-                                        <span class="text-xs font-bold text-[#1B2856]">Daftar Surat Tugas Terpisah ({suratTugasGroups.length})</span>
+                                        <span class="text-xs font-bold text-[#111827]">Daftar Surat Tugas Terpisah ({suratTugasGroups.length})</span>
                                     </div>
                                     <div class="space-y-2">
                                         {#each suratTugasGroups as grp, gi}
                                             <div class="rounded-lg border border-blue-100 bg-blue-50/40 p-3 text-xs space-y-1">
                                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                                     <span class="font-bold text-slate-800">Surat Tugas {gi + 1}</span>
-                                                    <span class="font-mono text-[11px] text-[#1B2856]">{grp.suratTugasNumber || 'Nomor ST belum diisi'}</span>
+                                                    <span class="font-mono text-[11px] text-[#111827]">{grp.suratTugasNumber || 'Nomor ST belum diisi'}</span>
                                                 </div>
                                                 <p class="text-slate-700"><strong>Tujuan:</strong> {grp.purpose || '-'}</p>
                                                 <p class="text-[11px] text-slate-500"><strong>Petugas:</strong> {grp.officers.join(', ') || '-'}</p>
@@ -719,18 +719,18 @@
                     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col h-full max-h-[350px]">
                         <h3 class="text-sm font-bold text-slate-800 flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                             <span class="flex items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                                 </svg>
                                 Daftar Petugas
                             </span>
-                            <span class="bg-indigo-100 text-[#1B2856] text-xs font-bold px-2 py-0.5 rounded-full">{currentEmployeeCount}</span>
+                            <span class="bg-indigo-100 text-[#111827] text-xs font-bold px-2 py-0.5 rounded-full">{currentEmployeeCount}</span>
                         </h3>
                         <div class="overflow-y-auto pr-2 space-y-2 flex-1">
                             {#if !isEditing}
                                 {#each records as record}
                                     <div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex items-center gap-3">
-                                        <div class="h-9 w-9 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center text-[#1B2856] font-bold text-xs shrink-0">
+                                        <div class="h-9 w-9 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center text-[#111827] font-bold text-xs shrink-0">
                                             {record.employee?.name ? (record.employee.name.split(' ').filter(Boolean).map(n=>n[0]).join('').substring(0,2).toUpperCase()) : '?'}
                                         </div>
                                         <div class="min-w-0">
@@ -807,7 +807,7 @@
             {#if !isEditing}
                 <Button variant="outline" on:click={close} class="min-w-[100px]">Tutup</Button>
                 {#if isEditable}
-                    <Button variant="default" on:click={() => isEditing = true} class="bg-[#1B2856] hover:bg-[#131D42] text-white min-w-[120px]">
+                    <Button variant="default" on:click={() => isEditing = true} class="bg-[#1F3FBF] hover:bg-[#173199] text-white min-w-[120px]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>

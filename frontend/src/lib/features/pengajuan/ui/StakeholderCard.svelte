@@ -12,8 +12,8 @@
         </span>
     </div>
     <div class="p-4 space-y-1.5">
-        <label class="flex items-start space-x-3 p-3 rounded-lg border transition-colors {selectedStakeholder === '' ? 'border-[#1B2856]/30 bg-blue-50/40' : 'border-transparent'} {readonly ? 'cursor-default opacity-70' : 'hover:bg-slate-50 cursor-pointer'}">
-            <input type="radio" name="stakeholder" value="" bind:group={selectedStakeholder} disabled={readonly} class="mt-0.5 accent-[#1B2856] h-4 w-4 shrink-0" />
+        <label class="flex items-start space-x-3 p-3 rounded-lg border transition-colors {selectedStakeholder === '' ? 'border-[#1F3FBF]/30 bg-blue-50/40' : 'border-transparent'} {readonly ? 'cursor-default opacity-70' : 'hover:bg-slate-50 cursor-pointer'}">
+            <input type="radio" name="stakeholder" value="" bind:group={selectedStakeholder} disabled={readonly} class="mt-0.5 accent-[#1F3FBF] h-4 w-4 shrink-0" />
             <div class="space-y-0.5">
                 <span class="block text-sm font-semibold text-slate-800 leading-snug">Tanpa Pimpinan</span>
                 <span class="block text-xs text-slate-500 leading-snug">Perjalanan dinas mandiri / tanpa pendampingan pimpinan.</span>
@@ -23,8 +23,8 @@
         <div class="border-t border-slate-100 my-2"></div>
 
         {#each stakeholders as sh}
-            <label class="flex items-start space-x-3 p-3 rounded-lg border transition-colors {selectedStakeholder === sh ? 'border-[#1B2856]/30 bg-blue-50/40' : 'border-transparent'} {readonly ? 'cursor-default opacity-70' : 'hover:bg-slate-50 cursor-pointer'}">
-                <input type="radio" name="stakeholder" value={sh} bind:group={selectedStakeholder} disabled={readonly} class="mt-0.5 accent-[#1B2856] h-4 w-4 shrink-0" />
+            <label class="flex items-start space-x-3 p-3 rounded-lg border transition-colors {selectedStakeholder === sh ? 'border-[#1F3FBF]/30 bg-blue-50/40' : 'border-transparent'} {readonly ? 'cursor-default opacity-70' : 'hover:bg-slate-50 cursor-pointer'}">
+                <input type="radio" name="stakeholder" value={sh} bind:group={selectedStakeholder} disabled={readonly} class="mt-0.5 accent-[#1F3FBF] h-4 w-4 shrink-0" />
                 <span class="text-sm text-slate-700 leading-snug">{sh}</span>
             </label>
         {/each}

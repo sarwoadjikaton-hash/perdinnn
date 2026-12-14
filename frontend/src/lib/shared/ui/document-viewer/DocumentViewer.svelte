@@ -448,7 +448,7 @@
     <!-- Content -->
     <div class="flex-1 overflow-hidden relative flex justify-center items-center bg-slate-200/50 touch-none">
         {#if loading}
-            <div class="absolute inset-0 flex items-center justify-center bg-[#F7F3EB]/90 z-20 p-4 overflow-y-auto">
+            <div class="absolute inset-0 flex items-center justify-center bg-[#F4F5F7]/90 z-20 p-4 overflow-y-auto">
                 <SkeletonPage variant="document" />
             </div>
         {/if}

@@ -46,14 +46,14 @@
 
 {#if visible}
     <div
-        class="pwa-splash fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#1B2856] px-6 text-[#F7F3EB] select-none print:hidden"
+        class="pwa-splash fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#1F3FBF] px-6 text-[#F4F5F7] select-none print:hidden"
         class:is-exiting={exiting}
         aria-hidden="true"
     >
         <!-- Subtle architectural backdrop circles (editorial, no neon glow) -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="splash-ring-outer absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F7F3EB]/[0.06]"></div>
-            <div class="splash-ring-inner absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F7F3EB]/[0.08]"></div>
+            <div class="splash-ring-outer absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F4F5F7]/[0.06]"></div>
+            <div class="splash-ring-inner absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F4F5F7]/[0.08]"></div>
         </div>
 
         <!-- Center Brand Crest + Animated Orange Progress Ring -->
@@ -67,7 +67,7 @@
                         width="90"
                         height="90"
                         rx="26"
-                        stroke="rgba(247, 243, 235, 0.14)"
+                        stroke="rgba(244, 245, 247, 0.14)"
                         stroke-width="2"
                     />
                     <rect
@@ -77,14 +77,14 @@
                         width="90"
                         height="90"
                         rx="26"
-                        stroke="#FF7A1A"
+                        stroke="#FFC83D"
                         stroke-width="2.5"
                         stroke-linecap="round"
                     />
                 </svg>
 
                 <!-- Cream Emblem Tile -->
-                <div class="flex h-[78px] w-[78px] items-center justify-center rounded-[21px] bg-[#F7F3EB] p-3 shadow-[0_14px_34px_rgba(11,18,44,0.38)]">
+                <div class="flex h-[78px] w-[78px] items-center justify-center rounded-[21px] bg-[#F4F5F7] p-3 shadow-[0_14px_34px_rgba(11,18,44,0.38)]">
                     <img
                         src="/kemnaker-ri-logo-only.webp"
                         alt="Kemnaker RI"
@@ -95,18 +95,18 @@
 
             <!-- Wordmark & Accent Bar -->
             <div class="splash-title mt-6 flex flex-col items-center text-center">
-                <span class="text-[24px] font-semibold tracking-[0.04em] text-[#F7F3EB] leading-none">
+                <span class="text-[24px] font-semibold tracking-[0.04em] text-[#F4F5F7] leading-none">
                     SIPERDIN
                 </span>
-                <div class="splash-accent-bar mt-3 h-[2.5px] w-10 rounded-full bg-[#FF7A1A]"></div>
-                <span class="splash-subtitle mt-3 text-[12px] font-medium text-[#F7F3EB]/75 tracking-[0.01em]">
+                <div class="splash-accent-bar mt-3 h-[2.5px] w-10 rounded-full bg-[#FFC83D]"></div>
+                <span class="splash-subtitle mt-3 text-[12px] font-medium text-[#F4F5F7]/75 tracking-[0.01em]">
                     Sekretariat Jenderal · Kemnaker RI
                 </span>
             </div>
         </div>
 
         <!-- Bottom subtle edition label -->
-        <div class="splash-footer absolute bottom-[max(2rem,env(safe-area-inset-bottom))] text-[11px] font-mono text-[#F7F3EB]/45 tracking-wide">
+        <div class="splash-footer absolute bottom-[max(2rem,env(safe-area-inset-bottom))] text-[11px] font-mono text-[#F4F5F7]/45 tracking-wide">
             SISTEM PERJALANAN DINAS 2026
         </div>
     </div>

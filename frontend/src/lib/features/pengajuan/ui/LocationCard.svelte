@@ -54,7 +54,7 @@
 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-semibold text-slate-800 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1B2856]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#111827]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
@@ -62,7 +62,7 @@
         </h3>
         <div class="flex items-center gap-2">
             {#if uniqueProvinceCount > 1}
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1B2856] border border-blue-200">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#111827] border border-blue-200">
                     {uniqueProvinceCount} {isLuarNegeri ? 'Negara' : 'Provinsi'}
                 </span>
             {/if}
@@ -84,7 +84,7 @@
                             Tujuan {i + 1}
                             {#if loc.province}
                                 <span class="text-slate-400 font-normal">·</span>
-                                <span class="text-[#1B2856]">{toTitleCase(loc.province)}</span>
+                                <span class="text-[#111827]">{toTitleCase(loc.province)}</span>
                             {/if}
                         </span>
                         {#if locations.length > 1 && !readonly}
@@ -111,7 +111,7 @@
                                     placeholder="Pilih atau ketik nama negara..."
                                     bind:value={loc.province}
                                     disabled={readonly}
-                                    class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF7A1A]/20 focus:border-[#FF7A1A] {readonly ? 'opacity-70 cursor-not-allowed' : ''}"
+                                    class="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1F3FBF]/20 focus:border-[#1F3FBF] {readonly ? 'opacity-70 cursor-not-allowed' : ''}"
                                 />
                             </div>
                             <div class="space-y-2">
@@ -169,7 +169,7 @@
                 <button 
                     type="button" 
                     on:click={addLocation}
-                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-[#1B2856]/40 bg-blue-50/40 text-[#1B2856] text-sm font-semibold hover:bg-blue-50 hover:border-[#1B2856] transition-colors cursor-pointer"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-[#1F3FBF]/40 bg-blue-50/40 text-[#111827] text-sm font-semibold hover:bg-blue-50 hover:border-[#1F3FBF] transition-colors cursor-pointer"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />

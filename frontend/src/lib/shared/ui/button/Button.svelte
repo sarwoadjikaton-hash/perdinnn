@@ -8,13 +8,13 @@
     
     /** @type {Record<string, string>} */
     const variants = {
-        default: 'bg-[#1B2856] text-[#F7F3EB] hover:bg-[#131D42]',
-        accent: 'bg-[#FF7A1A] text-[#1B2856] font-semibold hover:bg-[#F06A0A]',
+        default: 'bg-[#1F3FBF] text-[#F4F5F7] hover:bg-[#173199]',
+        accent: 'bg-[#FFC83D] text-[#111827] font-semibold hover:bg-[#EAB308]',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        outline: 'border border-[#E4DCCE] bg-white text-[#1B2856] hover:bg-[#EFE9DE]',
-        secondary: 'bg-[#EFE9DE] text-[#1B2856] hover:bg-[#E4DCCE]',
-        ghost: 'text-[#1B2856] hover:bg-[#EFE9DE]',
-        link: 'text-[#1B2856] underline-offset-4 hover:underline'
+        outline: 'border border-[#DDE1EA] bg-white text-[#111827] hover:bg-[#EAEDF2]',
+        secondary: 'bg-[#EAEDF2] text-[#111827] hover:bg-[#DDE1EA]',
+        ghost: 'text-[#111827] hover:bg-[#EAEDF2]',
+        link: 'text-[#111827] underline-offset-4 hover:underline'
     };
     
     /** @type {Record<string, string>} */

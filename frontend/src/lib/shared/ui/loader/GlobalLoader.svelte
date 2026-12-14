@@ -4,26 +4,26 @@
 
 <!-- Top Orange Progress Bar + Clean Structured Skeleton Card -->
 <div
-    class="fixed inset-0 z-[100] grid h-[100dvh] w-screen place-items-center bg-[#F7F3EB]/80 backdrop-blur-[2px] px-5"
+    class="fixed inset-0 z-[100] grid h-[100dvh] w-screen place-items-center bg-[#F4F5F7]/80 backdrop-blur-[2px] px-5"
     transition:fade={{ duration: 150 }}
     role="status"
     aria-live="polite"
     aria-label="Memuat konten"
 >
-    <div class="fixed top-0 inset-x-0 h-[3px] overflow-hidden bg-[#E4DCCE]">
-        <div class="skeleton-bar h-full w-1/3 bg-[#FF7A1A]"></div>
+    <div class="fixed top-0 inset-x-0 h-[3px] overflow-hidden bg-[#DDE1EA]">
+        <div class="skeleton-bar h-full w-1/3 bg-[#FFC83D]"></div>
     </div>
 
-    <div class="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_16px_40px_rgba(27,40,86,0.12)]">
+    <div class="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_16px_40px_rgba(15,23,42,0.12)]">
         <!-- Header Strip -->
-        <div class="flex items-center gap-2.5 border-b border-[#EFE9DE] px-5 py-3.5">
+        <div class="flex items-center gap-2.5 border-b border-[#EAEDF2] px-5 py-3.5">
             <div class="skeleton-shimmer h-4 w-4 shrink-0 rounded-full"></div>
             <div class="skeleton-shimmer h-2.5 w-24 rounded-full"></div>
             <div class="skeleton-shimmer h-2.5 w-16 rounded-full opacity-70"></div>
             <div class="skeleton-shimmer h-2.5 w-14 rounded-full opacity-50"></div>
         </div>
         <!-- 3 Structured Rows -->
-        <div class="divide-y divide-[#EFE9DE]">
+        <div class="divide-y divide-[#EAEDF2]">
             {#each [0, 1, 2] as i}
                 <div class="flex items-center gap-3.5 px-5 py-3.5">
                     <div class="skeleton-shimmer h-10 w-10 shrink-0 rounded-xl"></div>

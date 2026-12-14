@@ -31,7 +31,7 @@
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="#E4DCCE"
+                stroke="#DDE1EA"
                 stroke-width="2.2"
             />
             <!-- Primary precision sweeping arc -->
@@ -40,7 +40,7 @@
                 cy="50"
                 r="45"
                 fill="none"
-                stroke="#1B2856"
+                stroke="#1F3FBF"
                 stroke-width="2.8"
                 stroke-linecap="round"
                 class="kemnaker-arc-outer"
@@ -51,7 +51,7 @@
                 cy="50"
                 r="37"
                 fill="none"
-                stroke="#1B2856"
+                stroke="#1F3FBF"
                 stroke-opacity="0.22"
                 stroke-width="1.6"
                 stroke-linecap="round"
@@ -87,7 +87,7 @@
                 stroke="currentColor"
                 stroke-opacity="0.2"
                 stroke-width="3.5"
-                class="text-[#1B2856]"
+                class="text-[#111827]"
             />
             <circle
                 cx="24"
@@ -98,7 +98,7 @@
                 stroke-width="3.5"
                 stroke-linecap="round"
                 stroke-dasharray="42 72"
-                class="text-[#1B2856]"
+                class="text-[#111827]"
             />
         </svg>
     {/if}

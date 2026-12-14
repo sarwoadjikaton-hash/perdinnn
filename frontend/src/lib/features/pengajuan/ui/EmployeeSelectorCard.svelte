@@ -79,7 +79,7 @@
             <div class="space-y-3" role="status" aria-label="Memuat daftar petugas">
                 {#each Array(5) as _, i}
                 <div
-                    class="flex items-center space-x-3 p-3 rounded-lg border border-[#EAE3D6] bg-[#FCF9F4]"
+                    class="flex items-center space-x-3 p-3 rounded-lg border border-[#E5E8EF] bg-[#FFFFFF]"
                     style="opacity: {Math.max(0.5, 1 - i * 0.08)};"
                 >
                     <div class="h-5 w-5 skeleton-shimmer rounded shrink-0"></div>
@@ -107,7 +107,7 @@
                         <span class="text-sm font-semibold text-slate-800 flex items-center gap-2">
                             {employee.name}
                             {#if currentUserId != null && String(employee.id) === String(currentUserId)}
-                                <span class="text-[10px] text-[#1B2856] bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 font-semibold">Anda</span>
+                                <span class="text-[10px] text-[#111827] bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 font-semibold">Anda</span>
                             {/if}
                             {#if isDisabled}
                                 <span class="text-[10px] text-red-500 bg-red-50 px-1.5 py-0.5 rounded border border-red-100 font-medium">Sibuk</span>
@@ -134,7 +134,7 @@
     {#if !readonly}
     <div class="p-4 border-t border-slate-100 bg-slate-50/50">
         <p class="text-xs text-slate-500 text-center mb-3">Pastikan data sudah benar sebelum menyimpan.</p>
-        <Button class="w-full bg-[#1B2856] hover:bg-[#131D42] text-white shadow-lg " on:click={() => dispatch('submit')}>
+        <Button class="w-full bg-[#1F3FBF] hover:bg-[#173199] text-white shadow-lg " on:click={() => dispatch('submit')}>
             Simpan Pengajuan
         </Button>
     </div>

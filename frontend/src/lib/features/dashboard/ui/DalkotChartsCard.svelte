@@ -70,7 +70,7 @@
 {#if rows.length > 0}
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Wide Primary Chart: Tren Bulanan Dalkot (SPJ vs Riil) -->
-        <div class="lg:col-span-7 rounded-xl border border-[#E4DCCE] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col justify-between">
+        <div class="lg:col-span-7 rounded-xl border border-[#DDE1EA] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col justify-between">
             <div>
                 <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
                     <div>
@@ -85,7 +85,7 @@
                     </div>
                     <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
                         <span class="inline-flex items-center gap-1.5">
-                            <span class="h-2 w-2 rounded-xs bg-[#1B2856]"></span>
+                            <span class="h-2 w-2 rounded-xs bg-[#1F3FBF]"></span>
                             SPJ
                         </span>
                         <span class="inline-flex items-center gap-1.5">
@@ -117,7 +117,7 @@
                                     on:mouseleave={() => (hoveredMonth = null)}
                                 >
                                     <div
-                                        class="w-6 sm:w-7 rounded-t-md transition-colors duration-150 {isActive ? 'bg-[#1B2856]' : 'bg-[#1B2856]/55 group-hover:bg-[#1B2856]'}"
+                                        class="w-6 sm:w-7 rounded-t-md transition-colors duration-150 {isActive ? 'bg-[#1F3FBF]' : 'bg-[#1F3FBF]/55 group-hover:bg-[#1F3FBF]'}"
                                         style="height: {spjHeight}%"
                                         title="SPJ {m.label}: {formatCurrency(m.spj)}"
                                     ></div>
@@ -134,7 +134,7 @@
                     <div class="flex items-center justify-around gap-3 px-2 mt-2.5">
                         {#each monthlyData as m}
                             <div
-                                class="flex-1 max-w-[96px] text-center text-xs font-mono font-medium truncate transition-colors {activeMonth === m ? 'text-[#1B2856]' : 'text-slate-400'}"
+                                class="flex-1 max-w-[96px] text-center text-xs font-mono font-medium truncate transition-colors {activeMonth === m ? 'text-[#111827]' : 'text-slate-400'}"
                                 title={m.label}
                             >
                                 {m.label}
@@ -167,7 +167,7 @@
         <!-- Right Column: Compact Status/Kategori & Sebaran Wilayah -->
         <div class="lg:col-span-5 flex flex-col gap-5">
             <!-- Ringkasan Status & Kategori -->
-            <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+            <div class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
                 <h3 class="text-[15px] font-semibold text-slate-900">Status &amp; Kategori Dalkot</h3>
                 <p class="text-xs text-slate-500 mt-0.5 mb-4">Sebaran status dan jenis jam tugas</p>
 
@@ -197,7 +197,7 @@
             </div>
 
             <!-- Sebaran Wilayah Dalkot -->
-            <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex-1">
+            <div class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex-1">
                 <div class="flex items-start justify-between gap-2 mb-4">
                     <div>
                         <h3 class="text-[15px] font-semibold text-slate-900">Sebaran Wilayah Dalkot</h3>
@@ -219,7 +219,7 @@
                             </div>
                             <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                                 <div
-                                    class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#1B2856]' : 'bg-slate-400'}"
+                                    class="h-full rounded-full transition-[width] duration-300 {idx === 0 ? 'bg-[#1F3FBF]' : 'bg-slate-400'}"
                                     style="width: {widthPct}%"
                                 ></div>
                             </div>

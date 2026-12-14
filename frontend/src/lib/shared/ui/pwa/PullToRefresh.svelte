@@ -148,13 +148,13 @@
         aria-live="polite"
     >
         <div
-            class="flex items-center gap-2 rounded-full border px-3.5 py-2 shadow-[0_8px_24px_rgba(27,40,86,0.16)] backdrop-blur-xl transition-colors duration-150 {ready || refreshing
-                ? 'border-[#FF7A1A]/50 bg-[#1B2856] text-[#F7F3EB]'
-                : 'border-[#E4DCCE] bg-[#FCF9F4]/95 text-[#1B2856]'}"
+            class="flex items-center gap-2 rounded-full border px-3.5 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-colors duration-150 {ready || refreshing
+                ? 'border-[#FFC83D]/50 bg-[#1F3FBF] text-[#F4F5F7]'
+                : 'border-[#DDE1EA] bg-[#FFFFFF]/95 text-[#111827]'}"
         >
             {#if refreshing}
                 <svg
-                    class="h-4 w-4 animate-spin text-[#FF7A1A]"
+                    class="h-4 w-4 animate-spin text-[#FFC83D]"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -166,7 +166,7 @@
             {:else}
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4 transition-transform duration-150 {ready ? 'text-[#FF7A1A]' : 'text-[#1B2856]'}"
+                    class="h-4 w-4 transition-transform duration-150 {ready ? 'text-[#FFC83D]' : 'text-[#111827]'}"
                     style="transform: rotate({Math.round(progress * 180)}deg);"
                     fill="none"
                     viewBox="0 0 24 24"

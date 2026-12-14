@@ -269,27 +269,27 @@
 
 {#if $userStore.loggedIn && !isForbidden}
     <!-- Unified Top Utility Bar (Identical across Dashboard & every sub-menu, persistent above mobile stack nav) -->
-    <div class="sticky top-0 z-[45] h-[calc(57px+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] -mx-4 sm:-mx-6 mb-4 md:mb-6 flex items-center justify-between gap-3 border-b border-[#1B2856]/[0.08] bg-[#F7F3EB]/72 backdrop-blur-xl px-4 sm:px-6 md:static md:z-auto md:h-auto md:pt-0 md:mx-0 md:border-[#E4DCCE] md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0 md:pb-3.5 print:hidden">
+    <div class="sticky top-0 z-[45] h-[calc(57px+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] -mx-4 sm:-mx-6 mb-4 md:mb-6 flex items-center justify-between gap-3 border-b border-[#1F3FBF]/[0.08] bg-[#F4F5F7]/72 backdrop-blur-xl px-4 sm:px-6 md:static md:z-auto md:h-auto md:pt-0 md:mx-0 md:border-[#DDE1EA] md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0 md:pb-3.5 print:hidden">
         <!-- Mobile Brand & Section Title (Identical to Dashboard on every route) -->
         <div class="flex md:hidden items-center gap-2.5 min-w-0">
-            <a href="/dashboard" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E4DCCE] bg-white p-1">
+            <a href="/dashboard" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DDE1EA] bg-white p-1">
                 <img src="/kemnaker-ri-logo-only.webp" alt="Logo Kemnaker RI" class="h-full w-full object-contain" />
             </a>
             <div class="min-w-0">
-                <p class="truncate text-[14px] font-semibold text-[#1B2856] leading-tight">
+                <p class="truncate text-[14px] font-semibold text-[#111827] leading-tight">
                     {isForbidden ? 'Akses Ditolak' : currentSectionLabel}
                 </p>
-                <p class="truncate text-[11px] text-[#6E7894] leading-tight mt-0.5">
+                <p class="truncate text-[11px] text-[#64748B] leading-tight mt-0.5">
                     SIPERDIN
                 </p>
             </div>
         </div>
 
         <!-- Desktop Breadcrumb -->
-        <div class="hidden md:flex items-center gap-2 text-xs text-[#6E7894]">
-            <span class="font-medium text-[#1B2856]">SIPERDIN</span>
-            <span class="text-[#D5CBB8]">/</span>
-            <span class="text-[#4A5575]">{isForbidden ? 'Akses Ditolak' : currentSectionLabel}</span>
+        <div class="hidden md:flex items-center gap-2 text-xs text-[#64748B]">
+            <span class="font-medium text-[#111827]">SIPERDIN</span>
+            <span class="text-[#CBD2E0]">/</span>
+            <span class="text-[#475569]">{isForbidden ? 'Akses Ditolak' : currentSectionLabel}</span>
         </div>
 
         <div class="ml-auto flex items-center gap-2">
@@ -300,22 +300,22 @@
                     on:click|stopPropagation={() => (isProfileMenuOpen = !isProfileMenuOpen)}
                     aria-expanded={isProfileMenuOpen}
                     aria-haspopup="menu"
-                    class="flex items-center gap-2 rounded-lg border border-[#E4DCCE] bg-white px-2.5 sm:px-3 py-1.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#EFE9DE]/60 hover:border-[#D5CBB8] transition-colors cursor-pointer"
+                    class="flex items-center gap-2 rounded-lg border border-[#DDE1EA] bg-white px-2.5 sm:px-3 py-1.5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#EAEDF2]/60 hover:border-[#CBD2E0] transition-colors cursor-pointer"
                 >
-                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1B2856] text-[11px] font-medium text-white">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1F3FBF] text-[11px] font-medium text-white">
                         {getInitials($userStore.name || $userStore.role || 'US')}
                     </span>
                     <div class="hidden sm:flex items-center gap-2 leading-none">
-                        <span class="text-xs font-medium text-[#1B2856] max-w-[170px] truncate">
+                        <span class="text-xs font-medium text-[#111827] max-w-[170px] truncate">
                             {$userStore.name || roleLabel}
                         </span>
-                        <span class="rounded bg-[#EFE9DE] px-1.5 py-0.5 text-[11px] text-[#4A5575]">
+                        <span class="rounded bg-[#EAEDF2] px-1.5 py-0.5 text-[11px] text-[#475569]">
                             {roleLabel}
                         </span>
                     </div>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="h-3.5 w-3.5 text-[#6E7894] transition-transform duration-150 {isProfileMenuOpen ? 'rotate-180 text-[#1B2856]' : ''}"
+                        class="h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 {isProfileMenuOpen ? 'rotate-180 text-[#111827]' : ''}"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -333,7 +333,7 @@
                         <!-- User Identity Header -->
                         <div class="px-4 py-3 bg-slate-50/80 border-b border-slate-100">
                             <div class="flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1B2856] text-xs font-semibold text-white">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1F3FBF] text-xs font-semibold text-white">
                                     {getInitials($userStore.name || $userStore.role || 'US')}
                                 </span>
                                 <div class="min-w-0 flex-1">
@@ -414,7 +414,7 @@
             <button
                 type="button"
                 on:click={handleBackNavigation}
-                class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#1F3FBF] hover:text-[#111827] active:opacity-70 transition-colors cursor-pointer"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -435,23 +435,23 @@
 
 {#if isPasswordNotifVisible}
     <div
-        class="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#E4DCCE] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
+        class="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#DDE1EA] bg-white p-4 shadow-[0_8px_24px_rgba(28,25,23,0.08)]"
         role="status"
         aria-live="polite"
     >
         <div class="flex items-start gap-3">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFE9DE] text-[#4A5575]">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAEDF2] text-[#475569]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex items-start justify-between gap-2">
-                    <h4 class="text-sm font-semibold text-[#1B2856]">Ganti kata sandi bawaan</h4>
+                    <h4 class="text-sm font-semibold text-[#111827]">Ganti kata sandi bawaan</h4>
                     <button
                         type="button"
                         on:click={dismissPasswordNotif}
-                        class="rounded-md p-0.5 text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors"
+                        class="rounded-md p-0.5 text-[#64748B] hover:bg-[#EAEDF2] hover:text-[#111827] transition-colors"
                         aria-label="Tutup pemberitahuan"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -459,21 +459,21 @@
                         </svg>
                     </button>
                 </div>
-                <p class="mt-1 text-xs text-[#4A5575] leading-relaxed">
+                <p class="mt-1 text-xs text-[#475569] leading-relaxed">
                     Akun ini masih memakai sandi awal. Sebaiknya diganti dulu supaya lebih aman.
                 </p>
                 <div class="mt-3 flex items-center gap-2">
                     <button
                         type="button"
                         on:click={openPasswordModalFromNotif}
-                        class="inline-flex items-center justify-center rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-3 py-1.5 text-xs font-medium text-white transition-colors"
+                        class="inline-flex items-center justify-center rounded-lg bg-[#1F3FBF] hover:bg-[#173199] px-3 py-1.5 text-xs font-medium text-white transition-colors"
                     >
                         Ganti sandi
                     </button>
                     <button
                         type="button"
                         on:click={dismissPasswordNotif}
-                        class="inline-flex items-center justify-center rounded-lg border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-3 py-1.5 text-xs font-medium text-[#4A5575] transition-colors"
+                        class="inline-flex items-center justify-center rounded-lg border border-[#DDE1EA] bg-white hover:bg-[#EAEDF2] px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors"
                     >
                         Nanti dulu
                     </button>
@@ -509,7 +509,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background-color: #FF7A1A;
+        background-color: #FFC83D;
         z-index: 99999;
         animation: loader-progress 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         transform-origin: left;

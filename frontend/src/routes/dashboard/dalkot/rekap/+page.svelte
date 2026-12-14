@@ -265,27 +265,27 @@
 </svelte:head>
 
 <main class="space-y-6">
-    <section class="rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <section class="rounded-xl border border-[#DDE1EA] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)] flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-            <p class="text-xs text-[#6E7894]">Dinas dalam kota • Rekap pembayaran</p>
-            <h1 class="mt-1 text-2xl font-medium tracking-[-0.015em] text-[#1B2856]">Tanda terima pembayaran dalam kota</h1>
-            <p class="mt-1 text-sm text-[#4A5575]">Pilih bulan dan petugas untuk melihat rincian biaya lalu cetak tanda terima</p>
+            <p class="text-xs text-[#64748B]">Dinas dalam kota • Rekap pembayaran</p>
+            <h1 class="mt-1 text-2xl font-medium tracking-[-0.015em] text-[#111827]">Tanda terima pembayaran dalam kota</h1>
+            <p class="mt-1 text-sm text-[#475569]">Pilih bulan dan petugas untuk melihat rincian biaya lalu cetak tanda terima</p>
         </div>
-        <button class="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] hover:bg-[#EFE9DE] transition-colors shrink-0" type="button" on:click={() => goto('/dashboard/dalkot')}>
+        <button class="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] hover:bg-[#EAEDF2] transition-colors shrink-0" type="button" on:click={() => goto('/dashboard/dalkot')}>
             <ArrowLeft size={16} /> Kembali ke daftar
         </button>
     </section>
 
-    <section class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] space-y-4">
+    <section class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] space-y-4">
         <div>
-            <h2 class="text-[15px] font-medium text-[#1B2856]">Filter rekap bulanan</h2>
-            <p class="text-xs text-[#6E7894] mt-0.5">Ringkasan biaya dan daftar pembayaran menyesuaikan periode serta petugas yang dipilih</p>
+            <h2 class="text-[15px] font-medium text-[#111827]">Filter rekap bulanan</h2>
+            <p class="text-xs text-[#64748B] mt-0.5">Ringkasan biaya dan daftar pembayaran menyesuaikan periode serta petugas yang dipilih</p>
         </div>
 
         <form class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end" on:submit|preventDefault={applyFilters}>
             <div>
-                <label class="block text-xs font-medium text-[#4A5575] mb-1.5" for="rekap-bulan">Bulan</label>
-                <select class="w-full h-9 rounded-lg border border-[#E4DCCE] bg-white px-3 text-sm text-[#1B2856] outline-none focus:border-[#1B2856]" id="rekap-bulan" bind:value={selectedMonth} disabled={loading}>
+                <label class="block text-xs font-medium text-[#475569] mb-1.5" for="rekap-bulan">Bulan</label>
+                <select class="w-full h-9 rounded-lg border border-[#DDE1EA] bg-white px-3 text-sm text-[#111827] outline-none focus:border-[#1F3FBF]" id="rekap-bulan" bind:value={selectedMonth} disabled={loading}>
                     {#each monthNames as month, index}
                         <option value={index + 1}>{month}</option>
                     {/each}
@@ -293,13 +293,13 @@
             </div>
 
             <div>
-                <label class="block text-xs font-medium text-[#4A5575] mb-1.5" for="rekap-tahun">Tahun</label>
-                <input class="w-full h-9 rounded-lg border border-[#E4DCCE] bg-white px-3 font-mono text-sm text-[#1B2856] outline-none focus:border-[#1B2856]" id="rekap-tahun" type="number" min="2020" max="2100" bind:value={selectedYear} disabled={loading} />
+                <label class="block text-xs font-medium text-[#475569] mb-1.5" for="rekap-tahun">Tahun</label>
+                <input class="w-full h-9 rounded-lg border border-[#DDE1EA] bg-white px-3 font-mono text-sm text-[#111827] outline-none focus:border-[#1F3FBF]" id="rekap-tahun" type="number" min="2020" max="2100" bind:value={selectedYear} disabled={loading} />
             </div>
 
             <div>
-                <label class="block text-xs font-medium text-[#4A5575] mb-1.5" for="rekap-petugas">Nama petugas</label>
-                <select class="w-full h-9 rounded-lg border border-[#E4DCCE] bg-white px-3 text-sm text-[#1B2856] outline-none focus:border-[#1B2856]" id="rekap-petugas" bind:value={selectedOfficerId} disabled={loading || !master}>
+                <label class="block text-xs font-medium text-[#475569] mb-1.5" for="rekap-petugas">Nama petugas</label>
+                <select class="w-full h-9 rounded-lg border border-[#DDE1EA] bg-white px-3 text-sm text-[#111827] outline-none focus:border-[#1F3FBF]" id="rekap-petugas" bind:value={selectedOfficerId} disabled={loading || !master}>
                     <option value="">Seluruh petugas</option>
                     {#each master?.users ?? [] as officer}
                         <option value={officer.id}>{officer.name}</option>
@@ -308,11 +308,11 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <button class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-4 text-xs font-medium text-white transition-colors disabled:opacity-60" type="submit" disabled={loading}>
+                <button class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1F3FBF] hover:bg-[#173199] px-4 text-xs font-medium text-white transition-colors disabled:opacity-60" type="submit" disabled={loading}>
                     {#if loading}<LoaderCircle class="animate-spin" size={15} />{:else}<Filter size={15} />{/if}
                     Tampilkan
                 </button>
-                <button class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-3.5 text-xs font-medium text-[#4A5575] transition-colors disabled:opacity-60" type="button" on:click={resetFilters} disabled={loading}>
+                <button class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#DDE1EA] bg-white hover:bg-[#EAEDF2] px-3.5 text-xs font-medium text-[#475569] transition-colors disabled:opacity-60" type="button" on:click={resetFilters} disabled={loading}>
                     <RefreshCcw size={14} /> Reset
                 </button>
             </div>
@@ -324,50 +324,50 @@
     {/if}
 
     <section class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="Ringkasan keuangan Dalkot">
-        <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
-            <p class="text-xs font-medium text-[#4A5575]">Total transport (SPJ)</p>
-            <h2 class="mt-2 font-mono text-2xl font-medium text-[#1B2856] tabular-nums">{formatRupiah(recap.summary.totalSPJAmount)}</h2>
-            <p class="mt-1.5 text-xs text-[#6E7894]">Tarif Rp 170.000 per orang • {activePeriod}</p>
+        <div class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+            <p class="text-xs font-medium text-[#475569]">Total transport (SPJ)</p>
+            <h2 class="mt-2 font-mono text-2xl font-medium text-[#111827] tabular-nums">{formatRupiah(recap.summary.totalSPJAmount)}</h2>
+            <p class="mt-1.5 text-xs text-[#64748B]">Tarif Rp 170.000 per orang • {activePeriod}</p>
         </div>
 
-        <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
-            <p class="text-xs font-medium text-[#4A5575]">Total uang harian (Riil)</p>
-            <h2 class="mt-2 font-mono text-2xl font-medium text-[#1B2856] tabular-nums">{formatRupiah(recap.summary.totalRiilAmount)}</h2>
-            <p class="mt-1.5 text-xs text-[#6E7894]">Tarif Rp 210.000 per orang • {activePeriod}</p>
+        <div class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+            <p class="text-xs font-medium text-[#475569]">Total uang harian (Riil)</p>
+            <h2 class="mt-2 font-mono text-2xl font-medium text-[#111827] tabular-nums">{formatRupiah(recap.summary.totalRiilAmount)}</h2>
+            <p class="mt-1.5 text-xs text-[#64748B]">Tarif Rp 210.000 per orang • {activePeriod}</p>
         </div>
 
-        <div class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
-            <p class="text-xs font-medium text-[#4A5575]">Total biaya dalam kota</p>
-            <h2 class="mt-2 font-mono text-2xl font-medium text-[#1B2856] tabular-nums">{formatRupiah(totalBiayaDalkot)}</h2>
-            <p class="mt-1.5 text-xs text-[#6E7894]">Transport + uang harian • {recap.summary.totalRows} rincian petugas</p>
+        <div class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+            <p class="text-xs font-medium text-[#475569]">Total biaya dalam kota</p>
+            <h2 class="mt-2 font-mono text-2xl font-medium text-[#111827] tabular-nums">{formatRupiah(totalBiayaDalkot)}</h2>
+            <p class="mt-1.5 text-xs text-[#64748B]">Transport + uang harian • {recap.summary.totalRows} rincian petugas</p>
         </div>
     </section>
 
-    <section class="rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 border-b border-[#EFE9DE]">
+    <section class="rounded-xl border border-[#DDE1EA] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 border-b border-[#EAEDF2]">
             <div>
-                <h2 class="text-[15px] font-medium text-[#1B2856]">Rincian pembayaran</h2>
-                <p class="text-xs text-[#6E7894] mt-0.5">Periode {activePeriod} • {selectedOfficerLabel}</p>
+                <h2 class="text-[15px] font-medium text-[#111827]">Rincian pembayaran</h2>
+                <p class="text-xs text-[#64748B] mt-0.5">Periode {activePeriod} • {selectedOfficerLabel}</p>
             </div>
             <div class="no-print flex flex-wrap gap-2">
-                <button class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-3.5 text-xs font-medium text-[#1B2856] transition-colors" type="button" on:click={openMonthlyRecap}>
+                <button class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DDE1EA] bg-white hover:bg-[#EAEDF2] px-3.5 text-xs font-medium text-[#111827] transition-colors" type="button" on:click={openMonthlyRecap}>
                     <CalendarDays size={15} /> Rekap bulanan SPJ
                 </button>
-                <button class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] px-3.5 text-xs font-medium text-white transition-colors" type="button" on:click={printRecap}>
+                <button class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1F3FBF] hover:bg-[#173199] px-3.5 text-xs font-medium text-white transition-colors" type="button" on:click={printRecap}>
                     <Printer size={15} /> Cetak tanda terima
                 </button>
             </div>
         </div>
 
-        <div class="px-6 py-3 bg-[#FCF9F4] border-b border-[#EFE9DE] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div><span class="text-[#6E7894]">Nama petugas: </span><strong class="font-medium text-[#1B2856]">{selectedOfficerLabel}</strong></div>
-            <div><span class="text-[#6E7894]">Periode: </span><strong class="font-medium text-[#1B2856]">{activePeriod}</strong></div>
-            <div><span class="text-[#6E7894]">Tanggal cetak: </span><strong class="font-mono font-medium text-[#1B2856]">{formatDate(new Date().toISOString().slice(0, 10))}</strong></div>
+        <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#EAEDF2] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div><span class="text-[#64748B]">Nama petugas: </span><strong class="font-medium text-[#111827]">{selectedOfficerLabel}</strong></div>
+            <div><span class="text-[#64748B]">Periode: </span><strong class="font-medium text-[#111827]">{activePeriod}</strong></div>
+            <div><span class="text-[#64748B]">Tanggal cetak: </span><strong class="font-mono font-medium text-[#111827]">{formatDate(new Date().toISOString().slice(0, 10))}</strong></div>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full min-w-[900px] text-left text-xs border-collapse">
-                <thead class="bg-[#F7F3EB] border-b border-[#E4DCCE] text-[#4A5575]">
+                <thead class="bg-[#F4F5F7] border-b border-[#DDE1EA] text-[#475569]">
                     <tr>
                         <th class="px-5 py-3 font-medium">Tanggal</th>
                         <th class="px-4 py-3 font-medium">Pejabat didampingi</th>
@@ -378,26 +378,26 @@
                         <th class="px-5 py-3 text-right font-medium">Nominal</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#EFE9DE]">
+                <tbody class="divide-y divide-[#EAEDF2]">
                     {#if loading}
                         <tr><td colspan="7" class="p-0"><SkeletonTable rows={5} /></td></tr>
                     {:else if recap.rows.length === 0}
-                        <tr><td colspan="7" class="px-6 py-10 text-center text-[#6E7894]">Belum ada data pembayaran pada periode ini</td></tr>
+                        <tr><td colspan="7" class="px-6 py-10 text-center text-[#64748B]">Belum ada data pembayaran pada periode ini</td></tr>
                     {:else}
                         {#each recap.rows as row}
-                            <tr class="hover:bg-[#F7F3EB]/70 transition-colors">
-                                <td class="px-5 py-3.5 font-mono text-[#4A5575] whitespace-nowrap">{formatDate(row.serviceDate)}</td>
-                                <td class="px-4 py-3.5 text-[#1B2856]">{row.accompaniedOfficial || 'Tanpa pimpinan'}</td>
-                                <td class="px-4 py-3.5 font-medium text-[#1B2856]">{row.activityName}</td>
-                                <td class="px-4 py-3.5 text-[#4A5575]">{row.officerName}</td>
-                                <td class="px-4 py-3.5"><span class="inline-flex rounded bg-[#EFE9DE] px-2 py-0.5 text-[11px] font-medium text-[#4A5575]">{row.category}</span></td>
-                                <td class="px-4 py-3.5 text-[#6E7894]">{formatDalkotType(row.dalkotType)}</td>
-                                <td class="px-5 py-3.5 text-right font-mono font-medium text-[#1B2856] tabular-nums whitespace-nowrap">{formatRupiah(row.nominal)}</td>
+                            <tr class="hover:bg-[#F4F5F7]/70 transition-colors">
+                                <td class="px-5 py-3.5 font-mono text-[#475569] whitespace-nowrap">{formatDate(row.serviceDate)}</td>
+                                <td class="px-4 py-3.5 text-[#111827]">{row.accompaniedOfficial || 'Tanpa pimpinan'}</td>
+                                <td class="px-4 py-3.5 font-medium text-[#111827]">{row.activityName}</td>
+                                <td class="px-4 py-3.5 text-[#475569]">{row.officerName}</td>
+                                <td class="px-4 py-3.5"><span class="inline-flex rounded bg-[#EAEDF2] px-2 py-0.5 text-[11px] font-medium text-[#475569]">{row.category}</span></td>
+                                <td class="px-4 py-3.5 text-[#64748B]">{formatDalkotType(row.dalkotType)}</td>
+                                <td class="px-5 py-3.5 text-right font-mono font-medium text-[#111827] tabular-nums whitespace-nowrap">{formatRupiah(row.nominal)}</td>
                             </tr>
                         {/each}
-                        <tr class="bg-[#F7F3EB] border-t border-[#E4DCCE]">
-                            <td colspan="6" class="px-5 py-3.5 text-right font-medium text-[#1B2856]">Total</td>
-                            <td class="px-5 py-3.5 text-right font-mono font-semibold text-[#1B2856] tabular-nums">{formatRupiah(recap.summary.totalNominal)}</td>
+                        <tr class="bg-[#F4F5F7] border-t border-[#DDE1EA]">
+                            <td colspan="6" class="px-5 py-3.5 text-right font-medium text-[#111827]">Total</td>
+                            <td class="px-5 py-3.5 text-right font-mono font-semibold text-[#111827] tabular-nums">{formatRupiah(recap.summary.totalNominal)}</td>
                         </tr>
                     {/if}
                 </tbody>

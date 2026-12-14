@@ -71,22 +71,22 @@
 {#if isOpen}
     <div
         use:portal
-        class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#1B2856]/45 backdrop-blur-[2px]"
+        class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#1F3FBF]/45 backdrop-blur-[2px]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="change-pw-title"
     >
-        <div class="w-full max-w-md rounded-2xl border border-[#E4DCCE] bg-[#FCF9F4] shadow-[0_20px_50px_rgba(27,40,86,0.22)] overflow-hidden">
+        <div class="w-full max-w-md rounded-2xl border border-[#DDE1EA] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(15,23,42,0.22)] overflow-hidden">
             <!-- Deep Navy Header -->
-            <div class="bg-[#1B2856] px-6 py-4 text-[#F7F3EB] flex items-center justify-between">
+            <div class="bg-[#1F3FBF] px-6 py-4 text-[#F4F5F7] flex items-center justify-between">
                 <div>
                     <h3 id="change-pw-title" class="text-base font-semibold tracking-tight">Ubah Kata Sandi</h3>
-                    <p class="text-xs text-[#F7F3EB]/75 mt-0.5">Buat kata sandi baru yang kuat untuk keamanan akun Anda.</p>
+                    <p class="text-xs text-[#F4F5F7]/75 mt-0.5">Buat kata sandi baru yang kuat untuk keamanan akun Anda.</p>
                 </div>
                 <button
                     type="button"
                     aria-label="Tutup"
-                    class="rounded-lg p-1.5 text-[#F7F3EB]/80 hover:text-[#F7F3EB] hover:bg-white/10 transition-colors cursor-pointer"
+                    class="rounded-lg p-1.5 text-[#F4F5F7]/80 hover:text-[#F4F5F7] hover:bg-white/10 transition-colors cursor-pointer"
                     on:click={() => {
                         isOpen = false;
                         dispatch('close');
@@ -108,7 +108,7 @@
 
                 <form on:submit|preventDefault={handleSubmit} class="space-y-4">
                     <div class="space-y-1.5">
-                        <label for="newPassword" class="block text-xs font-semibold text-[#1B2856]">Buat Kata Sandi Baru</label>
+                        <label for="newPassword" class="block text-xs font-semibold text-[#111827]">Buat Kata Sandi Baru</label>
                         <div class="relative flex items-center">
                             <input
                                 id="newPassword"
@@ -117,12 +117,12 @@
                                 placeholder="Minimal 8 karakter"
                                 autocomplete="new-password"
                                 required
-                                class="w-full h-11 rounded-xl border border-[#E4DCCE] bg-white pl-3.5 pr-11 text-sm font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                class="w-full h-11 rounded-xl border border-[#DDE1EA] bg-white pl-3.5 pr-11 text-sm font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                             />
                             <button
                                 type="button"
                                 aria-label={showNewPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                                class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors cursor-pointer"
+                                class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EAEDF2] hover:text-[#111827] transition-colors cursor-pointer"
                                 on:click={() => (showNewPassword = !showNewPassword)}
                             >
                                 {#if showNewPassword}
@@ -142,7 +142,7 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="confirmPassword" class="block text-xs font-semibold text-[#1B2856]">Konfirmasi Kata Sandi Baru</label>
+                        <label for="confirmPassword" class="block text-xs font-semibold text-[#111827]">Konfirmasi Kata Sandi Baru</label>
                         <div class="relative flex items-center">
                             <input
                                 id="confirmPassword"
@@ -151,16 +151,16 @@
                                 placeholder="Ketik ulang kata sandi baru"
                                 autocomplete="new-password"
                                 required
-                                class="w-full h-11 rounded-xl border bg-white pl-3.5 pr-11 text-sm font-medium text-[#1B2856] outline-none transition {confirmPassword && !passwordsMatch
+                                class="w-full h-11 rounded-xl border bg-white pl-3.5 pr-11 text-sm font-medium text-[#111827] outline-none transition {confirmPassword && !passwordsMatch
                                     ? 'border-red-300 focus:border-red-500 focus:ring-3 focus:ring-red-500/15'
                                     : passwordsMatch
                                       ? 'border-emerald-400 focus:border-emerald-500 focus:ring-3 focus:ring-emerald-500/15'
-                                      : 'border-[#E4DCCE] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15'}"
+                                      : 'border-[#DDE1EA] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15'}"
                             />
                             <button
                                 type="button"
                                 aria-label={showConfirmPassword ? 'Sembunyikan konfirmasi sandi' : 'Lihat konfirmasi sandi'}
-                                class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors cursor-pointer"
+                                class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EAEDF2] hover:text-[#111827] transition-colors cursor-pointer"
                                 on:click={() => (showConfirmPassword = !showConfirmPassword)}
                             >
                                 {#if showConfirmPassword}
@@ -190,14 +190,14 @@
                                 isOpen = false;
                                 dispatch('close');
                             }}
-                            class="flex h-11 items-center justify-center rounded-xl border border-[#E4DCCE] bg-white px-4 text-sm font-medium text-[#1B2856] hover:bg-[#EFE9DE] transition-colors cursor-pointer"
+                            class="flex h-11 items-center justify-center rounded-xl border border-[#DDE1EA] bg-white px-4 text-sm font-medium text-[#111827] hover:bg-[#EAEDF2] transition-colors cursor-pointer"
                         >
                             Batal
                         </button>
                         <button
                             type="submit"
                             disabled={!canSubmit}
-                            class="flex h-11 items-center justify-center rounded-xl bg-[#FF7A1A] px-4 text-sm font-semibold text-[#1B2856] hover:bg-[#F06A0A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                            class="flex h-11 items-center justify-center rounded-xl bg-[#FFC83D] px-4 text-sm font-semibold text-[#111827] hover:bg-[#EAB308] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                         >
                             {isLoading ? 'Menyimpan...' : 'Simpan Sandi'}
                         </button>

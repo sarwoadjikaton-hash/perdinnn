@@ -198,7 +198,7 @@
                     <!-- PPK -->
                     <div class="space-y-4">
                         <div class="pb-2 border-b border-slate-100">
-                            <span class="text-xs font-bold text-[#1B2856] ">Pejabat Pembuat Komitmen (PPK)</span>
+                            <span class="text-xs font-bold text-[#111827] ">Pejabat Pembuat Komitmen (PPK)</span>
                         </div>
                         {#if !$settingsStore.isLoaded && !settings.ppk_name}
                             <!-- Skeleton loader for PPK -->
@@ -214,7 +214,7 @@
                                         id="ppk_name"
                                         bind:value={settings.ppk_name}
                                         placeholder="Contoh: Arief Hafidiyanto"
-                                        class="focus:ring-[#FF7A1A]"
+                                        class="focus:ring-[#1F3FBF]"
                                     />
                                 </div>
                                 <div class="space-y-1.5">
@@ -233,7 +233,7 @@
                     <!-- Bendahara -->
                     <div class="space-y-4">
                         <div class="pb-2 border-b border-slate-100">
-                            <span class="text-xs font-bold text-[#1B2856] ">Bendahara Pengeluaran Pembantu</span>
+                            <span class="text-xs font-bold text-[#111827] ">Bendahara Pengeluaran Pembantu</span>
                         </div>
                         {#if !$settingsStore.isLoaded && !settings.bendahara_name}
                             <!-- Skeleton loader for Bendahara -->
@@ -249,7 +249,7 @@
                                         id="bendahara_name"
                                         bind:value={settings.bendahara_name}
                                         placeholder="Contoh: Ardimas Perdana Putra"
-                                        class="focus:ring-[#FF7A1A]"
+                                        class="focus:ring-[#1F3FBF]"
                                     />
                                 </div>
                                 <div class="space-y-1.5">
@@ -270,7 +270,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 pt-6 border-t border-slate-100">
                     <div class="space-y-4">
                         <div class="pb-2 border-b border-slate-100">
-                            <span class="text-xs font-bold text-[#1B2856]">Yang Membayarkan (Biro Umum)</span>
+                            <span class="text-xs font-bold text-[#111827]">Yang Membayarkan (Biro Umum)</span>
                         </div>
                         <div class="space-y-4">
                             <div class="space-y-1.5">
@@ -279,7 +279,7 @@
                                     id="pembayar_name"
                                     bind:value={settings.pembayar_name}
                                     placeholder="Contoh: Dhiky Pudya Gilangjati"
-                                    class="focus:ring-[#FF7A1A]"
+                                    class="focus:ring-[#1F3FBF]"
                                 />
                             </div>
                             <div class="space-y-1.5">
@@ -296,7 +296,7 @@
 
                     <div class="space-y-4">
                         <div class="pb-2 border-b border-slate-100">
-                            <span class="text-xs font-bold text-[#1B2856]">Nama / Kode Akun Daftar Penerimaan Dalkot</span>
+                            <span class="text-xs font-bold text-[#111827]">Nama / Kode Akun Daftar Penerimaan Dalkot</span>
                         </div>
                         <div class="space-y-1.5">
                             <Label for="dalkot_akun" class="text-xs font-semibold text-slate-600">Nama / Kode Akun Daftar Penerimaan Dalam Kota</Label>
@@ -317,7 +317,7 @@
                 <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
                     <Button 
                         on:click={handleSave} 
-                        class="bg-[#1B2856] hover:bg-[#131D42] text-white px-8"
+                        class="bg-[#1F3FBF] hover:bg-[#173199] text-white px-8"
                     >
                         Simpan Perubahan
                     </Button>
@@ -376,7 +376,7 @@
                                     value={settings.usd_to_idr_rate}
                                     on:input={(e) => (settings.usd_to_idr_rate = formatKursDisplay(e.currentTarget.value))}
                                     placeholder="Contoh: 18.390"
-                                    class="w-full h-10 rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm font-mono font-semibold text-slate-800 focus:border-[#FF7A1A] focus:outline-none"
+                                    class="w-full h-10 rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm font-mono font-semibold text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -402,7 +402,7 @@
                 <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
                     <Button
                         on:click={handleSave}
-                        class="bg-[#1B2856] hover:bg-[#131D42] text-white px-8"
+                        class="bg-[#1F3FBF] hover:bg-[#173199] text-white px-8"
                     >
                         Simpan Pengaturan Kurs
                     </Button>

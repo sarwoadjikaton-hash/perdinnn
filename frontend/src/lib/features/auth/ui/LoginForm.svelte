@@ -35,7 +35,7 @@
                 on:focus={() => isUsernameFocused = true}
                 on:blur={() => isUsernameFocused = false}
                 placeholder="nama atau username" 
-                class="pl-11 h-12 text-sm bg-slate-50 border-slate-200 focus:bg-white focus:border-[#FF7A1A] focus:ring-4 focus:ring-[#FF7A1A]/10 transition-all rounded-xl shadow-sm placeholder:text-slate-300 font-medium" 
+                class="pl-11 h-12 text-sm bg-slate-50 border-slate-200 focus:bg-white focus:border-[#1F3FBF] focus:ring-4 focus:ring-[#1F3FBF]/10 transition-all rounded-xl shadow-sm placeholder:text-slate-300 font-medium" 
             />
         </div>
     </div>
@@ -54,7 +54,7 @@
                 on:focus={() => isPasswordFocused = true}
                 on:blur={() => isPasswordFocused = false}
                 placeholder="••••••••" 
-                class="pl-11 pr-11 h-12 text-sm bg-slate-50 border-slate-200 focus:bg-white focus:border-[#FF7A1A] focus:ring-4 focus:ring-[#FF7A1A]/10 transition-all rounded-xl shadow-sm placeholder:text-slate-300 font-medium" 
+                class="pl-11 pr-11 h-12 text-sm bg-slate-50 border-slate-200 focus:bg-white focus:border-[#1F3FBF] focus:ring-4 focus:ring-[#1F3FBF]/10 transition-all rounded-xl shadow-sm placeholder:text-slate-300 font-medium" 
             />
             <button 
                 type="button"
@@ -83,7 +83,7 @@
     >
         <Button 
             type="submit" 
-            class="w-full h-12 text-sm font-bold text-white shadow-sm bg-[#1B2856] hover:bg-[#131D42] transition-all transform active:scale-[0.98] rounded-xl flex items-center justify-center gap-2" 
+            class="w-full h-12 text-sm font-bold text-white shadow-sm bg-[#1F3FBF] hover:bg-[#173199] transition-all transform active:scale-[0.98] rounded-xl flex items-center justify-center gap-2" 
             disabled={isLoading}
         >
             {#if isLoading}

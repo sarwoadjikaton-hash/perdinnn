@@ -84,11 +84,11 @@
 
 {#if MAINTENANCE_MODE}
 	<div
-		class="h-[100dvh] w-screen bg-[#F7F3EB] flex flex-col items-center justify-center p-6 text-[#1B2856]"
+		class="h-[100dvh] w-screen bg-[#F4F5F7] flex flex-col items-center justify-center p-6 text-[#111827]"
 	>
-		<div class="text-center space-y-6 max-w-lg mx-auto bg-white border border-[#E4DCCE] rounded-xl p-8">
+		<div class="text-center space-y-6 max-w-lg mx-auto bg-white border border-[#DDE1EA] rounded-xl p-8">
 			<div
-				class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-[#E9ECF5] text-[#1B2856] border border-[#D4DBEC]"
+				class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-[#EDF1FF] text-[#111827] border border-[#D6DFFF]"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -113,19 +113,19 @@
 			</div>
 
 			<div class="space-y-2">
-				<h1 class="text-2xl font-semibold tracking-tight text-[#1B2856]">
+				<h1 class="text-2xl font-semibold tracking-tight text-[#111827]">
 					Sistem sedang dalam pemeliharaan
 				</h1>
-				<p class="text-sm text-[#4A5575] leading-relaxed">
+				<p class="text-sm text-[#475569] leading-relaxed">
 					Pembaruan layanan sedang berlangsung. Silakan kembali beberapa saat lagi.
 				</p>
 			</div>
 
 			<div class="pt-1">
 				<div
-					class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EFE9DE] border border-[#E4DCCE] text-xs font-medium text-[#4A5575]"
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EAEDF2] border border-[#DDE1EA] text-xs font-medium text-[#475569]"
 				>
-					<span class="inline-flex rounded-full h-2 w-2 bg-[#1B2856]"></span>
+					<span class="inline-flex rounded-full h-2 w-2 bg-[#1F3FBF]"></span>
 					Pemeliharaan terjadwal
 				</div>
 			</div>
@@ -133,7 +133,7 @@
 	</div>
 {:else}
 	<div
-		class="min-h-[100dvh] w-full max-w-full overflow-x-clip flex font-sans antialiased text-[#1B2856] bg-[#F7F3EB]"
+		class="min-h-[100dvh] w-full max-w-full overflow-x-clip flex font-sans antialiased text-[#111827] bg-[#F4F5F7]"
 	>
 		{#if $userStore.loggedIn && !isBlankPage}
 			<Sidebar bind:isSidebarOpen={desktopSidebarOpen} />

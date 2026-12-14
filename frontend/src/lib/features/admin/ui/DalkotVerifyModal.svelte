@@ -173,29 +173,29 @@
     <!-- svelte-ignore a11y-click-events-have-key-events -->
     <!-- svelte-ignore a11y-no-static-element-interactions -->
     <div
-        class="fixed inset-0 z-50 flex items-center justify-center bg-[#1B2856]/40 p-4 overflow-y-auto"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#1F3FBF]/40 p-4 overflow-y-auto"
         on:click={() => !submitting && (open = false)}
     >
         <div
-            class="w-full max-w-2xl rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.12)] overflow-hidden my-auto"
+            class="w-full max-w-2xl rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.12)] overflow-hidden my-auto"
             on:click|stopPropagation
         >
             <!-- Header -->
-            <div class="flex items-start justify-between gap-4 border-b border-[#EFE9DE] bg-[#FCF9F4] px-6 py-4">
+            <div class="flex items-start justify-between gap-4 border-b border-[#EAEDF2] bg-[#FFFFFF] px-6 py-4">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-mono text-xs font-medium text-[#1B2856] bg-[#E9ECF5] border border-[#d6e0f5] px-2 py-0.5 rounded">
+                        <span class="font-mono text-xs font-medium text-[#111827] bg-[#EDF1FF] border border-[#d6e0f5] px-2 py-0.5 rounded">
                             {record.businessId}
                         </span>
-                        <span class="inline-flex items-center rounded bg-[#EFE9DE] px-2 py-0.5 text-xs font-medium text-[#4A5575]">
+                        <span class="inline-flex items-center rounded bg-[#EAEDF2] px-2 py-0.5 text-xs font-medium text-[#475569]">
                             Dalam Kota
                         </span>
-                        <span class="font-mono text-xs text-[#6E7894]">{formatDate(record.serviceDate)}</span>
+                        <span class="font-mono text-xs text-[#64748B]">{formatDate(record.serviceDate)}</span>
                     </div>
-                    <h3 class="mt-1.5 text-base font-medium text-[#1B2856] leading-snug">
+                    <h3 class="mt-1.5 text-base font-medium text-[#111827] leading-snug">
                         Verifikasi biaya dalam kota
                     </h3>
-                    <p class="mt-0.5 text-xs text-[#4A5575] line-clamp-2">{record.activityName}</p>
+                    <p class="mt-0.5 text-xs text-[#475569] line-clamp-2">{record.activityName}</p>
                 </div>
                 <button
                     type="button"
@@ -213,24 +213,24 @@
             <!-- Body -->
             <div class="max-h-[72vh] overflow-y-auto px-6 py-5 space-y-5">
                 <!-- Info Ringkas -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-[#E4DCCE] bg-[#F7F3EB] p-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-[#DDE1EA] bg-[#F4F5F7] p-3.5 text-xs">
                     <div>
-                        <span class="block text-[11px] text-[#6E7894]">Wilayah &amp; kategori</span>
-                        <span class="mt-0.5 block font-medium text-[#1B2856]">{record.location}</span>
-                        <span class="text-[11px] text-[#4A5575]">{record.category}</span>
+                        <span class="block text-[11px] text-[#64748B]">Wilayah &amp; kategori</span>
+                        <span class="mt-0.5 block font-medium text-[#111827]">{record.location}</span>
+                        <span class="text-[11px] text-[#475569]">{record.category}</span>
                     </div>
                     <div>
-                        <span class="block text-[11px] text-[#6E7894]">Pimpinan</span>
-                        <span class="mt-0.5 block font-medium text-[#1B2856]">
+                        <span class="block text-[11px] text-[#64748B]">Pimpinan</span>
+                        <span class="mt-0.5 block font-medium text-[#111827]">
                             {record.accompaniedOfficial || 'Tanpa pimpinan'}
                         </span>
                     </div>
                     <div class="sm:text-right">
-                        <span class="block text-[11px] text-[#6E7894]">Total biaya</span>
-                        <span class="mt-0.5 block font-mono text-base font-medium text-[#1B2856] tabular-nums">
+                        <span class="block text-[11px] text-[#64748B]">Total biaya</span>
+                        <span class="mt-0.5 block font-mono text-base font-medium text-[#111827] tabular-nums">
                             {formatCurrency(totalCost)}
                         </span>
-                        <span class="font-mono text-[11px] text-[#6E7894]">
+                        <span class="font-mono text-[11px] text-[#64748B]">
                             T {formatCurrency(record.totalSPJAmount || 0)} + UH {formatCurrency(record.totalRiilAmount || 0)}
                         </span>
                     </div>
@@ -238,12 +238,12 @@
 
                 <!-- Rincian Petugas -->
                 <div>
-                    <h4 class="text-xs font-medium text-[#4A5575] mb-2">
+                    <h4 class="text-xs font-medium text-[#475569] mb-2">
                         Rincian petugas ({uniqueOfficers.length} orang)
                     </h4>
-                    <div class="overflow-hidden rounded-xl border border-[#E4DCCE]">
+                    <div class="overflow-hidden rounded-xl border border-[#DDE1EA]">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-[#F7F3EB] border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]">
+                            <thead class="bg-[#F4F5F7] border-b border-[#DDE1EA] text-xs font-medium text-[#475569]">
                                 <tr>
                                     <th class="px-3.5 py-2.5 font-medium">Nama petugas</th>
                                     <th class="px-3 py-2.5 text-right font-medium">Transport</th>
@@ -287,7 +287,7 @@
                                 type="button"
                                 on:click={() => selectBudgetType('GUP')}
                                 class="rounded-md px-3 py-1 text-xs font-bold transition-colors cursor-pointer {budgetSource === 'GUP'
-                                    ? 'bg-[#1B2856] text-white'
+                                    ? 'bg-[#1F3FBF] text-white'
                                     : 'text-slate-600 hover:text-slate-900'}"
                             >
                                 GUP
@@ -296,7 +296,7 @@
                                 type="button"
                                 on:click={() => selectBudgetType('LS')}
                                 class="rounded-md px-3 py-1 text-xs font-bold transition-colors cursor-pointer {budgetSource === 'LS'
-                                    ? 'bg-[#1B2856] text-white'
+                                    ? 'bg-[#1F3FBF] text-white'
                                     : 'text-slate-600 hover:text-slate-900'}"
                             >
                                 LS
@@ -322,7 +322,7 @@
                             <select
                                 id="dalkot-finance-source"
                                 bind:value={financeSourceId}
-                                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-800 outline-none focus:border-[#1B2856] focus:ring-2 focus:ring-blue-100"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-800 outline-none focus:border-[#1F3FBF] focus:ring-2 focus:ring-blue-100"
                             >
                                 {#each sourceOptions as opt}
                                     <option value={opt.id}>
@@ -412,7 +412,7 @@
                             type="button"
                             disabled={submitting || !financeSourceId || insufficientBalance}
                             on:click={handleApprove}
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#1B2856] px-4 py-2 text-xs font-semibold text-white hover:bg-[#131D42] transition-colors cursor-pointer disabled:opacity-50"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-[#1F3FBF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#173199] transition-colors cursor-pointer disabled:opacity-50"
                         >
                             {submitting ? 'Menyimpan...' : `Setujui (${budgetSource})`}
                         </button>

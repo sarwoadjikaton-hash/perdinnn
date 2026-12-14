@@ -365,7 +365,7 @@
     <button
         type="button"
         aria-label="Tutup menu pengajuan"
-        class="fixed inset-0 z-40 md:hidden print:hidden bg-[#1B2856]/25 backdrop-blur-[1.5px]"
+        class="fixed inset-0 z-40 md:hidden print:hidden bg-[#1F3FBF]/25 backdrop-blur-[1.5px]"
         on:click={closeSheet}
         transition:fade={{ duration: 150 }}
     ></button>
@@ -377,7 +377,7 @@
         role="dialog"
         aria-modal="true"
         aria-label={stackRootTitle}
-        class="fixed inset-x-0 top-[calc(57px+env(safe-area-inset-top))] bottom-0 z-40 md:hidden print:hidden bg-[#F7F3EB] overflow-hidden"
+        class="fixed inset-x-0 top-[calc(57px+env(safe-area-inset-top))] bottom-0 z-40 md:hidden print:hidden bg-[#F4F5F7] overflow-hidden"
         transition:fade={{ duration: 160 }}
     >
         <!-- LEVEL 1: Root Stack Screen (slides gently left with parallax when Level 2 pushes in) -->
@@ -392,7 +392,7 @@
                     <button
                         type="button"
                         on:click={closeSheet}
-                        class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+                        class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#1F3FBF] hover:text-[#111827] active:opacity-70 transition-colors cursor-pointer"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -403,10 +403,10 @@
 
                 <!-- iOS Large Title -->
                 <div class="mb-5">
-                    <h1 class="text-[26px] font-semibold tracking-tight text-[#1B2856] leading-tight">
+                    <h1 class="text-[26px] font-semibold tracking-tight text-[#111827] leading-tight">
                         {stackRootTitle}
                     </h1>
-                    <p class="mt-1 text-[13px] text-[#6E7894]">
+                    <p class="mt-1 text-[13px] text-[#64748B]">
                         {#if activeSheet === 'operasional'}
                             {hasFinanceAccess
                                 ? 'Pilih kategori perjalanan dinas atau belanja operasional'
@@ -418,7 +418,7 @@
                 </div>
 
                 <!-- iOS Grouped White Card List -->
-                <div class="overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_1px_3px_rgba(27,40,86,0.04)] divide-y divide-[#EFE9DE]">
+                <div class="overflow-hidden rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] divide-y divide-[#EAEDF2]">
                     {#each currentStackGroups as group}
                         {@const groupActive = isGroupActive(group, activeRoute, activeSearch)}
                         {@const isSingleDirect = group.visibleItems.length === 1}
@@ -426,33 +426,33 @@
                             <a
                                 href={group.visibleItems[0].href}
                                 on:click={closeSheet}
-                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EFE9DE]/70"
+                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EAEDF2]/70"
                             >
                                 <div class="flex min-w-0 items-center gap-3.5">
                                     <span
                                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
-                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
-                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                            ? 'bg-[#FFC83D] text-[#111827]'
+                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
                                         </svg>
                                     </span>
                                     <div class="min-w-0">
-                                        <p class="truncate text-[15px] font-medium text-[#1B2856] leading-snug">
+                                        <p class="truncate text-[15px] font-medium text-[#111827] leading-snug">
                                             {group.visibleItems[0].label}
                                         </p>
-                                        <p class="truncate text-[12px] text-[#6E7894] leading-snug">
+                                        <p class="truncate text-[12px] text-[#64748B] leading-snug">
                                             {group.subtitle}
                                         </p>
                                     </div>
                                 </div>
                                 {#if groupActive}
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#C85300]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#1F3FBF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                     </svg>
                                 {:else}
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#64748B]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                                     </svg>
                                 {/if}
@@ -461,13 +461,13 @@
                             <button
                                 type="button"
                                 on:click={() => pushGroup(group)}
-                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EFE9DE]/70 cursor-pointer"
+                                class="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-[#EAEDF2]/70 cursor-pointer"
                             >
                                 <div class="flex min-w-0 items-center gap-3.5">
                                     <span
                                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {groupActive
-                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
-                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                            ? 'bg-[#FFC83D] text-[#111827]'
+                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
                                             <path stroke-linecap="round" stroke-linejoin="round" d={group.icon} />
@@ -475,23 +475,23 @@
                                     </span>
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-2">
-                                            <p class="truncate text-[15px] font-medium text-[#1B2856] leading-snug">
+                                            <p class="truncate text-[15px] font-medium text-[#111827] leading-snug">
                                                 {group.title}
                                             </p>
                                             {#if groupActive}
-                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A1A]"></span>
+                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFC83D]"></span>
                                             {/if}
                                         </div>
-                                        <p class="truncate text-[12px] text-[#6E7894] leading-snug">
+                                        <p class="truncate text-[12px] text-[#64748B] leading-snug">
                                             {group.subtitle}
                                         </p>
                                     </div>
                                 </div>
                                 <div class="flex shrink-0 items-center gap-1.5">
-                                    <span class="font-mono text-[12px] text-[#6E7894] tabular-nums">
+                                    <span class="font-mono text-[12px] text-[#64748B] tabular-nums">
                                         {group.visibleItems.length}
                                     </span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#64748B]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                                     </svg>
                                 </div>
@@ -505,7 +505,7 @@
         <!-- LEVEL 2: Pushed Deeper Stack Screen (slides in from 100% right → 0, pops back 0 → 100% right) -->
         {#if displayedGroup}
             <div
-                class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F7F3EB] pb-[calc(6rem+env(safe-area-inset-bottom))]"
+                class="ios-stack-pushed absolute inset-0 flex flex-col bg-[#F4F5F7] pb-[calc(6rem+env(safe-area-inset-bottom))]"
                 class:is-open={Boolean(pushedGroup)}
             >
                 <!-- Deeper Stack Screen Content -->
@@ -515,7 +515,7 @@
                         <button
                             type="button"
                             on:click={popGroup}
-                            class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#C85300] hover:text-[#1B2856] active:opacity-70 transition-colors cursor-pointer"
+                            class="inline-flex items-center gap-1 py-1 pr-2 text-[14px] font-medium text-[#1F3FBF] hover:text-[#111827] active:opacity-70 transition-colors cursor-pointer"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -525,29 +525,29 @@
                     </div>
 
                     <div class="mb-5">
-                        <h2 class="text-[24px] font-semibold tracking-tight text-[#1B2856] leading-tight">
+                        <h2 class="text-[24px] font-semibold tracking-tight text-[#111827] leading-tight">
                             {displayedGroup.title}
                         </h2>
-                        <p class="mt-1 text-[13px] text-[#6E7894]">
+                        <p class="mt-1 text-[13px] text-[#64748B]">
                             {displayedGroup.subtitle}
                         </p>
                     </div>
 
-                    <div class="overflow-hidden rounded-2xl border border-[#E4DCCE] bg-white shadow-[0_1px_3px_rgba(27,40,86,0.04)] divide-y divide-[#EFE9DE]">
+                    <div class="overflow-hidden rounded-2xl border border-[#DDE1EA] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] divide-y divide-[#EAEDF2]">
                         {#each displayedGroup.items as item}
                             {@const active = isItemActive(item, activeRoute, activeSearch)}
                             <a
                                 href={item.href}
                                 on:click={closeSheet}
-                                class="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-[#EFE9DE]/70 {active
-                                    ? 'bg-[#FCF9F4]'
+                                class="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-[#EAEDF2]/70 {active
+                                    ? 'bg-[#FFFFFF]'
                                     : ''}"
                             >
                                 <span class="flex min-w-0 items-center gap-3.5">
                                     <span
                                         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {active
-                                            ? 'bg-[#FF7A1A] text-[#1B2856]'
-                                            : 'bg-[#F7F3EB] text-[#1B2856] border border-[#E4DCCE]'}"
+                                            ? 'bg-[#FFC83D] text-[#111827]'
+                                            : 'bg-[#F4F5F7] text-[#111827] border border-[#DDE1EA]'}"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -560,17 +560,17 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d={item.icon} />
                                         </svg>
                                     </span>
-                                    <span class="truncate text-[15px] {active ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]'}">
+                                    <span class="truncate text-[15px] {active ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]'}">
                                         {item.label}
                                     </span>
                                 </span>
 
                                 {#if active}
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-[#C85300]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-[#1F3FBF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                     </svg>
                                 {:else}
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#6E7894]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-[#64748B]/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                                     </svg>
                                 {/if}
@@ -601,12 +601,12 @@
             on:click={closeSheet}
             aria-current={berandaActive ? 'page' : undefined}
             class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] {berandaActive
-                ? 'text-[#1B2856]'
-                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
+                ? 'text-[#111827]'
+                : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-[18px] w-[18px] {berandaActive ? 'text-[#C85300]' : ''}"
+                class="h-[18px] w-[18px] {berandaActive ? 'text-[#1F3FBF]' : ''}"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -614,7 +614,7 @@
             >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.home} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {berandaActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {berandaActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
                 Beranda
             </span>
         </a>
@@ -625,12 +625,12 @@
             on:click={closeSheet}
             aria-current={agendaActive ? 'page' : undefined}
             class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] {agendaActive
-                ? 'text-[#1B2856]'
-                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
+                ? 'text-[#111827]'
+                : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-[18px] w-[18px] {agendaActive ? 'text-[#C85300]' : ''}"
+                class="h-[18px] w-[18px] {agendaActive ? 'text-[#1F3FBF]' : ''}"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -638,7 +638,7 @@
             >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.calendar} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {agendaActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {agendaActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
                 Agenda
             </span>
         </a>
@@ -662,8 +662,8 @@
                         >
                             <span
                                 class="glass-arc-chip flex h-12 w-12 items-center justify-center rounded-full transition-colors {active
-                                    ? 'is-active text-[#1B2856]'
-                                    : 'text-[#F7F3EB]'}"
+                                    ? 'is-active text-[#111827]'
+                                    : 'text-[#F4F5F7]'}"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -677,7 +677,7 @@
                                 </svg>
                             </span>
                             <span
-                                class="glass-arc-label mt-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[#1B2856]"
+                                class="glass-arc-label mt-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[#111827]"
                             >
                                 {item.label}
                             </span>
@@ -693,13 +693,13 @@
                 aria-haspopup="menu"
                 aria-label={pengajuanOpen ? 'Tutup menu pengajuan' : 'Buat pengajuan perjalanan dinas'}
                 class="relative z-20 flex h-full w-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {pengajuanActive
-                    ? 'text-[#1B2856]'
-                    : 'text-[#1B2856]/80 hover:text-[#1B2856]'}"
+                    ? 'text-[#111827]'
+                    : 'text-[#111827]/80 hover:text-[#111827]'}"
             >
                 <span class="relative flex h-[18px] w-[18px] items-center justify-center">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="absolute h-[18px] w-[18px] transition-[opacity,transform] duration-200 {pengajuanActive ? 'text-[#C85300]' : 'text-[#1B2856]'} {pengajuanOpen ? 'scale-50 opacity-0 -rotate-45' : 'scale-100 opacity-100 rotate-0'}"
+                        class="absolute h-[18px] w-[18px] transition-[opacity,transform] duration-200 {pengajuanActive ? 'text-[#1F3FBF]' : 'text-[#111827]'} {pengajuanOpen ? 'scale-50 opacity-0 -rotate-45' : 'scale-100 opacity-100 rotate-0'}"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -709,7 +709,7 @@
                     </svg>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        class="absolute h-[18px] w-[18px] text-[#C85300] transition-[opacity,transform] duration-200 {pengajuanOpen ? 'scale-100 opacity-100 rotate-0' : 'scale-50 opacity-0 rotate-45'}"
+                        class="absolute h-[18px] w-[18px] text-[#1F3FBF] transition-[opacity,transform] duration-200 {pengajuanOpen ? 'scale-100 opacity-100 rotate-0' : 'scale-50 opacity-0 rotate-45'}"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -718,7 +718,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d={icons.close} />
                     </svg>
                 </span>
-                <span class="whitespace-nowrap text-[10px] leading-none {pengajuanActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/80'}">
+                <span class="whitespace-nowrap text-[10px] leading-none {pengajuanActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/80'}">
                     Pengajuan
                 </span>
             </button>
@@ -731,12 +731,12 @@
             aria-expanded={activeSheet === 'operasional'}
             aria-haspopup="dialog"
             class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {operasionalActive
-                ? 'text-[#1B2856]'
-                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
+                ? 'text-[#111827]'
+                : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-[18px] w-[18px] {operasionalActive ? 'text-[#C85300]' : ''}"
+                class="h-[18px] w-[18px] {operasionalActive ? 'text-[#1F3FBF]' : ''}"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -744,7 +744,7 @@
             >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.layers} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {operasionalActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {operasionalActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
                 {hasFinanceAccess ? 'Perdin & GUP' : 'Perjalanan'}
             </span>
         </button>
@@ -756,12 +756,12 @@
             aria-expanded={activeSheet === 'administrasi'}
             aria-haspopup="dialog"
             class="relative z-10 flex h-full flex-col items-center justify-center gap-1 rounded-full px-0.5 transition-[color,transform] duration-200 active:scale-[0.94] cursor-pointer {adminActive
-                ? 'text-[#1B2856]'
-                : 'text-[#1B2856]/75 hover:text-[#1B2856]'}"
+                ? 'text-[#111827]'
+                : 'text-[#111827]/75 hover:text-[#111827]'}"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-[18px] w-[18px] {adminActive ? 'text-[#C85300]' : ''}"
+                class="h-[18px] w-[18px] {adminActive ? 'text-[#1F3FBF]' : ''}"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -769,7 +769,7 @@
             >
                 <path stroke-linecap="round" stroke-linejoin="round" d={icons.admin} />
             </svg>
-            <span class="whitespace-nowrap text-[10px] leading-none {adminActive ? 'font-semibold text-[#1B2856]' : 'font-medium text-[#1B2856]/75'}">
+            <span class="whitespace-nowrap text-[10px] leading-none {adminActive ? 'font-semibold text-[#111827]' : 'font-medium text-[#111827]/75'}">
                 Administrasi
             </span>
         </button>
@@ -779,15 +779,15 @@
 <style>
     /* Transparent Cream Frosted Glass Floating Pill */
     .glass-nav-bar {
-        background: rgba(247, 243, 235, 0.34);
+        background: rgba(244, 245, 247, 0.34);
         backdrop-filter: blur(20px) saturate(175%);
         -webkit-backdrop-filter: blur(20px) saturate(175%);
         border: 1px solid rgba(255, 255, 255, 0.62);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.80),
-            inset 0 -1px 1px rgba(27, 40, 86, 0.06),
-            0 10px 26px -6px rgba(27, 40, 86, 0.18),
-            0 2px 6px rgba(27, 40, 86, 0.06);
+            inset 0 -1px 1px rgba(15, 23, 42, 0.06),
+            0 10px 26px -6px rgba(15, 23, 42, 0.18),
+            0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     /* iOS Sliding Active Pill Indicator (GPU transform only) */
@@ -799,10 +799,10 @@
         width: calc((100% - 12px) / 5);
         border-radius: 9999px;
         background: rgba(255, 255, 255, 0.86);
-        border: 1px solid rgba(228, 220, 206, 0.85);
+        border: 1px solid rgba(221, 225, 234, 0.85);
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.96),
-            0 2px 8px rgba(27, 40, 86, 0.10);
+            0 2px 8px rgba(15, 23, 42, 0.10);
         transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
         transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
         will-change: transform;
@@ -828,7 +828,7 @@
 
     .ios-stack-pushed {
         transform: translate3d(100%, 0, 0);
-        box-shadow: -10px 0 28px rgba(27, 40, 86, 0.12);
+        box-shadow: -10px 0 28px rgba(15, 23, 42, 0.12);
         transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
         will-change: transform;
     }
@@ -839,27 +839,27 @@
 
     /* Pengajuan Center Radial Bloom / Fold Animation (Navy + Orange + Cream) */
     .glass-arc-chip {
-        background: #1B2856;
-        border: 2px solid #F7F3EB;
+        background: #1F3FBF;
+        border: 2px solid #F4F5F7;
         box-shadow:
-            0 8px 20px -4px rgba(27, 40, 86, 0.34),
-            0 2px 6px rgba(27, 40, 86, 0.14);
+            0 8px 20px -4px rgba(15, 23, 42, 0.34),
+            0 2px 6px rgba(15, 23, 42, 0.14);
     }
 
     .glass-arc-chip.is-active {
-        background: #FF7A1A;
-        border-color: #F7F3EB;
+        background: #FFC83D;
+        border-color: #F4F5F7;
         box-shadow:
-            0 8px 20px -4px rgba(255, 122, 26, 0.38),
-            0 2px 6px rgba(27, 40, 86, 0.12);
+            0 8px 20px -4px rgba(255, 200, 61, 0.38),
+            0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
     .glass-arc-label {
-        background: rgba(247, 243, 235, 0.94);
+        background: rgba(244, 245, 247, 0.94);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border: 1px solid #E4DCCE;
-        box-shadow: 0 3px 10px rgba(27, 40, 86, 0.12);
+        border: 1px solid #DDE1EA;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
     }
 
     .pengajuan-arc-item {

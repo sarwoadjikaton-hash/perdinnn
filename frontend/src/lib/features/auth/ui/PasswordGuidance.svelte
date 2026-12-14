@@ -16,11 +16,11 @@
     $: score = rules.filter((r) => r.met).length;
 
     $: strength = !password
-        ? { level: 0, label: '', barClass: 'bg-[#E4DCCE]', textClass: 'text-[#6E7894]' }
+        ? { level: 0, label: '', barClass: 'bg-[#DDE1EA]', textClass: 'text-[#64748B]' }
         : score <= 1
           ? { level: 1, label: 'Lemah', barClass: 'bg-red-500', textClass: 'text-red-600' }
           : score === 2
-            ? { level: 2, label: 'Cukup', barClass: 'bg-[#FF7A1A]', textClass: 'text-[#C85300]' }
+            ? { level: 2, label: 'Cukup', barClass: 'bg-[#FFC83D]', textClass: 'text-amber-700' }
             : score === 3
               ? { level: 3, label: 'Baik', barClass: 'bg-emerald-500', textClass: 'text-emerald-700' }
               : { level: 4, label: 'Kuat', barClass: 'bg-emerald-600', textClass: 'text-emerald-700' };
@@ -34,7 +34,7 @@
                 <div
                     class="h-1.5 rounded-full transition-colors duration-200 {strength.level >= segment
                         ? strength.barClass
-                        : 'bg-[#E4DCCE]'}"
+                        : 'bg-[#DDE1EA]'}"
                 ></div>
             {/each}
         </div>
@@ -48,7 +48,7 @@
     <!-- Real-Time 4-Rule Checklist -->
     <ul class="space-y-2">
         {#each rules as rule}
-            <li class="flex items-center gap-2.5 text-[12.5px] leading-snug transition-colors duration-150 {rule.met ? 'text-[#1B2856]' : 'text-[#6E7894]'}">
+            <li class="flex items-center gap-2.5 text-[12.5px] leading-snug transition-colors duration-150 {rule.met ? 'text-[#111827]' : 'text-[#64748B]'}">
                 {#if rule.met}
                     <span class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
@@ -56,7 +56,7 @@
                         </svg>
                     </span>
                 {:else}
-                    <span class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#D5CBB8] bg-white"></span>
+                    <span class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#CBD2E0] bg-white"></span>
                 {/if}
                 <span class={rule.met ? 'font-medium' : 'font-normal'}>{rule.label}</span>
             </li>

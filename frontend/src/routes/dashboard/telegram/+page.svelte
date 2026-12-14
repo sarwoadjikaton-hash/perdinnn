@@ -154,7 +154,7 @@
                         <option value={String(user.id)}>{user.name} · {user.nip || user.email}</option>
                     {/each}
                 </select>
-                <button type="button" on:click={createActivation} disabled={working || !selectedUserId} class="rounded-lg bg-[#131D42] px-4 py-2.5 font-semibold text-white disabled:opacity-50">{working ? 'Memproses...' : 'Buat ID Aktivasi'}</button>
+                <button type="button" on:click={createActivation} disabled={working || !selectedUserId} class="rounded-lg bg-[#173199] px-4 py-2.5 font-semibold text-white disabled:opacity-50">{working ? 'Memproses...' : 'Buat ID Aktivasi'}</button>
             </div>
             {#if activation}
                 <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
@@ -191,7 +191,7 @@
                         <thead class="border-b bg-slate-50 text-slate-600"><tr><th class="p-3">SPJ / Pegawai</th><th class="p-3">Tujuan</th><th class="p-3">Tanggal</th><th class="p-3">Status</th><th class="p-3">Tindakan</th></tr></thead>
                         <tbody>
                             {#each pendingReports as row (row.recordId)}
-                                <tr class="border-b last:border-0"><td class="p-3"><div class="font-semibold text-slate-900">{row.spd || '(tanpa nomor SPJ)'}</div><div class="text-xs text-slate-500">{row.employeeName}</div></td><td class="p-3">{row.location || '-'}</td><td class="p-3">{date(row.startDate)} s/d {date(row.endDate)}</td><td class="p-3">{row.reportStatus}</td><td class="p-3"><div class="flex flex-wrap items-center gap-2"><button type="button" on:click={() => sendWebReminder(row)} disabled={working} class="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer">Ingatkan di Akun</button>{#if row.telegramLinked}<button type="button" on:click={() => sendReminder(row)} disabled={working} class="rounded-lg bg-[#131D42] hover:bg-blue-800 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer">Kirim Telegram</button>{/if}</div></td></tr>
+                                <tr class="border-b last:border-0"><td class="p-3"><div class="font-semibold text-slate-900">{row.spd || '(tanpa nomor SPJ)'}</div><div class="text-xs text-slate-500">{row.employeeName}</div></td><td class="p-3">{row.location || '-'}</td><td class="p-3">{date(row.startDate)} s/d {date(row.endDate)}</td><td class="p-3">{row.reportStatus}</td><td class="p-3"><div class="flex flex-wrap items-center gap-2"><button type="button" on:click={() => sendWebReminder(row)} disabled={working} class="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer">Ingatkan di Akun</button>{#if row.telegramLinked}<button type="button" on:click={() => sendReminder(row)} disabled={working} class="rounded-lg bg-[#173199] hover:bg-blue-800 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer">Kirim Telegram</button>{/if}</div></td></tr>
                             {/each}
                         </tbody>
                     </table>

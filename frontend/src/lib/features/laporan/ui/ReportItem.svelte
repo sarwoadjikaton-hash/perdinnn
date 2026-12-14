@@ -14,7 +14,7 @@
                     record.reportStatus === 'Completed' ? "bg-emerald-50 text-emerald-700 border-emerald-100" : "bg-amber-50 text-amber-700 border-amber-100")}>
                     {record.reportStatus === 'Completed' ? 'Selesai' : 'Pending'}
                 </span>
-                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold capitalize tracking-wide bg-indigo-50 text-[#1B2856] border border-indigo-200">
+                <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold capitalize tracking-wide bg-indigo-50 text-[#111827] border border-indigo-200">
                     {record.type ? record.type.split('_').join(' ') : 'Dalam Kota'}
                 </span>
             </div>
@@ -77,7 +77,7 @@
                 <Button size="sm" class={cn("h-8 text-xs font-medium shadow-sm transition-colors", 
                     record.reportStatus === 'Completed' || $userStore.role === 'kasubag'
                     ? "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-blue-600" 
-                    : "bg-[#1B2856] hover:bg-[#131D42] text-white ")}>
+                    : "bg-[#1F3FBF] hover:bg-[#173199] text-white ")}>
                     {$userStore.role === 'kasubag' ? 'Lihat Laporan' : (record.reportStatus === 'Completed' ? 'Edit Laporan' : 'Input Laporan')}
                 </Button>
              </a>

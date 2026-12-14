@@ -172,7 +172,7 @@
                 refreshPushState();
             }
         }}
-        class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4DCCE] bg-white text-[#4A5575] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#EFE9DE]/60 hover:text-[#1B2856] hover:border-[#D5CBB8] transition-colors cursor-pointer"
+        class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#DDE1EA] bg-white text-[#475569] shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:bg-[#EAEDF2]/60 hover:text-[#111827] hover:border-[#CBD2E0] transition-colors cursor-pointer"
         title="Notifikasi & Peringatan"
         aria-label="Notifikasi"
     >
@@ -180,16 +180,16 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
         {#if unreadCount > 0}
-            <span class="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF7A1A] px-1 text-[10px] font-bold text-[#1B2856] shadow-xs">
+            <span class="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FFC83D] px-1 text-[10px] font-bold text-[#111827] shadow-xs">
                 {unreadCount > 99 ? '99+' : unreadCount}
             </span>
         {/if}
     </button>
 
     {#if open}
-        <div class="absolute right-0 top-full mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] sm:w-96 rounded-xl border border-[#E4DCCE] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.08)] overflow-hidden">
-            <div class="flex items-center justify-between border-b border-[#E4DCCE] px-4 py-3 bg-[#F7F3EB]">
-                <div class="text-xs font-semibold text-[#1B2856]">
+        <div class="absolute right-0 top-full mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] sm:w-96 rounded-xl border border-[#DDE1EA] bg-white shadow-[0_8px_24px_rgba(28,25,23,0.08)] overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#DDE1EA] px-4 py-3 bg-[#F4F5F7]">
+                <div class="text-xs font-semibold text-[#111827]">
                     Notifikasi ({unreadCount} baru)
                 </div>
                 {#if unreadCount > 0}
@@ -197,7 +197,7 @@
                         type="button"
                         disabled={loading}
                         on:click={handleMarkAllRead}
-                        class="text-xs font-medium text-[#1B2856] hover:underline disabled:opacity-50 cursor-pointer"
+                        class="text-xs font-medium text-[#111827] hover:underline disabled:opacity-50 cursor-pointer"
                     >
                         Tandai semua dibaca
                     </button>
@@ -205,10 +205,10 @@
             </div>
 
             <!-- Web Push & Install PWA Strip -->
-            <div class="border-b border-[#EFE9DE] bg-white px-4 py-2.5 space-y-2">
+            <div class="border-b border-[#EAEDF2] bg-white px-4 py-2.5 space-y-2">
                 {#if pushState.iosNeedsInstall}
-                    <p class="text-[11px] text-[#4A5575] leading-snug">
-                        Untuk notifikasi push di iPhone, pasang dulu lewat <span class="font-medium text-[#1B2856]">Bagikan → Tambah ke Layar Utama</span>.
+                    <p class="text-[11px] text-[#475569] leading-snug">
+                        Untuk notifikasi push di iPhone, pasang dulu lewat <span class="font-medium text-[#111827]">Bagikan → Tambah ke Layar Utama</span>.
                     </p>
                 {:else if pushState.supported}
                     <div class="flex items-center justify-between gap-2">
@@ -222,33 +222,33 @@
                                     type="button"
                                     disabled={pushBusy}
                                     on:click={handleTestPush}
-                                    class="text-[11px] font-medium text-[#1B2856] hover:underline disabled:opacity-50 cursor-pointer"
+                                    class="text-[11px] font-medium text-[#111827] hover:underline disabled:opacity-50 cursor-pointer"
                                 >
                                     Uji
                                 </button>
-                                <span class="text-[#E4DCCE]">·</span>
+                                <span class="text-[#DDE1EA]">·</span>
                                 <button
                                     type="button"
                                     disabled={pushBusy}
                                     on:click={handleDisablePush}
-                                    class="text-[11px] font-medium text-[#6E7894] hover:text-red-600 disabled:opacity-50 cursor-pointer"
+                                    class="text-[11px] font-medium text-[#64748B] hover:text-red-600 disabled:opacity-50 cursor-pointer"
                                 >
                                     Matikan
                                 </button>
                             </div>
                         {:else if pushState.permission === 'denied'}
-                            <span class="text-[11px] text-[#6E7894]">
+                            <span class="text-[11px] text-[#64748B]">
                                 Izin notifikasi diblokir di pengaturan browser
                             </span>
                         {:else}
-                            <span class="text-[11px] text-[#4A5575]">
+                            <span class="text-[11px] text-[#475569]">
                                 Terima notifikasi langsung di HP
                             </span>
                             <button
                                 type="button"
                                 disabled={pushBusy}
                                 on:click={handleEnablePush}
-                                class="rounded-md bg-[#1B2856] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#131D42] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+                                class="rounded-md bg-[#1F3FBF] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#173199] disabled:opacity-50 transition-colors cursor-pointer shrink-0"
                             >
                                 {pushBusy ? 'Memproses...' : 'Aktifkan'}
                             </button>
@@ -257,12 +257,12 @@
                 {/if}
 
                 {#if $deferredInstallPrompt}
-                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EFE9DE]">
-                        <span class="text-[11px] text-[#4A5575]">Pasang aplikasi SIPERDIN</span>
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EAEDF2]">
+                        <span class="text-[11px] text-[#475569]">Pasang aplikasi SIPERDIN</span>
                         <button
                             type="button"
                             on:click={handleInstallPWA}
-                            class="rounded-md border border-[#E4DCCE] bg-[#F7F3EB] px-2.5 py-1 text-[11px] font-medium text-[#1B2856] hover:bg-[#EFE9DE] transition-colors cursor-pointer shrink-0"
+                            class="rounded-md border border-[#DDE1EA] bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:bg-[#EAEDF2] transition-colors cursor-pointer shrink-0"
                         >
                             Pasang PWA
                         </button>
@@ -294,7 +294,7 @@
                                     </svg>
                                 </span>
                             {:else}
-                                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {notif.isRead ? 'bg-slate-200' : 'bg-[#1B2856]'}"></span>
+                                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {notif.isRead ? 'bg-slate-200' : 'bg-[#1F3FBF]'}"></span>
                             {/if}
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center justify-between gap-2">

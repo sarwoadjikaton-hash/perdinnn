@@ -6,7 +6,7 @@
     export let value = '';
     
     $: classes = cn(
-        'flex h-10 w-full items-center justify-between rounded-lg border border-slate-200 bg-white pl-3 pr-9 py-2 text-sm text-slate-700 ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:border-[#FF7A1A] focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50 appearance-none cursor-pointer transition-colors',
+        'flex h-10 w-full items-center justify-between rounded-lg border border-slate-200 bg-white pl-3 pr-9 py-2 text-sm text-slate-700 ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:border-[#1F3FBF] focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50 appearance-none cursor-pointer transition-colors',
         className
     );
 </script>

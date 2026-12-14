@@ -140,9 +140,9 @@
 </svelte:head>
 
 <!-- Full-Viewport Split-Screen on Desktop + Architectural Hero Sheet on Mobile -->
-<div class="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#1B2856] font-sans text-[#1B2856] selection:bg-[#FF7A1A] selection:text-[#1B2856] flex flex-col lg:flex-row">
+<div class="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#1F3FBF] font-sans text-[#111827] selection:bg-[#FFC83D] selection:text-[#111827] flex flex-col lg:flex-row">
     <!-- RIGHT BACKGROUND LAYER (Desktop Only: Spans Behind Curved Seam) -->
-    <div class="hidden lg:block fixed inset-y-0 right-0 left-[32%] xl:left-[30%] z-0 overflow-hidden bg-[#1B2856]">
+    <div class="hidden lg:block fixed inset-y-0 right-0 left-[32%] xl:left-[30%] z-0 overflow-hidden bg-[#1F3FBF]">
         <img
             src="/gedung-kemnaker-hd.jpg"
             alt="Gedung Kantor Pusat Kementerian Ketenagakerjaan RI"
@@ -150,21 +150,21 @@
         />
     </div>
 
-    <!-- MOBILE-ONLY ARCHITECTURAL HERO (Full-bleed Gedung Kemnaker RI with calm navy scrim) -->
-    <header class="lg:hidden relative h-[236px] sm:h-[272px] w-full shrink-0 overflow-hidden bg-[#1B2856]">
+    <!-- MOBILE-ONLY ARCHITECTURAL HERO (Fluid viewport height so tall & short phones stay balanced) -->
+    <header class="lg:hidden relative h-[clamp(248px,39dvh,390px)] w-full shrink-0 overflow-hidden bg-[#1F3FBF]">
         <img
             src="/gedung-kemnaker-hd.jpg"
             alt="Gedung Kantor Pusat Kementerian Ketenagakerjaan RI"
-            class="h-full w-full object-cover object-[center_20%] select-none pointer-events-none"
+            class="absolute inset-0 h-full w-full object-cover object-[center_22%] select-none pointer-events-none"
         />
         <div
             class="absolute inset-0"
-            style="background: linear-gradient(180deg, rgba(27, 40, 86, 0.58) 0%, rgba(27, 40, 86, 0.28) 44%, rgba(27, 40, 86, 0.90) 100%);"
+            style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.24) 45%, rgba(15, 23, 42, 0.90) 100%);"
         ></div>
 
-        <div class="relative z-10 flex h-full flex-col justify-between px-5 sm:px-8 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10">
+        <div class="relative z-10 flex h-full flex-col justify-between px-5 sm:px-8 pt-[max(1.25rem,env(safe-area-inset-top))] pb-11">
             <a href="/" class="inline-flex items-center gap-3 self-start">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#F7F3EB] p-1.5 shadow-[0_2px_8px_rgba(19,29,66,0.28)]">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#F4F5F7] p-1.5 shadow-[0_2px_8px_rgba(18,39,120,0.28)]">
                     <img
                         src="/kemnaker-ri-logo-only.webp"
                         alt="Logo Kemnaker RI"
@@ -172,20 +172,20 @@
                     />
                 </span>
                 <div class="flex flex-col">
-                    <span class="text-[15px] font-semibold text-[#F7F3EB] leading-tight">
+                    <span class="text-[15px] font-semibold text-[#F4F5F7] leading-tight">
                         SIPERDIN
                     </span>
-                    <span class="text-[12px] text-[#F7F3EB]/80 leading-tight mt-0.5">
+                    <span class="text-[12px] text-[#F4F5F7]/80 leading-tight mt-0.5">
                         Setjen Kementerian Ketenagakerjaan RI
                     </span>
                 </div>
             </a>
 
             <div class="max-w-sm">
-                <p class="text-[18px] sm:text-[20px] font-medium text-[#F7F3EB] leading-[1.25] tracking-[-0.01em]">
-                    Perjalanan dinas &amp; <span class="text-[#FF7A1A]">keuangan</span>
+                <p class="text-[20px] sm:text-[22px] font-semibold text-[#F4F5F7] leading-[1.22] tracking-[-0.01em]">
+                    Perjalanan dinas &amp; <span class="text-[#FFC83D]">keuangan</span>
                 </p>
-                <p class="mt-1 text-[13px] text-[#F7F3EB]/80 leading-snug">
+                <p class="mt-1 text-[13px] text-[#F4F5F7]/80 leading-snug">
                     Ruang kerja TU Sekjen, Sahli, dan Stafsus
                 </p>
             </div>
@@ -193,7 +193,7 @@
     </header>
 
     <!-- LEFT PANEL (Desktop Curved Split) / RISING AUTH SHEET (Mobile) -->
-    <section class="relative z-10 -mt-6 lg:mt-0 flex-1 lg:flex-none w-full lg:w-[44%] xl:w-[37%] lg:min-h-screen flex flex-col justify-between bg-[#F7F3EB] rounded-t-[24px] lg:rounded-t-none lg:rounded-r-[48px] px-5 sm:px-8 lg:px-11 pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] lg:py-7 shadow-[0_-8px_28px_rgba(19,29,66,0.22)] lg:shadow-[16px_0_48px_rgba(19,29,66,0.20)]">
+    <section class="relative z-10 -mt-6 lg:mt-0 flex-1 lg:flex-none w-full lg:w-[44%] xl:w-[37%] lg:min-h-screen flex flex-col justify-between bg-[#F4F5F7] rounded-t-[26px] lg:rounded-t-none lg:rounded-r-[48px] px-5 sm:px-8 lg:px-11 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:py-7 shadow-[0_-8px_28px_rgba(18,39,120,0.22)] lg:shadow-[16px_0_48px_rgba(18,39,120,0.20)]">
         <!-- Desktop Brand Header -->
         <a href="/" class="hidden lg:inline-flex items-center gap-3 group self-start">
             <img
@@ -202,23 +202,23 @@
                 class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <div class="flex flex-col">
-                <span class="text-base sm:text-lg font-bold text-[#1B2856] tracking-tight leading-tight group-hover:text-[#C85300] transition-colors">
+                <span class="text-base sm:text-lg font-bold text-[#111827] tracking-tight leading-tight group-hover:text-[#1F3FBF] transition-colors">
                     SIPERDIN
                 </span>
-                <span class="text-[11px] text-[#4A5575] font-medium leading-tight mt-0.5">
+                <span class="text-[11px] text-[#475569] font-medium leading-tight mt-0.5">
                     Sekretariat Jenderal Kementerian Ketenagakerjaan RI
                 </span>
             </div>
         </a>
 
-        <!-- Center Executive Login Form -->
-        <div id="login-card" class="w-full max-w-[400px] lg:max-w-[388px] mx-auto lg:my-auto py-0 lg:py-6">
+        <!-- Center Executive Login Form (Vertically centered on mobile & desktop so zero empty band) -->
+        <div id="login-card" class="w-full max-w-[400px] lg:max-w-[388px] mx-auto my-auto py-4 lg:py-6">
             <!-- Form Heading -->
             <div class="mb-6 lg:mb-7">
-                <h1 class="text-[22px] sm:text-[24px] lg:text-[26px] font-semibold lg:font-bold tracking-[-0.015em] lg:tracking-tight text-[#1B2856] leading-tight">
+                <h1 class="text-[22px] sm:text-[24px] lg:text-[26px] font-semibold lg:font-bold tracking-[-0.015em] lg:tracking-tight text-[#111827] leading-tight">
                     Masuk ke SIPERDIN
                 </h1>
-                <p class="mt-1.5 text-[13px] text-[#4A5575] leading-relaxed">
+                <p class="mt-1.5 text-[13px] text-[#475569] leading-relaxed">
                     Masukkan nama pengguna dan kata sandi akun pegawai
                 </p>
             </div>
@@ -268,13 +268,13 @@
             <form on:submit|preventDefault={handleLogin} class="space-y-4">
                 <!-- Username Field -->
                 <div class="group space-y-1.5">
-                    <label for="login-username" class="block text-[13px] font-medium text-[#1B2856]">
+                    <label for="login-username" class="block text-[13px] font-medium text-[#111827]">
                         Nama pengguna
                     </label>
                     <div class="relative flex items-center h-12 lg:h-11 rounded-[10px] lg:rounded-xl border px-3.5 transition-[border-color,background-color,box-shadow] duration-150 {hasUsernameError
                         ? 'border-red-400 bg-red-50/40 focus-within:bg-white focus-within:border-red-500 focus-within:ring-[3px] focus-within:ring-red-500/12'
-                        : 'border-[#E4DCCE] bg-white hover:border-[#D5CBB8] focus-within:bg-white focus-within:border-[#FF7A1A] focus-within:ring-[3px] focus-within:ring-[#FF7A1A]/15'}">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px] shrink-0 mr-2.5 transition-colors {hasUsernameError ? 'text-red-500' : 'text-[#6E7894] group-focus-within:text-[#C85300]'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        : 'border-[#DDE1EA] bg-white hover:border-[#CBD2E0] focus-within:bg-white focus-within:border-[#1F3FBF] focus-within:ring-[3px] focus-within:ring-[#1F3FBF]/15'}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px] shrink-0 mr-2.5 transition-colors {hasUsernameError ? 'text-red-500' : 'text-[#64748B] group-focus-within:text-[#1F3FBF]'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                         <input
@@ -287,20 +287,20 @@
                             spellcheck="false"
                             placeholder="Nama pengguna akun"
                             aria-invalid={hasUsernameError}
-                            class="login-input w-full bg-transparent text-base lg:text-sm text-[#1B2856] placeholder:text-[#6E7894]/70 font-normal outline-none"
+                            class="login-input w-full bg-transparent text-base lg:text-sm text-[#111827] placeholder:text-[#64748B]/70 font-normal outline-none"
                         />
                     </div>
                 </div>
 
                 <!-- Password Field -->
                 <div class="group space-y-1.5">
-                    <label for="login-password" class="block text-[13px] font-medium text-[#1B2856]">
+                    <label for="login-password" class="block text-[13px] font-medium text-[#111827]">
                         Kata sandi
                     </label>
                     <div class="relative flex items-center h-12 lg:h-11 rounded-[10px] lg:rounded-xl border pl-3.5 pr-1.5 lg:pr-2 transition-[border-color,background-color,box-shadow] duration-150 {hasPasswordError
                         ? 'border-red-400 bg-red-50/40 focus-within:bg-white focus-within:border-red-500 focus-within:ring-[3px] focus-within:ring-red-500/12'
-                        : 'border-[#E4DCCE] bg-white hover:border-[#D5CBB8] focus-within:bg-white focus-within:border-[#FF7A1A] focus-within:ring-[3px] focus-within:ring-[#FF7A1A]/15'}">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px] shrink-0 mr-2.5 transition-colors {hasPasswordError ? 'text-red-500' : 'text-[#6E7894] group-focus-within:text-[#C85300]'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        : 'border-[#DDE1EA] bg-white hover:border-[#CBD2E0] focus-within:bg-white focus-within:border-[#1F3FBF] focus-within:ring-[3px] focus-within:ring-[#1F3FBF]/15'}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px] shrink-0 mr-2.5 transition-colors {hasPasswordError ? 'text-red-500' : 'text-[#64748B] group-focus-within:text-[#1F3FBF]'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                         <input
@@ -311,11 +311,11 @@
                             autocomplete="current-password"
                             placeholder="Kata sandi akun"
                             aria-invalid={hasPasswordError}
-                            class="login-input w-full bg-transparent text-base lg:text-sm text-[#1B2856] placeholder:text-[#6E7894]/70 font-normal outline-none pr-1"
+                            class="login-input w-full bg-transparent text-base lg:text-sm text-[#111827] placeholder:text-[#64748B]/70 font-normal outline-none pr-1"
                         />
                         <button
                             type="button"
-                            class="flex h-9 w-9 lg:h-8 lg:w-8 items-center justify-center rounded-lg text-[#6E7894] hover:text-[#1B2856] hover:bg-[#EFE9DE] focus:outline-none transition-colors cursor-pointer shrink-0"
+                            class="flex h-9 w-9 lg:h-8 lg:w-8 items-center justify-center rounded-lg text-[#64748B] hover:text-[#111827] hover:bg-[#EAEDF2] focus:outline-none transition-colors cursor-pointer shrink-0"
                             on:click={() => showPassword = !showPassword}
                             tabindex="-1"
                             aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
@@ -338,7 +338,7 @@
                 <div class="pt-2">
                     <button
                         type="submit"
-                        class="group w-full h-12 lg:h-11 text-[15px] lg:text-sm font-semibold text-[#1B2856] bg-[#FF7A1A] hover:bg-[#F06A0A] active:scale-[0.985] shadow-[0_6px_18px_rgba(255,122,26,0.28)] transition-[background-color,transform] duration-150 rounded-full flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                        class="group w-full h-12 lg:h-11 text-[15px] lg:text-sm font-semibold text-[#111827] bg-[#FFC83D] hover:bg-[#EAB308] active:scale-[0.985] shadow-[0_6px_18px_rgba(255,200,61,0.28)] transition-[background-color,transform] duration-150 rounded-full flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                         disabled={isLoading}
                     >
                         {#if isLoading}
@@ -358,8 +358,8 @@
         </div>
 
         <!-- Compact Footer -->
-        <footer class="mt-8 pt-4 border-t border-[#E4DCCE] lg:border-t-0 lg:mt-0 text-[12px] lg:text-[11px] text-[#6E7894] space-y-0.5 w-full max-w-[400px] lg:max-w-none mx-auto lg:mx-0">
-            <p class="font-medium lg:font-semibold text-[#4A5575]">Kementerian Ketenagakerjaan Republik Indonesia</p>
+        <footer class="mt-4 pt-4 border-t border-[#DDE1EA] lg:border-t-0 lg:mt-0 text-[12px] lg:text-[11px] text-[#64748B] space-y-0.5 w-full max-w-[400px] lg:max-w-none mx-auto lg:mx-0">
+            <p class="font-medium lg:font-semibold text-[#475569]">Kementerian Ketenagakerjaan Republik Indonesia</p>
             <p>Jl. Jend. Gatot Subroto Kav. 51, Jakarta Selatan • 2026</p>
         </footer>
     </section>
@@ -368,11 +368,11 @@
     <section class="relative z-10 hidden lg:flex lg:w-[56%] xl:w-[63%] min-h-screen flex-col justify-end p-10 xl:p-12 pointer-events-none">
         <div class="space-y-6 pointer-events-auto">
             <div class="max-w-2xl space-y-2.5">
-                <h2 class="text-3xl xl:text-4xl font-bold text-[#F7F3EB] tracking-tight leading-[1.16] [text-shadow:0_2px_12px_rgba(19,29,66,0.78)]">
-                    Pencatatan &amp; Keuangan <span class="text-[#FF7A1A]">Perjalanan Dinas</span>
+                <h2 class="text-3xl xl:text-4xl font-bold text-[#F4F5F7] tracking-tight leading-[1.16] [text-shadow:0_2px_12px_rgba(18,39,120,0.78)]">
+                    Pencatatan &amp; Keuangan <span class="text-[#FFC83D]">Perjalanan Dinas</span>
                     Sekjen, Sahli &amp; Stafsus
                 </h2>
-                <p class="text-sm text-[#F7F3EB]/95 font-medium leading-relaxed [text-shadow:0_1px_10px_rgba(19,29,66,0.85)]">
+                <p class="text-sm text-[#F4F5F7]/95 font-medium leading-relaxed [text-shadow:0_1px_10px_rgba(18,39,120,0.85)]">
                     Ruang kerja TU Sekjen, Sahli, dan Stafsus untuk mengatur surat tugas, agenda pimpinan, laporan kegiatan, dan pertanggungjawaban biaya perjalanan dinas.
                 </p>
             </div>
@@ -380,16 +380,16 @@
             <!-- Cream / Navy / Orange Feature Cards -->
             <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
                 <!-- 1. Tata Naskah 2026 -->
-                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1B2856]/92 backdrop-blur-md border border-[#F7F3EB]/18 shadow-[0_8px_24px_rgba(19,29,66,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FF7A1A]/50">
-                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FF7A1A]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
+                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1F3FBF]/92 backdrop-blur-md border border-[#F4F5F7]/18 shadow-[0_8px_24px_rgba(18,39,120,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FFC83D]/50">
+                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FFC83D]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
                     <div class="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rounded-full bg-white/[0.08] transition-transform duration-300 group-hover:scale-110"></div>
 
                     <div class="relative z-10 pr-7">
-                        <h3 class="text-[13px] font-bold text-[#F7F3EB] tracking-tight leading-snug">Tata Naskah 2026</h3>
-                        <p class="mt-1 text-[11px] font-medium text-[#F7F3EB]/80 leading-relaxed">Penomoran surat tugas sesuai aturan dan siap cetak ke DOCX atau PDF</p>
+                        <h3 class="text-[13px] font-bold text-[#F4F5F7] tracking-tight leading-snug">Tata Naskah 2026</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#F4F5F7]/80 leading-relaxed">Penomoran surat tugas sesuai aturan dan siap cetak ke DOCX atau PDF</p>
                     </div>
 
-                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FF7A1A] transition-transform duration-300 group-hover:scale-105">
+                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FFC83D] transition-transform duration-300 group-hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none">
                             <path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h5.879a1.75 1.75 0 0 1 1.237.513l3.621 3.621A1.75 1.75 0 0 1 19 7.371V20.25A1.75 1.75 0 0 1 17.25 22H7.75A1.75 1.75 0 0 1 6 20.25V3.75Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M13.5 2.25V6.5a1 1 0 0 0 1 1h4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -399,16 +399,16 @@
                 </div>
 
                 <!-- 2. Laporan Lapangan -->
-                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1B2856]/92 backdrop-blur-md border border-[#F7F3EB]/18 shadow-[0_8px_24px_rgba(19,29,66,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FF7A1A]/50">
-                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FF7A1A]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
+                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1F3FBF]/92 backdrop-blur-md border border-[#F4F5F7]/18 shadow-[0_8px_24px_rgba(18,39,120,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FFC83D]/50">
+                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FFC83D]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
                     <div class="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rounded-full bg-white/[0.08] transition-transform duration-300 group-hover:scale-110"></div>
 
                     <div class="relative z-10 pr-7">
-                        <h3 class="text-[13px] font-bold text-[#F7F3EB] tracking-tight leading-snug">Laporan Lapangan</h3>
-                        <p class="mt-1 text-[11px] font-medium text-[#F7F3EB]/80 leading-relaxed">Kirim catatan kegiatan dan foto dokumentasi langsung dari lokasi</p>
+                        <h3 class="text-[13px] font-bold text-[#F4F5F7] tracking-tight leading-snug">Laporan Lapangan</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#F4F5F7]/80 leading-relaxed">Kirim catatan kegiatan dan foto dokumentasi langsung dari lokasi</p>
                     </div>
 
-                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FF7A1A] transition-transform duration-300 group-hover:scale-105">
+                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FFC83D] transition-transform duration-300 group-hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none">
                             <path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
                         </svg>
@@ -416,16 +416,16 @@
                 </div>
 
                 <!-- 3. Agenda Pimpinan -->
-                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1B2856]/92 backdrop-blur-md border border-[#F7F3EB]/18 shadow-[0_8px_24px_rgba(19,29,66,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FF7A1A]/50">
-                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FF7A1A]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
+                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1F3FBF]/92 backdrop-blur-md border border-[#F4F5F7]/18 shadow-[0_8px_24px_rgba(18,39,120,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FFC83D]/50">
+                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FFC83D]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
                     <div class="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rounded-full bg-white/[0.08] transition-transform duration-300 group-hover:scale-110"></div>
 
                     <div class="relative z-10 pr-7">
-                        <h3 class="text-[13px] font-bold text-[#F7F3EB] tracking-tight leading-snug">Agenda Pimpinan</h3>
-                        <p class="mt-1 text-[11px] font-medium text-[#F7F3EB]/80 leading-relaxed">Jadwal perjalanan Sekjen, Sahli, dan Stafsus beserta pendampingnya</p>
+                        <h3 class="text-[13px] font-bold text-[#F4F5F7] tracking-tight leading-snug">Agenda Pimpinan</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#F4F5F7]/80 leading-relaxed">Jadwal perjalanan Sekjen, Sahli, dan Stafsus beserta pendampingnya</p>
                     </div>
 
-                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FF7A1A] transition-transform duration-300 group-hover:scale-105">
+                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FFC83D] transition-transform duration-300 group-hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none">
                             <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.5"/>
@@ -437,16 +437,16 @@
                 </div>
 
                 <!-- 4. SBM & DIPA 2026 -->
-                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1B2856]/92 backdrop-blur-md border border-[#F7F3EB]/18 shadow-[0_8px_24px_rgba(19,29,66,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FF7A1A]/50">
-                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FF7A1A]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
+                <div class="group relative overflow-hidden rounded-2xl min-h-[118px] p-4 bg-[#1F3FBF]/92 backdrop-blur-md border border-[#F4F5F7]/18 shadow-[0_8px_24px_rgba(18,39,120,0.32)] transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#FFC83D]/50">
+                    <div class="pointer-events-none absolute -right-7 -bottom-8 h-28 w-28 rounded-full bg-[#FFC83D]/[0.10] transition-transform duration-300 group-hover:scale-105"></div>
                     <div class="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rounded-full bg-white/[0.08] transition-transform duration-300 group-hover:scale-110"></div>
 
                     <div class="relative z-10 pr-7">
-                        <h3 class="text-[13px] font-bold text-[#F7F3EB] tracking-tight leading-snug">SBM &amp; DIPA 2026</h3>
-                        <p class="mt-1 text-[11px] font-medium text-[#F7F3EB]/80 leading-relaxed">Hitung uang harian, representasi, dan rekap anggaran mengacu PMK SBM</p>
+                        <h3 class="text-[13px] font-bold text-[#F4F5F7] tracking-tight leading-snug">SBM &amp; DIPA 2026</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#F4F5F7]/80 leading-relaxed">Hitung uang harian, representasi, dan rekap anggaran mengacu PMK SBM</p>
                     </div>
 
-                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FF7A1A] transition-transform duration-300 group-hover:scale-105">
+                    <div class="pointer-events-none absolute right-3 bottom-2.5 z-10 text-[#FFC83D] transition-transform duration-300 group-hover:scale-105">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none">
                             <rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
                             <rect x="7.5" y="6" width="9" height="3.2" rx="0.8" fill="currentColor" fill-opacity="0.85"/>

@@ -6,7 +6,7 @@
 <div class="w-full overflow-hidden bg-white" role="status" aria-label="Memuat data">
     {#if !compact}
         <!-- Top Header Strip (Circle + 3 Pill Bars) -->
-        <div class="flex items-center gap-3 border-b border-[#EFE9DE] px-5 py-3.5">
+        <div class="flex items-center gap-3 border-b border-[#EAEDF2] px-5 py-3.5">
             <div class="skeleton-shimmer h-5 w-5 shrink-0 rounded-full"></div>
             <div class="skeleton-shimmer h-2.5 w-28 rounded-full"></div>
             <div class="skeleton-shimmer hidden sm:block h-2.5 w-24 rounded-full opacity-75"></div>
@@ -15,7 +15,7 @@
     {/if}
 
     <!-- Structured List Rows (Square Thumbnail + 3 Descending Bars + Right Action Pill) -->
-    <div class="divide-y divide-[#EFE9DE]">
+    <div class="divide-y divide-[#EAEDF2]">
         {#each Array(rows) as _, i}
             <div class="flex items-center gap-4 px-5 {compact ? 'py-3' : 'py-4'}">
                 <div class="skeleton-shimmer {compact ? 'h-9 w-9 rounded-lg' : 'h-11 w-11 rounded-xl'} shrink-0"></div>

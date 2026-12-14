@@ -614,14 +614,14 @@
                 Kembali ke Daftar
             </button>
             <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
-            <span class="text-sm font-semibold text-[#1B2856] bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
+            <span class="text-sm font-semibold text-[#111827] bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
                 Dalam Kota (Dalkot)
             </span>
         </div>
     </div>
 
     <!-- Header -->
-    <div class="rounded-xl border border-[#E4DCCE] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <div class="rounded-xl border border-[#DDE1EA] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             {editingId ? 'Edit Pengajuan Perjadin Dalam Kota' : 'Pengajuan Perjalanan Dinas Dalam Kota'}
         </h1>
@@ -661,7 +661,7 @@
                                     type="date"
                                     required
                                     disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                             <div class="space-y-1.5">
@@ -673,7 +673,7 @@
                                         bind:value={form.location}
                                         required
                                         disabled={saving}
-                                        class="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                        class="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                     >
                                         <option value="">Pilih Wilayah Jakarta</option>
                                         {#each master.locations as item}
@@ -712,16 +712,16 @@
                                     disabled={saving}
                                     on:click={() => selectCategory(cat.value)}
                                     class="relative rounded-xl border-2 p-4 text-left transition-colors cursor-pointer {active
-                                        ? 'border-[#1B2856] bg-blue-50/60'
+                                        ? 'border-[#1F3FBF] bg-blue-50/60'
                                         : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}"
                                 >
                                     {#if active}
-                                        <span class="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#1B2856] text-white">
+                                        <span class="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#1F3FBF] text-white">
                                             <Check size={14} />
                                         </span>
                                     {/if}
                                     <p class="text-sm font-semibold text-slate-900 pr-7">{cat.label}</p>
-                                    <p class="mt-2 font-mono text-base font-bold text-[#1B2856] tabular-nums">
+                                    <p class="mt-2 font-mono text-base font-bold text-[#111827] tabular-nums">
                                         {formatRupiah(cat.amount)}
                                         <span class="font-sans text-[11px] font-normal text-slate-500">/ orang</span>
                                     </p>
@@ -736,7 +736,7 @@
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
                         <h3 class="font-semibold text-slate-800 flex items-center gap-2">
-                            <FileText size={16} class="text-[#1B2856]" />
+                            <FileText size={16} class="text-[#111827]" />
                             Laporan &amp; Dokumentasi
                         </h3>
                         <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
@@ -752,13 +752,13 @@
                                 rows="4"
                                 placeholder="Boleh dikosongkan saat pengajuan dan dilengkapi setelah kegiatan selesai..."
                                 disabled={saving}
-                                class="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none resize-y"
+                                class="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none resize-y"
                             ></textarea>
                         </div>
 
                         <div class="space-y-1.5">
                             <span class="block text-sm font-medium text-slate-700">Dokumentasi / Berkas Pendukung</span>
-                            <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center hover:border-[#1B2856] transition-colors">
+                            <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center hover:border-[#1F3FBF] transition-colors">
                                 <Upload size={22} class="text-slate-400" />
                                 <span class="text-sm font-semibold text-slate-700">
                                     {#if form.document}
@@ -800,8 +800,8 @@
                 {#if selectedPimpinanOfficer}
                     <div class="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-slate-700 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-[#1B2856]">Perjalanan Dengan Pimpinan</span>
-                            <span class="rounded-full bg-[#1B2856] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
+                            <span class="font-bold text-[#111827]">Perjalanan Dengan Pimpinan</span>
+                            <span class="rounded-full bg-[#1F3FBF] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
                         </div>
                         <p class="leading-relaxed">
                             <strong>{selectedPimpinanOfficer.name}</strong> dapat dibuatkan <strong>Laporan Pimpinan</strong> dan <strong>Rincian Biaya + Uang Representasi</strong> terpisah dari staf.
@@ -811,7 +811,7 @@
                                 type="checkbox"
                                 bind:checked={includePimpinanInSpj}
                                 disabled={saving}
-                                class="h-4 w-4 rounded border-slate-300 text-[#1B2856] focus:ring-[#1B2856]"
+                                class="h-4 w-4 rounded border-slate-300 text-[#111827] focus:ring-[#1F3FBF]"
                             />
                             <span>Sertakan Pimpinan dalam pengajuan &amp; SPJ ini</span>
                         </label>
@@ -862,16 +862,16 @@
                                 {/if}
                                 {#if dalkotRepresentationBreakdown.length > 0}
                                     <div class="rounded-lg bg-blue-50/70 border border-blue-100 p-2.5 space-y-1">
-                                        <div class="text-[10px] font-bold  text-[#1B2856]">
+                                        <div class="text-[10px] font-bold  text-[#111827]">
                                             Hak Uang Representasi &gt; 8 Jam (SBM 28.2)
                                         </div>
                                         {#each dalkotRepresentationBreakdown as rep}
                                             <div class="flex items-center justify-between gap-2 text-[11px]">
                                                 <span class="text-slate-700 truncate">{rep.name} ({rep.label})</span>
-                                                <span class="font-mono font-semibold text-[#1B2856] shrink-0">+{formatRupiah(rep.rate)}</span>
+                                                <span class="font-mono font-semibold text-[#111827] shrink-0">+{formatRupiah(rep.rate)}</span>
                                             </div>
                                         {/each}
-                                        <div class="flex items-center justify-between text-[11px] font-bold text-[#1B2856] pt-1 border-t border-blue-100">
+                                        <div class="flex items-center justify-between text-[11px] font-bold text-[#111827] pt-1 border-t border-blue-100">
                                             <span>Subtotal Representasi</span>
                                             <span class="font-mono">{formatRupiah(totalRepresentationDalkot)}</span>
                                         </div>
@@ -879,7 +879,7 @@
                                 {/if}
                             </div>
                             <div class="pt-3 border-t border-slate-100">
-                                <div class="rounded-xl bg-[#1B2856] p-4 text-white">
+                                <div class="rounded-xl bg-[#1F3FBF] p-4 text-white">
                                     <span class="block text-[10px] font-bold  text-blue-200">Total Estimasi</span>
                                     <span class="mt-1 block font-mono text-xl font-bold tabular-nums">{formatRupiah(grandTotalEstimate)}</span>
                                 </div>

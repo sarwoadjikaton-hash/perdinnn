@@ -147,7 +147,7 @@
 <svelte:window on:scroll|passive={handleWindowScroll} />
 
 <div class="space-y-5 w-full">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#E4DCCE]">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white px-6 py-5 rounded-xl shadow-[0_1px_2px_rgba(28,25,23,0.04)] border border-[#DDE1EA]">
         <div>
             <p class="text-xs font-medium text-slate-500">Dinas Luar Negeri</p>
             <h1 class="mt-1 text-2xl font-semibold text-slate-900 tracking-tight">Laporan &amp; Berkas Luar Negeri</h1>
@@ -195,26 +195,26 @@
         />
     </div>
 
-    <div class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
+    <div class="rounded-xl border border-[#DDE1EA] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
         <div class="overflow-x-auto w-full relative">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
-                <thead class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]">
+                <thead class="bg-[#F4F5F7] sticky top-0 z-20 border-b border-[#DDE1EA] text-xs font-medium text-[#475569]">
                     <tr>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
-                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F7F3EB]">Tujuan &amp; Negara</th>
-                        <th class="min-w-[136px] font-medium px-4 py-3 bg-[#F7F3EB]">Tanggal</th>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">Status Laporan</th>
-                        <th class="w-[152px] min-w-[152px] font-medium text-center px-4 py-3 bg-[#F7F3EB]">Aksi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F4F5F7]">{($userStore.role !== 'protokol' && $userStore.role !== 'staf' && $userStore.role !== 'pimpinan') ? 'ID SPJ' : 'No. SPJ'}</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F4F5F7]">Tujuan &amp; Negara</th>
+                        <th class="min-w-[136px] font-medium px-4 py-3 bg-[#F4F5F7]">Tanggal</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F4F5F7]">Status Laporan</th>
+                        <th class="w-[152px] min-w-[152px] font-medium text-center px-4 py-3 bg-[#F4F5F7]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#EFE9DE]">
+                <tbody class="divide-y divide-[#EAEDF2]">
                     {#if displayRecords.length === 0}
                         <tr>
                             <td colspan="5" class="p-0">
                                 {#if $isFetchingRecords}
                                     <SkeletonTable rows={8} />
                                 {:else}
-                                    <div class="p-12 text-center text-[#6E7894] w-full">
+                                    <div class="p-12 text-center text-[#64748B] w-full">
                                         <EmptyState />
                                     </div>
                                 {/if}
@@ -222,37 +222,37 @@
                         </tr>
                     {:else}
                         {#each displayRecords as record (record.spd)}
-                            <tr class="hover:bg-[#F7F3EB]/70 transition-colors bg-white">
+                            <tr class="hover:bg-[#F4F5F7]/70 transition-colors bg-white">
                                 <td class="px-4 py-3.5 align-top">
-                                    <div class="font-mono text-[13px] font-semibold text-[#1B2856] tabular-nums whitespace-nowrap">{record.spd}</div>
-                                    <div class="mt-1 text-[11px] font-medium text-[#1B2856]">
+                                    <div class="font-mono text-[13px] font-semibold text-[#111827] tabular-nums whitespace-nowrap">{record.spd}</div>
+                                    <div class="mt-1 text-[11px] font-medium text-[#111827]">
                                         Luar Negeri
                                     </div>
-                                    <div class="mt-1 text-[11px] text-[#6E7894]">
+                                    <div class="mt-1 text-[11px] text-[#64748B]">
                                         {formatParticipantCount(groupedRecordsMap[record.spd] || [record])}
                                     </div>
                                 </td>
                                 <td class="px-4 py-3.5 align-top max-w-[300px]">
-                                    <div class="font-medium text-[#1B2856] text-[13px] leading-snug line-clamp-2">
+                                    <div class="font-medium text-[#111827] text-[13px] leading-snug line-clamp-2">
                                         {record.stakeholder ? `${record.purpose} ${record.stakeholder}` : record.purpose}
                                     </div>
                                     {#if record.agenda}
-                                        <div class="text-[11px] text-[#4A5575] mt-1 truncate">
-                                            <span class="text-[#6E7894]">Agenda:</span> {record.agenda}
+                                        <div class="text-[11px] text-[#475569] mt-1 truncate">
+                                            <span class="text-[#64748B]">Agenda:</span> {record.agenda}
                                         </div>
                                     {/if}
-                                    <div class="text-[11px] text-[#6E7894] mt-1 flex items-center gap-1.5">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#6E7894] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <div class="text-[11px] text-[#64748B] mt-1 flex items-center gap-1.5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#64748B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                         <span class="truncate">{formatLocations(record)}</span>
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 align-top text-xs text-[#4A5575] font-mono tabular-nums">
+                                <td class="px-4 py-3.5 align-top text-xs text-[#475569] font-mono tabular-nums">
                                     <div class="whitespace-nowrap">
                                         {new Date(record.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                                     </div>
-                                    <div class="text-[#6E7894] my-0.5 text-[10px] font-sans">s/d</div>
+                                    <div class="text-[#64748B] my-0.5 text-[10px] font-sans">s/d</div>
                                     <div class="whitespace-nowrap">
                                         {new Date(record.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                                     </div>
@@ -260,11 +260,11 @@
                                 <td class="px-4 py-3.5 align-top whitespace-nowrap">
                                     <span class={cn("inline-flex items-center gap-1.5 text-xs font-medium",
                                         record.reportStatus === 'Completed' ? "text-emerald-700" :
-                                        record.reportStatus === 'Draft' ? "text-[#1B2856]" :
+                                        record.reportStatus === 'Draft' ? "text-[#111827]" :
                                         "text-amber-700")}>
                                         <span class={cn("h-1.5 w-1.5 rounded-full",
                                             record.reportStatus === 'Completed' ? "bg-emerald-600" :
-                                            record.reportStatus === 'Draft' ? "bg-[#1B2856]" :
+                                            record.reportStatus === 'Draft' ? "bg-[#1F3FBF]" :
                                             "bg-amber-500")}></span>
                                         {record.reportStatus === 'Completed' ? 'Selesai' :
                                          record.reportStatus === 'Draft' ? 'Draft' : 'Pending'}
@@ -278,7 +278,7 @@
                                                 class={cn("w-full px-2.5 py-1.5 rounded-lg text-[11px] font-medium shadow-sm transition-colors border flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer",
                                                     record.reportStatus === 'Completed' || $userStore.role === 'kasubag'
                                                     ? "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-blue-600"
-                                                    : "bg-[#1B2856] border-[#1B2856] hover:bg-[#131D42] text-white")}
+                                                    : "bg-[#1F3FBF] border-[#1F3FBF] hover:bg-[#173199] text-white")}
                                             >
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

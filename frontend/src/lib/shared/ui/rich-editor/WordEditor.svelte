@@ -279,7 +279,7 @@
 
 	function btnClass(active: boolean): string {
 		return active
-			? 'p-1.5 rounded-md bg-[#1B2856] text-white transition-colors cursor-pointer'
+			? 'p-1.5 rounded-md bg-[#1F3FBF] text-white transition-colors cursor-pointer'
 			: 'p-1.5 rounded-md text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
 	}
 </script>
@@ -287,7 +287,7 @@
 <div
 	class="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden {disabled
 		? 'opacity-80'
-		: 'focus-within:border-[#1B2856]/50 focus-within:ring-2 focus-within:ring-[#1B2856]/10'} transition-colors"
+		: 'focus-within:border-[#1F3FBF]/50 focus-within:ring-2 focus-within:ring-[#1F3FBF]/10'} transition-colors"
 >
 	<!-- Word-style Ribbon Toolbar -->
 	<div
@@ -327,7 +327,7 @@
 				value={activeBlock}
 				{disabled}
 				on:change={handleBlockChange}
-				class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-[#1B2856] focus:outline-none cursor-pointer disabled:opacity-50"
+				class="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-[#1F3FBF] focus:outline-none cursor-pointer disabled:opacity-50"
 			>
 				<option value="p">Paragraf</option>
 				<option value="h3">Subjudul</option>
@@ -339,7 +339,7 @@
 				value={activeFontFamily}
 				{disabled}
 				on:change={handleFontFamilyChange}
-				class="h-7 min-w-[132px] rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-[#1B2856] focus:outline-none cursor-pointer disabled:opacity-50"
+				class="h-7 min-w-[132px] rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-[#1F3FBF] focus:outline-none cursor-pointer disabled:opacity-50"
 			>
 				{#each FONT_FAMILIES as font}
 					<option value={font} style="font-family: '{font}', sans-serif;">{font}</option>
@@ -352,7 +352,7 @@
 				value={activeFontSizePt}
 				{disabled}
 				on:change={handleFontSizeChange}
-				class="h-7 w-[68px] rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 tabular-nums focus:border-[#1B2856] focus:outline-none cursor-pointer disabled:opacity-50"
+				class="h-7 w-[68px] rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 tabular-nums focus:border-[#1F3FBF] focus:outline-none cursor-pointer disabled:opacity-50"
 			>
 				{#each FONT_SIZES_PT as pt}
 					<option value={pt}>{pt}</option>

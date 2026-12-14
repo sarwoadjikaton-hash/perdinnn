@@ -587,14 +587,14 @@
                 Kembali ke Daftar
             </button>
             <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
-            <span class="text-sm font-semibold text-[#1B2856] bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
+            <span class="text-sm font-semibold text-[#111827] bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
                 Luar Negeri
             </span>
         </div>
     </div>
 
     <!-- Header -->
-    <div class="rounded-xl border border-[#E4DCCE] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <div class="rounded-xl border border-[#DDE1EA] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             Pengajuan Perjalanan Dinas Luar Negeri
         </h1>
@@ -623,7 +623,7 @@
                                     type="date"
                                     required
                                     disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                             <div class="space-y-1.5">
@@ -635,7 +635,7 @@
                                     type="date"
                                     required
                                     disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -650,7 +650,7 @@
                                         bind:value={form.country}
                                         required
                                         disabled={saving}
-                                        class="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                        class="w-full h-10 rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                     >
                                         <option value="">Pilih Negara Tujuan (97 Negara)</option>
                                         {#each SBM_LUAR_NEGERI_REGIONS as group}
@@ -671,7 +671,7 @@
                                     type="text"
                                     placeholder="Contoh: Jenewa, Tokyo, Singapura..."
                                     disabled={saving}
-                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                    class="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -698,7 +698,7 @@
                             </p>
                         </div>
                         {#if countryRate}
-                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1B2856] border border-blue-200">
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#111827] border border-blue-200">
                                 {countryRate.region} • {countryRate.country}
                             </span>
                         {/if}
@@ -727,7 +727,7 @@
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="inline-flex items-center rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-[#1B2856] border border-slate-200 font-mono tabular-nums">
+                                    <span class="inline-flex items-center rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-[#111827] border border-slate-200 font-mono tabular-nums">
                                         1 US$ = {formatRupiah(kurs)}
                                     </span>
                                     {#if kursMode === 'auto'}
@@ -747,7 +747,7 @@
                                             type="button"
                                             disabled={saving}
                                             on:click={openKursEditor}
-                                            class="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#1B2856] hover:bg-blue-100 transition-colors cursor-pointer disabled:opacity-50"
+                                            class="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#111827] hover:bg-blue-100 transition-colors cursor-pointer disabled:opacity-50"
                                         >
                                             <Edit3 size={12} />
                                             {showKursEditor ? 'Tutup' : 'Ubah Kurs'}
@@ -797,7 +797,7 @@
                                                         value={editKursRateInput}
                                                         on:input={(e) => (editKursRateInput = formatKursInputText(e.currentTarget.value))}
                                                         placeholder="Contoh: 18.390"
-                                                        class="w-full h-9 rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm font-mono font-bold text-slate-800 focus:border-[#1B2856] focus:outline-none"
+                                                        class="w-full h-9 rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm font-mono font-bold text-slate-800 focus:border-[#1F3FBF] focus:outline-none"
                                                     />
                                                 </div>
                                             </div>
@@ -835,7 +835,7 @@
                                             type="button"
                                             disabled={savingKurs}
                                             on:click={handleSaveKurs}
-                                            class="px-3.5 py-1.5 rounded-lg bg-[#1B2856] hover:bg-[#131D42] text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                                            class="px-3.5 py-1.5 rounded-lg bg-[#1F3FBF] hover:bg-[#173199] text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
                                         >
                                             {savingKurs ? 'Menyimpan...' : 'Simpan Kurs'}
                                         </button>
@@ -867,7 +867,7 @@
                                                                 Pimpinan
                                                             </span>
                                                         {/if}
-                                                        <span class="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-[#1B2856] border border-blue-200">
+                                                        <span class="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-[#111827] border border-blue-200">
                                                             Golongan {item.golongan}
                                                         </span>
                                                     </div>
@@ -878,7 +878,7 @@
                                                     </p>
                                                 </div>
                                                 <div class="text-right font-mono tabular-nums shrink-0">
-                                                    <div class="font-bold text-[#1B2856]">{formatUsd(item.totalUsd)}</div>
+                                                    <div class="font-bold text-[#111827]">{formatUsd(item.totalUsd)}</div>
                                                     <div class="text-[11px] text-slate-500">{formatRupiah(item.totalIdr)}</div>
                                                 </div>
                                             </div>
@@ -901,13 +901,13 @@
                                         {@const isUsed = activeGolongans.has(gol)}
                                         <div
                                             class="rounded-lg border px-3 py-2.5 {isUsed
-                                                ? 'border-[#1B2856] bg-blue-50/50'
+                                                ? 'border-[#1F3FBF] bg-blue-50/50'
                                                 : 'border-slate-200 bg-slate-50/60'}"
                                         >
                                             <div class="flex items-center justify-between">
-                                                <span class="text-[11px] font-bold {isUsed ? 'text-[#1B2856]' : 'text-slate-700'}">Gol. {gol}</span>
+                                                <span class="text-[11px] font-bold {isUsed ? 'text-[#111827]' : 'text-slate-700'}">Gol. {gol}</span>
                                                 {#if isUsed}
-                                                    <span class="text-[9px] font-bold uppercase text-[#1B2856]">Aktif</span>
+                                                    <span class="text-[9px] font-bold uppercase text-[#111827]">Aktif</span>
                                                 {/if}
                                             </div>
                                             <p class="mt-1 font-mono text-sm font-bold text-slate-900 tabular-nums">
@@ -933,7 +933,7 @@
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2">
                         <h3 class="font-semibold text-slate-800 flex items-center gap-2">
-                            <FileText size={16} class="text-[#1B2856]" />
+                            <FileText size={16} class="text-[#111827]" />
                             Laporan &amp; Berkas Pendukung
                         </h3>
                         <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
@@ -949,13 +949,13 @@
                                 rows="4"
                                 placeholder="Boleh dikosongkan saat pengajuan dan dilengkapi pada menu Dinas Luar Negeri > Laporan & Berkas..."
                                 disabled={saving}
-                                class="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-[#1B2856] focus:outline-none resize-y"
+                                class="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-800 focus:border-[#1F3FBF] focus:outline-none resize-y"
                             ></textarea>
                         </div>
 
                         <div class="space-y-1.5">
                             <span class="block text-sm font-medium text-slate-700">Surat Tugas / Berkas Pendukung</span>
-                            <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center hover:border-[#1B2856] transition-colors">
+                            <label class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center hover:border-[#1F3FBF] transition-colors">
                                 <Upload size={22} class="text-slate-400" />
                                 <span class="text-sm font-semibold text-slate-700">
                                     {#if form.document}
@@ -995,8 +995,8 @@
                 {#if selectedPimpinanOfficer}
                     <div class="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-slate-700 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-[#1B2856]">Perjalanan Dengan Pimpinan</span>
-                            <span class="rounded-full bg-[#1B2856] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
+                            <span class="font-bold text-[#111827]">Perjalanan Dengan Pimpinan</span>
+                            <span class="rounded-full bg-[#1F3FBF] px-2 py-0.5 text-[10px] font-semibold text-white">Terpisah</span>
                         </div>
                         <p class="leading-relaxed">
                             <strong>{selectedPimpinanOfficer.name}</strong> dapat dibuatkan <strong>Laporan Pimpinan</strong> dan <strong>Rincian Biaya</strong> terpisah dari staf.
@@ -1006,7 +1006,7 @@
                                 type="checkbox"
                                 bind:checked={includePimpinanInSpj}
                                 disabled={saving}
-                                class="h-4 w-4 rounded border-slate-300 text-[#1B2856] focus:ring-[#1B2856]"
+                                class="h-4 w-4 rounded border-slate-300 text-[#111827] focus:ring-[#1F3FBF]"
                             />
                             <span>Sertakan Pimpinan dalam pengajuan &amp; SPJ ini</span>
                         </label>
@@ -1061,7 +1061,7 @@
                                 </div>
                             </div>
                             <div class="pt-3 border-t border-slate-100">
-                                <div class="rounded-xl bg-[#1B2856] p-4 text-white">
+                                <div class="rounded-xl bg-[#1F3FBF] p-4 text-white">
                                     <span class="block text-[10px] font-bold  text-blue-200">Total Estimasi (IDR)</span>
                                     <span class="mt-1 block font-mono text-xl font-bold tabular-nums">{formatRupiah(grandTotalIdr)}</span>
                                     <span class="mt-0.5 block font-mono text-xs text-blue-100 tabular-nums">{formatUsd(grandTotalUsd)}</span>

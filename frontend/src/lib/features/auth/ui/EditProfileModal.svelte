@@ -143,23 +143,23 @@
 
 {#if isOpen}
     <div
-        class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#1B2856]/45 backdrop-blur-[2px]"
+        class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#1F3FBF]/45 backdrop-blur-[2px]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-profile-title"
     >
-        <div class="w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-[#FCF9F4] border border-[#E4DCCE] shadow-[0_20px_50px_rgba(27,40,86,0.22)] overflow-hidden">
+        <div class="w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-[#FFFFFF] border border-[#DDE1EA] shadow-[0_20px_50px_rgba(15,23,42,0.22)] overflow-hidden">
             <!-- Deep Navy Header -->
-            <div class="bg-[#1B2856] px-6 py-4 text-[#F7F3EB] flex items-center justify-between shrink-0">
+            <div class="bg-[#1F3FBF] px-6 py-4 text-[#F4F5F7] flex items-center justify-between shrink-0">
                 <div>
                     <h3 id="edit-profile-title" class="text-base font-semibold tracking-tight">Pengaturan Akun</h3>
-                    <p class="text-xs text-[#F7F3EB]/75 mt-0.5">Kelola profil, nama pengguna, dan keamanan kata sandi Anda.</p>
+                    <p class="text-xs text-[#F4F5F7]/75 mt-0.5">Kelola profil, nama pengguna, dan keamanan kata sandi Anda.</p>
                 </div>
                 <button
                     type="button"
                     on:click={close}
                     aria-label="Tutup pengaturan akun"
-                    class="rounded-lg p-1.5 text-[#F7F3EB]/80 hover:text-[#F7F3EB] hover:bg-white/10 transition-colors cursor-pointer"
+                    class="rounded-lg p-1.5 text-[#F4F5F7]/80 hover:text-[#F4F5F7] hover:bg-white/10 transition-colors cursor-pointer"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -169,13 +169,13 @@
 
             <!-- Segmented Tab Switcher (Profil Akun | Ubah Kata Sandi) -->
             <div class="px-6 pt-4 pb-1 shrink-0">
-                <div class="grid grid-cols-2 rounded-xl border border-[#E4DCCE] bg-[#EFE9DE] p-1 gap-1">
+                <div class="grid grid-cols-2 rounded-xl border border-[#DDE1EA] bg-[#EAEDF2] p-1 gap-1">
                     <button
                         type="button"
                         on:click={() => (activeTab = 'profile')}
                         class="rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer {activeTab === 'profile'
-                            ? 'bg-white text-[#1B2856] shadow-[0_1px_3px_rgba(27,40,86,0.08)]'
-                            : 'text-[#4A5575] hover:text-[#1B2856]'}"
+                            ? 'bg-white text-[#111827] shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
+                            : 'text-[#475569] hover:text-[#111827]'}"
                     >
                         Profil Akun
                     </button>
@@ -183,8 +183,8 @@
                         type="button"
                         on:click={() => (activeTab = 'password')}
                         class="rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer {activeTab === 'password'
-                            ? 'bg-white text-[#1B2856] shadow-[0_1px_3px_rgba(27,40,86,0.08)]'
-                            : 'text-[#4A5575] hover:text-[#1B2856]'}"
+                            ? 'bg-white text-[#111827] shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
+                            : 'text-[#475569] hover:text-[#111827]'}"
                     >
                         Ubah Kata Sandi
                     </button>
@@ -202,19 +202,19 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="sm:col-span-2 space-y-1.5">
-                                <label for="prof-name" class="block text-xs font-semibold text-[#1B2856]">Nama Lengkap</label>
+                                <label for="prof-name" class="block text-xs font-semibold text-[#111827]">Nama Lengkap</label>
                                 <input
                                     id="prof-name"
                                     type="text"
                                     bind:value={name}
                                     required
                                     placeholder="Nama lengkap sesuai data kepegawaian"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="prof-email" class="block text-xs font-semibold text-[#1B2856]">Nama Pengguna / Akun</label>
+                                <label for="prof-email" class="block text-xs font-semibold text-[#111827]">Nama Pengguna / Akun</label>
                                 <input
                                     id="prof-email"
                                     type="text"
@@ -223,80 +223,80 @@
                                     autocapitalize="none"
                                     spellcheck="false"
                                     placeholder="Nama pengguna untuk login"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
-                                <p class="text-[11px] text-[#6E7894]">Dipakai saat masuk ke SIPERDIN (tanpa spasi).</p>
+                                <p class="text-[11px] text-[#64748B]">Dipakai saat masuk ke SIPERDIN (tanpa spasi).</p>
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="prof-nip" class="block text-xs font-semibold text-[#1B2856]">NIP</label>
+                                <label for="prof-nip" class="block text-xs font-semibold text-[#111827]">NIP</label>
                                 <input
                                     id="prof-nip"
                                     type="text"
                                     bind:value={nip}
                                     placeholder="Nomor Induk Pegawai"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
 
                             <div class="sm:col-span-2 space-y-1.5">
-                                <label for="prof-jabatan" class="block text-xs font-semibold text-[#1B2856]">Jabatan</label>
+                                <label for="prof-jabatan" class="block text-xs font-semibold text-[#111827]">Jabatan</label>
                                 <input
                                     id="prof-jabatan"
                                     type="text"
                                     bind:value={jabatan}
                                     placeholder="Contoh: Analis Kebijakan / Pelaksana Biro Umum"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="prof-pangkat" class="block text-xs font-semibold text-[#1B2856]">Pangkat</label>
+                                <label for="prof-pangkat" class="block text-xs font-semibold text-[#111827]">Pangkat</label>
                                 <input
                                     id="prof-pangkat"
                                     type="text"
                                     bind:value={pangkat}
                                     placeholder="Contoh: Penata Muda"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
 
                             <div class="space-y-1.5">
-                                <label for="prof-golongan" class="block text-xs font-semibold text-[#1B2856]">Golongan</label>
+                                <label for="prof-golongan" class="block text-xs font-semibold text-[#111827]">Golongan</label>
                                 <input
                                     id="prof-golongan"
                                     type="text"
                                     bind:value={golongan}
                                     placeholder="Contoh: III/a"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
 
                             <div class="sm:col-span-2 space-y-1.5">
-                                <label for="prof-hp" class="block text-xs font-semibold text-[#1B2856]">Nomor HP / WhatsApp</label>
+                                <label for="prof-hp" class="block text-xs font-semibold text-[#111827]">Nomor HP / WhatsApp</label>
                                 <input
                                     id="prof-hp"
                                     type="text"
                                     bind:value={nomorHp}
                                     placeholder="Contoh: 0812xxxxxxxx"
-                                    class="w-full h-10 rounded-xl border border-[#E4DCCE] bg-white px-3.5 text-xs font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-10 rounded-xl border border-[#DDE1EA] bg-white px-3.5 text-xs font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E4DCCE]">
+                        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#DDE1EA]">
                             <button
                                 type="button"
                                 disabled={isSaving}
                                 on:click={close}
-                                class="rounded-xl border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-4 py-2 text-xs font-semibold text-[#4A5575] transition-colors cursor-pointer"
+                                class="rounded-xl border border-[#DDE1EA] bg-white hover:bg-[#EAEDF2] px-4 py-2 text-xs font-semibold text-[#475569] transition-colors cursor-pointer"
                             >
                                 Batal
                             </button>
                             <button
                                 type="submit"
                                 disabled={isSaving}
-                                class="rounded-xl bg-[#FF7A1A] hover:bg-[#F06A0A] px-4 py-2 text-xs font-semibold text-[#1B2856] transition-colors disabled:opacity-60 cursor-pointer"
+                                class="rounded-xl bg-[#FFC83D] hover:bg-[#EAB308] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors disabled:opacity-60 cursor-pointer"
                             >
                                 {isSaving ? 'Menyimpan...' : 'Simpan Profil'}
                             </button>
@@ -312,7 +312,7 @@
                         {/if}
 
                         <div class="space-y-1.5">
-                            <label for="prof-new-password" class="block text-xs font-semibold text-[#1B2856]">Buat Kata Sandi Baru</label>
+                            <label for="prof-new-password" class="block text-xs font-semibold text-[#111827]">Buat Kata Sandi Baru</label>
                             <div class="relative flex items-center">
                                 <input
                                     id="prof-new-password"
@@ -321,13 +321,13 @@
                                     required
                                     autocomplete="new-password"
                                     placeholder="Minimal 8 karakter"
-                                    class="w-full h-11 rounded-xl border border-[#E4DCCE] bg-white pl-3.5 pr-11 text-sm font-medium text-[#1B2856] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15 outline-none transition"
+                                    class="w-full h-11 rounded-xl border border-[#DDE1EA] bg-white pl-3.5 pr-11 text-sm font-medium text-[#111827] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15 outline-none transition"
                                 />
                                 <button
                                     type="button"
                                     on:click={() => (showNewPassword = !showNewPassword)}
                                     aria-label={showNewPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                                    class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors cursor-pointer"
+                                    class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EAEDF2] hover:text-[#111827] transition-colors cursor-pointer"
                                 >
                                     {#if showNewPassword}
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
@@ -347,7 +347,7 @@
                         </div>
 
                         <div class="space-y-1.5">
-                            <label for="prof-confirm-password" class="block text-xs font-semibold text-[#1B2856]">Konfirmasi Kata Sandi Baru</label>
+                            <label for="prof-confirm-password" class="block text-xs font-semibold text-[#111827]">Konfirmasi Kata Sandi Baru</label>
                             <div class="relative flex items-center">
                                 <input
                                     id="prof-confirm-password"
@@ -356,17 +356,17 @@
                                     required
                                     autocomplete="new-password"
                                     placeholder="Ketik ulang kata sandi baru"
-                                    class="w-full h-11 rounded-xl border bg-white pl-3.5 pr-11 text-sm font-medium text-[#1B2856] outline-none transition {confirmPassword && !passwordsMatch
+                                    class="w-full h-11 rounded-xl border bg-white pl-3.5 pr-11 text-sm font-medium text-[#111827] outline-none transition {confirmPassword && !passwordsMatch
                                         ? 'border-red-300 focus:border-red-500 focus:ring-3 focus:ring-red-500/15'
                                         : passwordsMatch
                                           ? 'border-emerald-400 focus:border-emerald-500 focus:ring-3 focus:ring-emerald-500/15'
-                                          : 'border-[#E4DCCE] focus:border-[#FF7A1A] focus:ring-3 focus:ring-[#FF7A1A]/15'}"
+                                          : 'border-[#DDE1EA] focus:border-[#1F3FBF] focus:ring-3 focus:ring-[#1F3FBF]/15'}"
                                 />
                                 <button
                                     type="button"
                                     on:click={() => (showConfirmPassword = !showConfirmPassword)}
                                     aria-label={showConfirmPassword ? 'Sembunyikan konfirmasi sandi' : 'Lihat konfirmasi sandi'}
-                                    class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#6E7894] hover:bg-[#EFE9DE] hover:text-[#1B2856] transition-colors cursor-pointer"
+                                    class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EAEDF2] hover:text-[#111827] transition-colors cursor-pointer"
                                 >
                                     {#if showConfirmPassword}
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
@@ -387,19 +387,19 @@
                             {/if}
                         </div>
 
-                        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#E4DCCE]">
+                        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#DDE1EA]">
                             <button
                                 type="button"
                                 disabled={isSavingPassword}
                                 on:click={close}
-                                class="rounded-xl border border-[#E4DCCE] bg-white hover:bg-[#EFE9DE] px-4 py-2 text-xs font-semibold text-[#4A5575] transition-colors cursor-pointer"
+                                class="rounded-xl border border-[#DDE1EA] bg-white hover:bg-[#EAEDF2] px-4 py-2 text-xs font-semibold text-[#475569] transition-colors cursor-pointer"
                             >
                                 Batal
                             </button>
                             <button
                                 type="submit"
                                 disabled={!canSavePassword}
-                                class="rounded-xl bg-[#FF7A1A] hover:bg-[#F06A0A] px-4 py-2 text-xs font-semibold text-[#1B2856] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                class="rounded-xl bg-[#FFC83D] hover:bg-[#EAB308] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                             >
                                 {isSavingPassword ? 'Menyimpan...' : 'Simpan Kata Sandi'}
                             </button>

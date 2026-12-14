@@ -139,7 +139,7 @@
 </svelte:head>
 
 <div class="w-full">
-    <section class="flex h-[calc(100dvh-13.5rem)] md:h-[calc(100dvh-7.5rem)] w-full flex-col overflow-hidden rounded-xl border border-[#E4DCCE] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="flex h-[calc(100dvh-13.5rem)] md:h-[calc(100dvh-7.5rem)] w-full flex-col overflow-hidden rounded-xl border border-[#DDE1EA] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <header class="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 md:px-6">
             <div>
                 <p class="text-xs font-medium text-slate-500">Tanya data anggaran</p>
@@ -160,14 +160,14 @@
                 {#each messages as item (item.id)}
                     <div class:flex-row-reverse={item.role === 'user'} class="flex items-start gap-3">
                         <div
-                            class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${item.role === 'user' ? 'bg-[#1B2856] text-white' : 'bg-white border border-slate-200 text-slate-700'}`}
+                            class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${item.role === 'user' ? 'bg-[#1F3FBF] text-white' : 'bg-white border border-slate-200 text-slate-700'}`}
                         >
                             {item.role === 'user' ? 'U' : 'SP'}
                         </div>
 
                         <div class={`min-w-0 max-w-[92%] ${item.role === 'user' ? 'text-right' : ''}`}>
                             <div
-                                class={`inline-block rounded-xl px-4 py-3 text-left text-sm leading-6 ${item.role === 'user' ? 'bg-[#1B2856] text-white' : item.isError ? 'border border-red-200 bg-red-50 text-red-800' : 'border border-[#E4DCCE] bg-white text-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)]'}`}
+                                class={`inline-block rounded-xl px-4 py-3 text-left text-sm leading-6 ${item.role === 'user' ? 'bg-[#1F3FBF] text-white' : item.isError ? 'border border-red-200 bg-red-50 text-red-800' : 'border border-[#DDE1EA] bg-white text-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)]'}`}
                             >
                                 {item.text}
                             </div>
@@ -177,7 +177,7 @@
                                     {#each item.response.suggestions as suggestion}
                                         <button
                                             type="button"
-                                            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 transition-colors hover:border-[#1B2856] hover:text-[#1B2856]"
+                                            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 transition-colors hover:border-[#1F3FBF] hover:text-[#111827]"
                                             onclick={() => sendCommand(suggestion)}
                                         >
                                             {suggestion}
@@ -289,7 +289,7 @@
                 {#if messages.length === 1}
                     <div class="ml-11 flex flex-wrap gap-2">
                         {#each initialCommands as command}
-                            <button type="button" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#1B2856] hover:text-[#1B2856]" onclick={() => sendCommand(command)}>{command}</button>
+                            <button type="button" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#1F3FBF] hover:text-[#111827]" onclick={() => sendCommand(command)}>{command}</button>
                         {/each}
                     </div>
                 {/if}
@@ -306,7 +306,7 @@
         </div>
 
         <footer class="border-t border-slate-200 bg-white p-3 md:p-4">
-            <div class="mx-auto flex max-w-5xl items-end gap-2 rounded-xl border border-slate-200 bg-white p-1.5 focus-within:border-[#1B2856]">
+            <div class="mx-auto flex max-w-5xl items-end gap-2 rounded-xl border border-slate-200 bg-white p-1.5 focus-within:border-[#1F3FBF]">
                 <textarea
                     rows="1"
                     bind:value={input}

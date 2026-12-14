@@ -10,13 +10,13 @@
 </script>
 
 <div class="flex flex-col gap-1 max-w-2xl">
-    <span class="font-mono text-xs text-[#6E7894]">
+    <span class="font-mono text-xs text-[#64748B]">
         {todayLabel}
     </span>
-    <h1 class="text-2xl md:text-[28px] font-medium tracking-[-0.015em] text-[#1B2856] leading-tight">
+    <h1 class="text-2xl md:text-[28px] font-medium tracking-[-0.015em] text-[#111827] leading-tight">
         Ringkasan perjalanan dinas
     </h1>
-    <p class="text-[#4A5575] text-xs sm:text-sm">
+    <p class="text-[#475569] text-xs sm:text-sm">
         Sekretariat Jenderal Kementerian Ketenagakerjaan RI
     </p>
 </div>

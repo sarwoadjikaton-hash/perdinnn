@@ -262,7 +262,7 @@
     <!-- Document Viewer Area -->
     <div class="flex-1 overflow-hidden relative">
         {#if isGeneratingPdf && !pdfUrl}
-            <div class="absolute inset-0 flex items-center justify-center bg-[#F7F3EB] z-20 p-6 overflow-y-auto">
+            <div class="absolute inset-0 flex items-center justify-center bg-[#F4F5F7] z-20 p-6 overflow-y-auto">
                 <SkeletonPage variant="document" />
             </div>
         {/if}

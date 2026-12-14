@@ -491,7 +491,7 @@ function createPieSectorPath(
 </svelte:head>
 
 <main class="space-y-6">
-    <section class="no-print rounded-xl border border-[#E4DCCE] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+    <section class="no-print rounded-xl border border-[#DDE1EA] bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-medium text-slate-500">Belanja Operasional • Serapan Anggaran GUP</p>
@@ -515,7 +515,7 @@ function createPieSectorPath(
                 <button
                     type="button"
                     on:click={() => openBudgetModal()}
-                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1B2856] px-4 text-sm font-medium text-white hover:bg-[#131D42] transition-colors"
+                    class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1F3FBF] px-4 text-sm font-medium text-white hover:bg-[#173199] transition-colors"
                 >
                     <Pencil size={16} />
                     Input Anggaran
@@ -534,7 +534,7 @@ function createPieSectorPath(
     {/if}
 
     <section class="grid grid-cols-1 gap-5 xl:grid-cols-5">
-        <article class="overflow-hidden rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] xl:col-span-2">
+        <article class="overflow-hidden rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] xl:col-span-2">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Ringkasan</p>
@@ -543,7 +543,7 @@ function createPieSectorPath(
                 </div>
                 <div class="rounded-lg bg-slate-50 border border-slate-200/80 px-3.5 py-2 text-right">
                     <p class="text-xs text-slate-500">Serapan</p>
-                    <p class="text-xl font-semibold text-[#1B2856] tabular-nums">{formatPercent(summary.totalAbsorption)}</p>
+                    <p class="text-xl font-semibold text-[#111827] tabular-nums">{formatPercent(summary.totalAbsorption)}</p>
                 </div>
             </div>
 
@@ -816,7 +816,7 @@ function createPieSectorPath(
                 {#each filteredRows as row}
                     {@const status = getStatus(row)}
                     {@const budgetSlices = getBudgetSlices(row.budget, row.realization)}
-                    <article class="rounded-xl border border-[#E4DCCE] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-colors hover:border-slate-300">
+                    <article class="rounded-xl border border-[#DDE1EA] bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition-colors hover:border-slate-300">
                         <div class="flex items-start justify-between gap-4">
                             <div>
                                 <p class="text-xs font-bold  text-slate-400">{row.accountCode}</p>

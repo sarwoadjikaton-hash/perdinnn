@@ -246,28 +246,28 @@
         />
     </div>
 
-    <div class="rounded-xl border border-[#E4DCCE] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
+    <div class="rounded-xl border border-[#DDE1EA] shadow-[0_1px_2px_rgba(28,25,23,0.04)] bg-white overflow-hidden relative flex flex-col">
         <!-- NATIVE SCROLL CONTAINER -->
         <div class="overflow-x-auto w-full relative">
             <table class="w-full min-w-[780px] text-sm text-left relative border-collapse">
-                <thead class="bg-[#F7F3EB] sticky top-0 z-20 border-b border-[#E4DCCE] text-xs font-medium text-[#4A5575]">
+                <thead class="bg-[#F4F5F7] sticky top-0 z-20 border-b border-[#DDE1EA] text-xs font-medium text-[#475569]">
                     <tr>
-                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F7F3EB]">ID SPJ</th>
-                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F7F3EB]">Tujuan &amp; Lokasi</th>
-                        <th class="min-w-[132px] font-medium px-4 py-3 bg-[#F7F3EB]">Tanggal</th>
-                        <th class="min-w-[144px] font-medium text-center px-4 py-3 bg-[#F7F3EB]">Status</th>
-                        <th class="w-[136px] min-w-[136px] font-medium text-center px-4 py-3 bg-[#F7F3EB]">Aksi</th>
+                        <th class="min-w-[124px] font-medium px-4 py-3 bg-[#F4F5F7]">ID SPJ</th>
+                        <th class="min-w-[230px] font-medium px-4 py-3 bg-[#F4F5F7]">Tujuan &amp; Lokasi</th>
+                        <th class="min-w-[132px] font-medium px-4 py-3 bg-[#F4F5F7]">Tanggal</th>
+                        <th class="min-w-[144px] font-medium text-center px-4 py-3 bg-[#F4F5F7]">Status</th>
+                        <th class="w-[136px] min-w-[136px] font-medium text-center px-4 py-3 bg-[#F4F5F7]">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#EFE9DE]">
+                <tbody class="divide-y divide-[#EAEDF2]">
                     {#if displayRecords.length === 0}
                         <tr>
                             <td colspan="5" class="p-0">
                                 {#if $isFetchingRecords}
                                     <SkeletonTable rows={8} />
                                 {:else}
-                                    <div class="p-12 text-center text-[#6E7894] w-full">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-[#D5CBB8] mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <div class="p-12 text-center text-[#64748B] w-full">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-[#CBD2E0] mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                         </svg>
                                         Belum ada pengajuan
@@ -278,33 +278,33 @@
                     {:else}
                         {#each displayRecords as record (record.spd)}
                             {@const badge = getStatusBadge({ ...record, employeesList: groupedRecordsMap[record.spd] || [record] })}
-                                <tr class="hover:bg-[#F7F3EB]/70 transition-colors bg-white">
+                                <tr class="hover:bg-[#F4F5F7]/70 transition-colors bg-white">
                                     <td class="px-4 py-3.5 align-top">
-                                        <div class="font-mono text-[13px] font-semibold text-[#1B2856] tabular-nums whitespace-nowrap">{record.spd}</div>
-                                        <div class="mt-1 text-[11px] font-medium capitalize text-[#1B2856]">
+                                        <div class="font-mono text-[13px] font-semibold text-[#111827] tabular-nums whitespace-nowrap">{record.spd}</div>
+                                        <div class="mt-1 text-[11px] font-medium capitalize text-[#111827]">
                                             {record.type ? record.type.replace(/_/g, ' ') : 'Luar Kota'}
                                         </div>
-                                        <div class="mt-1 text-[11px] text-[#6E7894]">
+                                        <div class="mt-1 text-[11px] text-[#64748B]">
                                             {formatParticipantCount(groupedRecordsMap[record.spd] || [record])}
                                         </div>
                                     </td>
                                     <td class="px-4 py-3.5 align-top max-w-[300px]">
-                                        <div class="font-medium text-[#1B2856] text-[13px] leading-snug line-clamp-2">
+                                        <div class="font-medium text-[#111827] text-[13px] leading-snug line-clamp-2">
                                             {record.stakeholder ? `${record.purpose} ${record.stakeholder}` : record.purpose}
                                         </div>
-                                        <div class="text-[11px] text-[#6E7894] mt-1 flex items-center gap-1.5">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#6E7894] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <div class="text-[11px] text-[#64748B] mt-1 flex items-center gap-1.5">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#64748B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                             </svg>
                                             <span class="truncate">{formatLocations(record)}</span>
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3.5 align-top text-xs text-[#4A5575] font-mono tabular-nums">
+                                    <td class="px-4 py-3.5 align-top text-xs text-[#475569] font-mono tabular-nums">
                                         <div class="whitespace-nowrap">
                                             {new Date(record.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric'})}
                                         </div>
-                                        <div class="text-[#6E7894] my-0.5 text-[10px] font-sans">s/d</div>
+                                        <div class="text-[#64748B] my-0.5 text-[10px] font-sans">s/d</div>
                                         <div class="whitespace-nowrap">
                                             {new Date(record.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric'})}
                                         </div>

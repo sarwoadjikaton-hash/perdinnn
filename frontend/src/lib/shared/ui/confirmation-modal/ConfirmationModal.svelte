@@ -35,8 +35,8 @@
             class="mb-4 flex h-12 w-12 items-center justify-center rounded-full {isDestructive
                 ? 'bg-red-50 text-red-600'
                 : isWarning
-                  ? 'bg-[#FFF1E6] text-[#C85300]'
-                  : 'bg-[#E9ECF5] text-[#1B2856]'}"
+                  ? 'bg-[#FFF8E1] text-[#1F3FBF]'
+                  : 'bg-[#EDF1FF] text-[#111827]'}"
         >
             {#if isDestructive}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -53,11 +53,11 @@
             {/if}
         </div>
 
-        <h3 class="text-[17px] font-semibold tracking-[-0.01em] text-[#1B2856] leading-snug">
+        <h3 class="text-[17px] font-semibold tracking-[-0.01em] text-[#111827] leading-snug">
             {title}
         </h3>
         {#if description}
-            <p class="mt-1.5 text-[13px] text-[#6E7894] leading-relaxed">
+            <p class="mt-1.5 text-[13px] text-[#64748B] leading-relaxed">
                 {description}
             </p>
         {/if}
@@ -67,7 +67,7 @@
             <button
                 type="button"
                 on:click={handleCancel}
-                class="flex h-11 items-center justify-center rounded-xl border border-[#E4DCCE] bg-white px-4 text-[14px] font-medium text-[#1B2856] hover:bg-[#EFE9DE] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer"
+                class="flex h-11 items-center justify-center rounded-xl border border-[#DDE1EA] bg-white px-4 text-[14px] font-medium text-[#111827] hover:bg-[#EAEDF2] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer"
             >
                 {cancelText}
             </button>
@@ -77,7 +77,7 @@
                 class="flex h-11 items-center justify-center rounded-xl px-4 text-[14px] font-semibold active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer {confirmButtonClass ||
                     (isDestructive
                         ? 'bg-red-600 text-white hover:bg-red-700'
-                        : 'bg-[#FF7A1A] text-[#1B2856] hover:bg-[#F06A0A]')}"
+                        : 'bg-[#FFC83D] text-[#111827] hover:bg-[#EAB308]')}"
             >
                 {confirmText}
             </button>
